@@ -1,0 +1,6 @@
+table,check,status,details
+credit_history,clients_fk,OK,Todas las claves presentes
+current_applications,clients_fk,OK,Todas las claves presentes
+payments,clients_fk,OK,Todas las claves presentes
+payments,payment_date >= application_date,FAIL,5376584 pagos antes de la solicitud
+payments,payment_amount >= 0,OK,0 pagos negativos detectados

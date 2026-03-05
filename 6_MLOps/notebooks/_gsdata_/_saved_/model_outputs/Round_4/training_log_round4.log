@@ -1,0 +1,116 @@
+2025-11-30 23:52:34,837 - INFO - GPU detectada: NVIDIA GeForce RTX 5090
+2025-11-30 23:52:34,838 - INFO - ======================================================================
+2025-11-30 23:52:34,838 - INFO - Round 4 - Entrenamiento de Modelos de Riesgo Crediticio
+2025-11-30 23:52:34,838 - INFO - Arquitectura: BEHAVIOR + APPLICATION_HIT + APPLICATION_NOHIT
+2025-11-30 23:52:34,838 - INFO - ======================================================================
+2025-11-30 23:52:34,838 - INFO - Dispositivo: cuda
+2025-11-30 23:52:34,838 - INFO - GPU disponible: True
+2025-11-30 23:52:34,838 - INFO - Cargando dataset Application desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/application_dataset_ready.csv
+2025-11-30 23:52:35,035 - INFO - Cargando dataset Behavior desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/behavior_dataset_ready.csv
+2025-11-30 23:52:35,193 - INFO - Application: Registros=150161, Columnas=60
+2025-11-30 23:52:35,193 - INFO - Behavior: Registros=150161, Columnas=34
+2025-11-30 23:52:35,194 - INFO - Application HIT (con buró): 112750 registros (75.1%)
+2025-11-30 23:52:35,194 - INFO - Application NO-HIT (sin buró): 37411 registros (24.9%)
+2025-11-30 23:52:35,205 - INFO - Datasets preparados:
+2025-11-30 23:52:35,205 - INFO -   - Behavior: 150161 registros
+2025-11-30 23:52:35,205 - INFO -   - Application HIT: 112750 registros
+2025-11-30 23:52:35,205 - INFO -   - Application NO-HIT: 37411 registros
+2025-11-30 23:52:35,205 - INFO - ============================================================
+2025-11-30 23:52:35,205 - INFO - Round 4 – Entrenamiento vista: BEHAVIOR
+2025-11-30 23:52:35,205 - INFO - ============================================================
+2025-11-30 23:52:35,205 - INFO - BEHAVIOR – Shape inicial: (150161, 34)
+2025-11-30 23:52:35,220 - INFO - BEHAVIOR – Columnas usadas: 32 (ejemplos: pay_num_periodos, pay_total_facturado, pay_total_pagado, pay_ratio_mean, pay_atraso_promedio...)
+2025-11-30 23:52:35,220 - INFO - BEHAVIOR – Train: 127636 (10.12% default) | Test: 22525 (10.08% default)
+2025-11-30 23:52:35,220 - INFO - BEHAVIOR – scale_pos_weight: 8.89
+2025-11-30 23:52:35,246 - INFO - BEHAVIOR – Submuestra para GridSearch: 30000 de 127636
+2025-11-30 23:52:35,246 - INFO - [BEHAVIOR] Entrenando LogisticRegression...
+2025-11-30 23:52:39,193 - INFO - BEHAVIOR - LogisticRegression - ROC AUC: 0.5906 | Gini: 0.1812 | KS: 0.1338 | F1: 0.2068 | Acc: 0.5937 | Recall: 0.5256 | Tiempo: 3.9s
+2025-11-30 23:52:39,268 - INFO - [BEHAVIOR] Entrenando RandomForest...
+2025-11-30 23:54:48,073 - INFO - BEHAVIOR - RandomForest - ROC AUC: 0.5894 | Gini: 0.1789 | KS: 0.1309 | F1: 0.2038 | Acc: 0.6965 | Recall: 0.3855 | Tiempo: 128.8s
+2025-11-30 23:54:48,136 - INFO - [BEHAVIOR] Entrenando XGBoost...
+2025-11-30 23:55:50,459 - INFO - BEHAVIOR - XGBoost - ROC AUC: 0.5971 | Gini: 0.1943 | KS: 0.1412 | F1: 0.2094 | Acc: 0.5727 | Recall: 0.5617 | Tiempo: 62.3s
+2025-11-30 23:55:50,523 - INFO - [BEHAVIOR] Entrenando LightGBM...
+2025-11-30 23:56:52,641 - INFO - BEHAVIOR - LightGBM - ROC AUC: 0.5861 | Gini: 0.1721 | KS: 0.1291 | F1: 0.2045 | Acc: 0.6080 | Recall: 0.5000 | Tiempo: 62.1s
+2025-11-30 23:56:52,713 - INFO - BEHAVIOR – Mejor modelo: XGBoost (ROC AUC: 0.5971)
+2025-11-30 23:56:52,735 - INFO - 
+behavior - Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.92      0.57      0.71     20255
+           1       0.13      0.56      0.21      2270
+
+    accuracy                           0.57     22525
+   macro avg       0.52      0.57      0.46     22525
+weighted avg       0.84      0.57      0.66     22525
+
+2025-11-30 23:57:37,366 - INFO - BEHAVIOR – Tiempo total: 302.2 segundos
+2025-11-30 23:57:37,367 - INFO - ============================================================
+2025-11-30 23:57:37,367 - INFO - Round 4 – Entrenamiento vista: APPLICATION_HIT
+2025-11-30 23:57:37,367 - INFO - ============================================================
+2025-11-30 23:57:37,367 - INFO - APPLICATION_HIT – Shape inicial: (112750, 60)
+2025-11-30 23:57:37,381 - INFO - APPLICATION_HIT – Columnas usadas: 57 (ejemplos: app_monto_solicitado, app_duracion_meses, app_tasa_interes_ofrecida, app_cuota_mensual, app_ratio_dti...)
+2025-11-30 23:57:37,381 - INFO - APPLICATION_HIT – Train: 95842 (10.14% default) | Test: 16908 (10.07% default)
+2025-11-30 23:57:37,381 - INFO - APPLICATION_HIT – scale_pos_weight: 8.86
+2025-11-30 23:57:37,408 - INFO - APPLICATION_HIT – Submuestra para GridSearch: 30000 de 95842
+2025-11-30 23:57:37,408 - INFO - [APPLICATION_HIT] Entrenando LogisticRegression...
+2025-11-30 23:57:41,281 - INFO - APPLICATION_HIT - LogisticRegression - ROC AUC: 0.6191 | Gini: 0.2383 | KS: 0.1760 | F1: 0.2187 | Acc: 0.5651 | Recall: 0.6046 | Tiempo: 3.9s
+2025-11-30 23:57:41,368 - INFO - [APPLICATION_HIT] Entrenando RandomForest...
+2025-11-30 23:59:39,607 - INFO - APPLICATION_HIT - RandomForest - ROC AUC: 0.6168 | Gini: 0.2336 | KS: 0.1726 | F1: 0.2193 | Acc: 0.6290 | Recall: 0.5176 | Tiempo: 118.2s
+2025-11-30 23:59:39,671 - INFO - [APPLICATION_HIT] Entrenando XGBoost...
+2025-11-30 23:59:44,816 - INFO - APPLICATION_HIT - XGBoost - ROC AUC: 0.6235 | Gini: 0.2470 | KS: 0.1778 | F1: 0.2158 | Acc: 0.5271 | Recall: 0.6463 | Tiempo: 5.1s
+2025-11-30 23:59:44,880 - INFO - [APPLICATION_HIT] Entrenando LightGBM...
+2025-12-01 00:00:48,734 - INFO - APPLICATION_HIT - LightGBM - ROC AUC: 0.6174 | Gini: 0.2348 | KS: 0.1736 | F1: 0.2193 | Acc: 0.5659 | Recall: 0.6058 | Tiempo: 63.9s
+2025-12-01 00:00:48,804 - INFO - APPLICATION_HIT – Mejor modelo: XGBoost (ROC AUC: 0.6235)
+2025-12-01 00:00:48,826 - INFO - 
+application_hit - Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.93      0.51      0.66     15206
+           1       0.13      0.65      0.22      1702
+
+    accuracy                           0.53     16908
+   macro avg       0.53      0.58      0.44     16908
+weighted avg       0.85      0.53      0.62     16908
+
+2025-12-01 00:00:52,116 - INFO - APPLICATION_HIT – Tiempo total: 194.7 segundos
+2025-12-01 00:00:52,116 - INFO - ============================================================
+2025-12-01 00:00:52,116 - INFO - Round 4 – Entrenamiento vista: APPLICATION_NOHIT
+2025-12-01 00:00:52,116 - INFO - ============================================================
+2025-12-01 00:00:52,116 - INFO - APPLICATION_NOHIT – Shape inicial: (37411, 60)
+2025-12-01 00:00:52,116 - INFO - NO-HIT: Eliminando 11 columnas de buró: ['credit_score_promedio', 'credit_incumplimientos_previos', 'credit_num_creditos', 'credit_monto_total', 'credit_morosidad_max']
+2025-12-01 00:00:52,122 - INFO - APPLICATION_NOHIT – Columnas usadas: 46 (ejemplos: app_monto_solicitado, app_duracion_meses, app_tasa_interes_ofrecida, app_cuota_mensual, app_ratio_dti...)
+2025-12-01 00:00:52,122 - INFO - APPLICATION_NOHIT – Train: 31794 (10.03% default) | Test: 5617 (10.11% default)
+2025-12-01 00:00:52,122 - INFO - APPLICATION_NOHIT – scale_pos_weight: 8.97
+2025-12-01 00:00:52,128 - INFO - APPLICATION_NOHIT – Submuestra para GridSearch: 30000 de 31794
+2025-12-01 00:00:52,128 - INFO - [APPLICATION_NOHIT] Entrenando LogisticRegression...
+2025-12-01 00:00:57,209 - INFO - APPLICATION_NOHIT - LogisticRegression - ROC AUC: 0.6155 | Gini: 0.2311 | KS: 0.1946 | F1: 0.2258 | Acc: 0.5679 | Recall: 0.6232 | Tiempo: 5.1s
+2025-12-01 00:00:57,290 - INFO - [APPLICATION_NOHIT] Entrenando RandomForest...
+2025-12-01 00:02:13,388 - INFO - APPLICATION_NOHIT - RandomForest - ROC AUC: 0.6146 | Gini: 0.2292 | KS: 0.1760 | F1: 0.2043 | Acc: 0.6934 | Recall: 0.3891 | Tiempo: 76.1s
+2025-12-01 00:02:13,453 - INFO - [APPLICATION_NOHIT] Entrenando XGBoost...
+2025-12-01 00:02:18,252 - INFO - APPLICATION_NOHIT - XGBoost - ROC AUC: 0.6224 | Gini: 0.2448 | KS: 0.1958 | F1: 0.2247 | Acc: 0.5455 | Recall: 0.6514 | Tiempo: 4.8s
+2025-12-01 00:02:18,316 - INFO - [APPLICATION_NOHIT] Entrenando LightGBM...
+2025-12-01 00:03:20,810 - INFO - APPLICATION_NOHIT - LightGBM - ROC AUC: 0.6104 | Gini: 0.2208 | KS: 0.1763 | F1: 0.2183 | Acc: 0.6048 | Recall: 0.5458 | Tiempo: 62.5s
+2025-12-01 00:03:20,877 - INFO - APPLICATION_NOHIT – Mejor modelo: XGBoost (ROC AUC: 0.6224)
+2025-12-01 00:03:20,890 - INFO - 
+application_nohit - Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.93      0.53      0.68      5049
+           1       0.14      0.65      0.22       568
+
+    accuracy                           0.55      5617
+   macro avg       0.53      0.59      0.45      5617
+weighted avg       0.85      0.55      0.63      5617
+
+2025-12-01 00:03:22,777 - INFO - APPLICATION_NOHIT – Tiempo total: 150.7 segundos
+2025-12-01 00:03:22,778 - INFO - ============================================================
+2025-12-01 00:03:22,778 - INFO - Comparación de las 3 vistas - Round 4
+2025-12-01 00:03:22,778 - INFO - ============================================================
+2025-12-01 00:03:23,025 - INFO - Comparación guardada en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_4
+2025-12-01 00:03:23,025 - INFO - BEHAVIOR: XGBoost | AUC=0.5971 | Gini=0.1943 | KS=0.1412
+2025-12-01 00:03:23,025 - INFO - APPLICATION_HIT: XGBoost | AUC=0.6235 | Gini=0.2470 | KS=0.1778
+2025-12-01 00:03:23,025 - INFO - APPLICATION_NOHIT: XGBoost | AUC=0.6224 | Gini=0.2448 | KS=0.1958
+2025-12-01 00:03:23,025 - INFO - ======================================================================
+2025-12-01 00:03:23,025 - INFO - Round 4 completado exitosamente en 648.2 segundos
+2025-12-01 00:03:23,025 - INFO - Outputs en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_4
+2025-12-01 00:03:23,025 - INFO - ======================================================================

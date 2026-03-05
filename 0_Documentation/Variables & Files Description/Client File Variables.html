@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación de Variables - clients.csv | FinanSmart S.A.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .intro {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .intro h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .variables-section {
+            padding: 30px;
+        }
+
+        .variables-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .variable-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .variable-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .variable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .variable-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+        }
+
+        .variable-type {
+            background: #764ba2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .variable-type.categorical {
+            background: #28a745;
+        }
+
+        .variable-type.numerical {
+            background: #007bff;
+        }
+
+        .variable-type.text {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .variable-details {
+            margin-top: 15px;
+        }
+
+        .variable-details p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .variable-details strong {
+            color: #333;
+        }
+
+        .value-list {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .value-list code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin: 2px;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+        }
+
+        .range-info {
+            background: #e7f3ff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #007bff;
+        }
+
+        .range-info strong {
+            color: #007bff;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .category-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-align: center;
+            border: 2px solid #28a745;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #667eea, transparent);
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .variable-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .variable-type {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Documentación de Variables</h1>
+            <p>Dataset: clients.csv | FinanSmart S.A. - Evaluación de Riesgo Crediticio</p>
+        </header>
+
+        <div class="intro">
+            <h2>📋 Descripción General</h2>
+            <p><strong>Archivo:</strong> clients.csv</p>
+            <p><strong>Propósito:</strong> Dataset sintético de clientes para evaluación de riesgo crediticio</p>
+            <p><strong>Total de Variables:</strong> 18 variables (Sociodemográficas y Laborales/Ingreso)</p>
+            <p><strong>Formato:</strong> CSV (Comma-Separated Values)</p>
+            <p><strong>Generación:</strong> Datos sintéticos generados mediante script Python</p>
+        </div>
+
+        <div class="variables-section">
+            <h2>🔍 Variables del Dataset</h2>
+
+            <!-- Variable 1: client_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">client_id</span>
+                    <span class="variable-type text">Texto (ID)</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Identificador único para cada cliente en el sistema.</p>
+                    <p><strong>Tipo de dato:</strong> String (texto)</p>
+                    <p><strong>Formato:</strong> Prefijo "C" seguido de 7 dígitos (ej: C0000001, C0000002, ...)</p>
+                    <p><strong>Características:</strong> Valores únicos, no nulos, secuenciales</p>
+                </div>
+            </div>
+
+            <!-- Variable 2: full_name -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">full_name</span>
+                    <span class="variable-type text">Texto</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Nombre completo del cliente, incluyendo nombres y apellidos.</p>
+                    <p><strong>Tipo de dato:</strong> String (texto)</p>
+                    <p><strong>Generación:</strong> Librería Faker con localización <code>es_MX</code> para nombres hispanohablantes.</p>
+                    <p><strong>Ejemplos:</strong> "María Fernanda Paredes López", "José Antonio Castillo Vega".</p>
+                    <p><strong>Uso previsto:</strong> Validaciones de OCR y generación de documentos simulados.</p>
+                </div>
+            </div>
+
+            <!-- Variable 3: national_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">national_id</span>
+                    <span class="variable-type text">Texto (ID)</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Identificación nacional sintética asignada al cliente.</p>
+                    <p><strong>Tipo de dato:</strong> String numérica.</p>
+                    <p><strong>Formato:</strong> Secuencia de 8 a 12 dígitos (ej: 4829153701, 073481926354).</p>
+                    <p><strong>Características:</strong> Valores únicos y no nulos; longitud variable para reflejar distintos países.</p>
+                    <p><strong>Uso previsto:</strong> Validaciones de OCR, matching contra documentos y simulación de registros oficiales.</p>
+                </div>
+            </div>
+
+            <!-- Variable 4: country_code -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">country_code</span>
+                    <span class="variable-type categorical">Categórica</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Código ISO 3166-1 alfa-2 del país de residencia del cliente.</p>
+                    <p><strong>Tipo de dato:</strong> String (categórica).</p>
+                    <p><strong>Valores posibles:</strong></p>
+                    <div class="categories-grid">
+                        <div class="category-item">PAN</div>
+                        <div class="category-item">GUT</div>
+                        <div class="category-item">ESV</div>
+                        <div class="category-item">HON</div>
+                        <div class="category-item">CRC</div>
+                        <div class="category-item">NIC</div>
+                    </div>
+                    <p><strong>Distribución:</strong> Selección equiprobable entre los países listados.</p>
+                    <p><strong>Uso previsto:</strong> Contextualizar documentos, definir formatos regulatorios y generar datasets regionales.</p>
+                </div>
+            </div>
+
+            <!-- Variable 5: age -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">age</span>
+                    <span class="variable-type numerical">Numérico Entero</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Edad del cliente en años.</p>
+                    <p><strong>Tipo de dato:</strong> Integer (entero)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 18 - 75 años
+                    </div>
+                    <p><strong>Distribución:</strong> Normal (μ=38, σ=11), recortada al rango [18, 75]</p>
+                    <p><strong>Unidad:</strong> Años</p>
+                </div>
+            </div>
+
+            <!-- Variable 6: gender -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">gender</span>
+                    <span class="variable-type categorical">Categórica</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Género del cliente.</p>
+                    <p><strong>Tipo de dato:</strong> String (categórica)</p>
+                    <p><strong>Valores posibles:</strong></p>
+                    <div class="categories-grid">
+                        <div class="category-item">M</div>
+                        <div class="category-item">F</div>
+                        <div class="category-item">Otro</div>
+                    </div>
+                    <p><strong>Distribución aproximada:</strong> M (48%), F (48%), Otro (4%)</p>
+                </div>
+            </div>
+
+            <!-- Variable 7: marital_status -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">marital_status</span>
+                    <span class="variable-type categorical">Categórica</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Estado civil del cliente.</p>
+                    <p><strong>Tipo de dato:</strong> String (categórica)</p>
+                    <p><strong>Valores posibles:</strong></p>
+                    <div class="categories-grid">
+                        <div class="category-item">Single</div>
+                        <div class="category-item">Married</div>
+                        <div class="category-item">Divorced</div>
+                        <div class="category-item">Widowed</div>
+                    </div>
+                    <p><strong>Distribución aproximada:</strong> Single (45%), Married (45%), Divorced (7%), Widowed (3%)</p>
+                </div>
+            </div>
+
+            <!-- Variable 8: education_level -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">education_level</span>
+                    <span class="variable-type categorical">Categórica</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Nivel educativo alcanzado por el cliente.</p>
+                    <p><strong>Tipo de dato:</strong> String (categórica)</p>
+                    <p><strong>Valores posibles:</strong></p>
+                    <div class="categories-grid">
+                        <div class="category-item">Primary</div>
+                        <div class="category-item">Secondary</div>
+                        <div class="category-item">University</div>
+                        <div class="category-item">Postgraduate</div>
+                    </div>
+                    <p><strong>Distribución aproximada:</strong> Primary (10%), Secondary (45%), University (35%), Postgraduate (10%)</p>
+                    <p><strong>Nota:</strong> Esta variable influye en la distribución de ingresos anuales</p>
+                </div>
+            </div>
+
+            <!-- Variable 9: dependents -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">dependents</span>
+                    <span class="variable-type numerical">Numérico Entero</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Número de dependientes económicos del cliente.</p>
+                    <p><strong>Tipo de dato:</strong> Integer (entero)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 0 - 10 dependientes
+                    </div>
+                    <p><strong>Distribución:</strong> Poisson (λ=1.2), recortada al rango [0, 10]</p>
+                    <p><strong>Nota:</strong> Los dependientes influyen negativamente en el índice de estabilidad de ingresos</p>
+                </div>
+            </div>
+
+            <!-- Variable 10: residence_duration -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">residence_duration</span>
+                    <span class="variable-type numerical">Numérico Entero</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Duración en años que el cliente ha residido en su dirección actual.</p>
+                    <p><strong>Tipo de dato:</strong> Integer (entero)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 0 - 50 años
+                    </div>
+                    <p><strong>Distribución:</strong> Normal (μ=6.5, σ=6.0), recortada al rango [0, 50]</p>
+                    <p><strong>Unidad:</strong> Años</p>
+                </div>
+            </div>
+
+            <!-- Variable 11: housing_status -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">housing_status</span>
+                    <span class="variable-type categorical">Categórica</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Estado de la vivienda del cliente.</p>
+                    <p><strong>Tipo de dato:</strong> String (categórica)</p>
+                    <p><strong>Valores posibles:</strong></p>
+                    <div class="categories-grid">
+                        <div class="category-item">Owned</div>
+                        <div class="category-item">Rented</div>
+                        <div class="category-item">Family</div>
+                    </div>
+                    <p><strong>Distribución aproximada:</strong> Owned (45%), Rented (40%), Family (15%)</p>
+                    <p><strong>Significado:</strong> Owned = Propia, Rented = Alquilada, Family = Familiar</p>
+                </div>
+            </div>
+
+            <!-- Variable 12: region_rating -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">region_rating</span>
+                    <span class="variable-type numerical">Numérico Entero</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Calificación de la región donde reside el cliente (índice de riesgo regional).</p>
+                    <p><strong>Tipo de dato:</strong> Integer (entero)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 1 - 5 (donde 1 = mayor riesgo, 5 = menor riesgo)
+                    </div>
+                    <p><strong>Distribución aproximada:</strong> 1 (15%), 2 (25%), 3 (30%), 4 (20%), 5 (10%)</p>
+                    <p><strong>Escala:</strong> 1 = Mayor riesgo crediticio regional, 5 = Menor riesgo crediticio regional</p>
+                </div>
+            </div>
+
+            <!-- Variable 13: employment_length -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">employment_length</span>
+                    <span class="variable-type numerical">Numérico Entero</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Duración en años del empleo actual del cliente.</p>
+                    <p><strong>Tipo de dato:</strong> Integer (entero)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 0 - 40 años
+                    </div>
+                    <p><strong>Distribución:</strong> Normal (μ=6.0, σ=5.5), recortada al rango [0, 40]</p>
+                    <p><strong>Unidad:</strong> Años</p>
+                    <p><strong>Nota:</strong> Esta variable influye positivamente en el índice de estabilidad de ingresos</p>
+                </div>
+            </div>
+
+            <!-- Variable 14: employment_type -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">employment_type</span>
+                    <span class="variable-type categorical">Categórica</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Tipo de empleo del cliente.</p>
+                    <p><strong>Tipo de dato:</strong> String (categórica)</p>
+                    <p><strong>Valores posibles:</strong></p>
+                    <div class="categories-grid">
+                        <div class="category-item">Permanent</div>
+                        <div class="category-item">Temporary</div>
+                        <div class="category-item">Self-employed</div>
+                    </div>
+                    <p><strong>Distribución aproximada:</strong> Permanent (62%), Temporary (18%), Self-employed (20%)</p>
+                    <p><strong>Impacto:</strong> El tipo de empleo afecta los ingresos y el índice de estabilidad (Permanent > Self-employed > Temporary)</p>
+                </div>
+            </div>
+
+            <!-- Variable 15: occupation -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">occupation</span>
+                    <span class="variable-type text">Texto Libre</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Ocupación o profesión del cliente.</p>
+                    <p><strong>Tipo de dato:</strong> String (texto libre)</p>
+                    <p><strong>Características:</strong> Texto descriptivo generado sintéticamente</p>
+                    <p><strong>Ejemplos:</strong> "Software Developer", "Teacher", "Small Business Owner", "Independent Consultant", etc.</p>
+                    <p><strong>Generación:</strong> Utiliza la librería Faker para generar ocupaciones realistas y variadas</p>
+                    <p><strong>Nota:</strong> Para clientes "Self-employed", las ocupaciones tienden a ser más variadas (ej: "Freelance Designer", "Entrepreneur")</p>
+                </div>
+            </div>
+
+            <!-- Variable 16: annual_income -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">annual_income</span>
+                    <span class="variable-type numerical">Numérico Decimal</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Ingreso anual declarado por el cliente.</p>
+                    <p><strong>Tipo de dato:</strong> Float (decimal)</p>
+                    <div class="range-info">
+                        <strong>Rango aproximado:</strong> $6,000 - $200,000 USD
+                    </div>
+                    <p><strong>Distribución:</strong> Dependiente de educación y tipo de empleo:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Primary:</strong> $8,000 - $18,000 (base: $12,000 ± $3,000)</li>
+                        <li><strong>Secondary:</strong> $12,000 - $28,000 (base: $20,000 ± $6,000)</li>
+                        <li><strong>University:</strong> $20,000 - $60,000 (base: $35,000 ± $15,000)</li>
+                        <li><strong>Postgraduate:</strong> $35,000 - $120,000 (base: $60,000 ± $30,000)</li>
+                    </ul>
+                    <p><strong>Ajustes por empleo:</strong> Permanent (+10%), Temporary (-10%), Self-employed (sin ajuste, mayor varianza)</p>
+                    <p><strong>Unidad:</strong> USD (Dólares estadounidenses) por año</p>
+                    <p><strong>Precisión:</strong> 2 decimales</p>
+                </div>
+            </div>
+
+            <!-- Variable 17: verified_income -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">verified_income</span>
+                    <span class="variable-type numerical">Numérico Decimal</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Ingreso anual verificado mediante documentación (declaraciones, recibos, etc.).</p>
+                    <p><strong>Tipo de dato:</strong> Float (decimal)</p>
+                    <div class="range-info">
+                        <strong>Rango aproximado:</strong> $5,000 - $220,000 USD
+                    </div>
+                    <p><strong>Relación con annual_income:</strong> Basado en annual_income con discrepancias realistas (±5% normalmente, hasta ±10% ocasionalmente)</p>
+                    <p><strong>Propósito:</strong> Simula las diferencias entre ingresos declarados y verificados que ocurren en la realidad</p>
+                    <p><strong>Unidad:</strong> USD (Dólares estadounidenses) por año</p>
+                    <p><strong>Precisión:</strong> 2 decimales</p>
+                </div>
+            </div>
+
+            <!-- Variable 18: income_stability_index -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">income_stability_index</span>
+                    <span class="variable-type numerical">Numérico Decimal</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Índice de estabilidad de ingresos del cliente (métrica compuesta).</p>
+                    <p><strong>Tipo de dato:</strong> Float (decimal)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 0.0 - 1.0 (donde 1.0 = máxima estabilidad)
+                    </div>
+                    <p><strong>Cálculo:</strong> Índice compuesto basado en:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Antigüedad laboral:</strong> Base crece con employment_length (a 20 años → 1.0)</li>
+                        <li><strong>Tipo de empleo:</strong> Permanent (+0.10), Temporary (-0.10), Self-employed (sin ajuste)</li>
+                        <li><strong>Dependientes:</strong> Penalización de -0.02 por cada dependiente (máx. 6 dependientes considerados)</li>
+                        <li><strong>Ruido aleatorio:</strong> ±0.05 para variabilidad realista</li>
+                    </ul>
+                    <p><strong>Interpretación:</strong> Valores más altos indican mayor estabilidad financiera y menor riesgo crediticio</p>
+                    <p><strong>Precisión:</strong> 4 decimales</p>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="intro">
+                <h2>📈 Relaciones entre Variables</h2>
+                <p><strong>Ingresos:</strong> Los ingresos anuales están correlacionados con el nivel educativo y el tipo de empleo. Clientes con mayor educación y empleo permanente tienden a tener mayores ingresos.</p>
+                <p><strong>Estabilidad:</strong> El índice de estabilidad de ingresos aumenta con la antigüedad laboral y el tipo de empleo permanente, pero disminuye con el número de dependientes.</p>
+                <p><strong>Ocupación:</strong> Para clientes "Self-employed", las ocupaciones son más variadas y tienden a incluir términos como "Freelance", "Independent", o "Small Business Owner".</p>
+            </div>
+
+            <div class="intro">
+                <h2>⚠️ Notas Importantes</h2>
+                <p><strong>Datos Sintéticos:</strong> Este dataset contiene datos generados sintéticamente para fines de análisis y desarrollo de modelos de riesgo crediticio.</p>
+                <p><strong>Validaciones:</strong> Todas las variables son validadas para asegurar que se encuentren dentro de los rangos especificados.</p>
+                <p><strong>Reproducibilidad:</strong> Los datos se generan utilizando semillas aleatorias para garantizar reproducibilidad en experimentos.</p>
+                <p><strong>Uso:</strong> Este dataset está diseñado para proyectos de evaluación de riesgo crediticio en FinanSmart S.A.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 FinanSmart S.A. | Documentación de Variables - clients.csv</p>
+            <p>Generado para evaluación de riesgo crediticio</p>
+        </footer>
+    </div>
+</body>
+</html>
+

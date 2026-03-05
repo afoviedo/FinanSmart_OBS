@@ -1,0 +1,127 @@
+2025-11-18 09:52:34,635 - INFO - Dispositivo detectado: cuda
+2025-11-18 09:52:34,636 - INFO - ==== Round 8 - Inicio 2025-11-18T09:52:34.636076 ====
+2025-11-18 09:52:34,636 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-18 09:52:35,093 - INFO - Dataset base Round 8. Registros: 150161, Features: 61
+2025-11-18 09:52:35,118 - INFO - Aplicando feature engineering avanzado a NO_HISTORY
+2025-11-18 09:52:35,137 - INFO - FULL dataset: Registros=150161, Features=60
+2025-11-18 09:52:35,137 - INFO - NO_HISTORY dataset (con FE): Registros=150161, Features=43
+2025-11-18 09:52:35,144 - INFO - === Round 8 – Entrenamiento vista: full (Feature Enrichment) ===
+2025-11-18 09:52:35,233 - INFO - [full] scale_pos_weight: 32.36
+2025-11-18 09:52:35,234 - INFO - [full] Feature Enrichment - Target Encoding cols: [], Binning cols: []
+2025-11-18 09:52:35,234 - INFO - [full] Entrenando modelo: XGBoost
+2025-11-18 09:53:05,881 - INFO - [full] Modelo XGBoost entrenado. F1 Train: 0.9569 | F1 Test: 0.9457
+2025-11-18 09:53:05,882 - INFO - [full] Entrenando modelo: LightGBM
+2025-11-18 09:53:29,539 - INFO - [full] Modelo LightGBM entrenado. F1 Train: 0.9601 | F1 Test: 0.9512
+2025-11-18 09:53:29,539 - INFO - [full] Creando Ensemble (Voting soft) con XGBoost + LightGBM
+2025-11-18 09:53:29,749 - INFO - [full] Entrenando Ensemble (XGB+LGBM) en submuestra de 30000 registros
+2025-11-18 09:53:37,938 - INFO - [full] Ensemble entrenado. F1 Train: 0.9684 | F1 Test: 0.9544
+2025-11-18 09:53:37,943 - INFO - [full] Benchmark guardado en /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_8/full/models_benchmark_full.csv
+2025-11-18 09:53:37,944 - INFO - [full] Mejor modelo: Ensemble
+2025-11-18 09:53:37,951 - INFO - [full] Calculando permutation importance
+2025-11-18 09:53:37,956 - ERROR - Error durante Round 8: The 'estimator' parameter of permutation_importance must be an object implementing 'fit'. Got <__main__.train_and_evaluate_view.<locals>.EnsembleWrapper object at 0x7f00083dd460> instead.
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models_Round_8.py", line 1029, in main
+    res_full = train_and_evaluate_view("full", X_full, y_full, is_no_hist=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models_Round_8.py", line 818, in train_and_evaluate_view
+    perm_result = permutation_importance(
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 208, in wrapper
+    validate_parameter_constraints(
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 98, in validate_parameter_constraints
+    raise InvalidParameterError(
+sklearn.utils._param_validation.InvalidParameterError: The 'estimator' parameter of permutation_importance must be an object implementing 'fit'. Got <__main__.train_and_evaluate_view.<locals>.EnsembleWrapper object at 0x7f00083dd460> instead.
+2025-11-18 09:53:37,957 - INFO - ==== Round 8 - Fin 2025-11-18T09:53:37.957577 (duración: 0:01:03.321501) ====
+2025-11-18 10:05:40,053 - INFO - Dispositivo detectado: cuda
+2025-11-18 10:05:40,054 - INFO - ==== Round 8 - Inicio 2025-11-18T10:05:40.054470 ====
+2025-11-18 10:05:40,054 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-18 10:05:40,499 - INFO - Dataset base Round 8. Registros: 150161, Features: 61
+2025-11-18 10:05:40,524 - INFO - Aplicando feature engineering avanzado a NO_HISTORY
+2025-11-18 10:05:40,543 - INFO - FULL dataset: Registros=150161, Features=60
+2025-11-18 10:05:40,543 - INFO - NO_HISTORY dataset (con FE): Registros=150161, Features=43
+2025-11-18 10:05:40,549 - INFO - === Round 8 – Entrenamiento vista: full (Feature Enrichment) ===
+2025-11-18 10:05:40,637 - INFO - [full] scale_pos_weight: 32.36
+2025-11-18 10:05:40,637 - INFO - [full] Feature Enrichment - Target Encoding cols: [], Binning cols: []
+2025-11-18 10:05:40,637 - INFO - [full] Entrenando modelo: XGBoost
+2025-11-18 10:05:45,025 - INFO - [full] Modelo XGBoost entrenado. F1 Train: 0.9569 | F1 Test: 0.9457
+2025-11-18 10:05:45,025 - INFO - [full] Entrenando modelo: LightGBM
+2025-11-18 10:06:01,569 - INFO - [full] Modelo LightGBM entrenado. F1 Train: 0.9622 | F1 Test: 0.9499
+2025-11-18 10:06:01,569 - INFO - [full] Creando Ensemble (Voting soft) con XGBoost + LightGBM
+2025-11-18 10:06:01,754 - INFO - [full] Entrenando Ensemble (XGB+LGBM) en submuestra de 30000 registros
+2025-11-18 10:06:05,644 - INFO - [full] Ensemble entrenado. F1 Train: 0.9680 | F1 Test: 0.9543
+2025-11-18 10:06:05,646 - INFO - [full] Benchmark guardado en /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_8/full/models_benchmark_full.csv
+2025-11-18 10:06:05,646 - INFO - [full] Mejor modelo: Ensemble
+2025-11-18 10:06:05,651 - INFO - [full] Calculando permutation importance
+2025-11-18 10:06:05,680 - ERROR - Error durante Round 8: The 'X' parameter of permutation_importance must be an array-like. Got <Compressed Sparse Row sparse matrix of dtype 'float64'
+	with 254443 stored elements and shape (5000, 32596)> instead.
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models_Round_8.py", line 1047, in main
+    res_full = train_and_evaluate_view("full", X_full, y_full, is_no_hist=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models_Round_8.py", line 836, in train_and_evaluate_view
+    perm_result = permutation_importance(
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 208, in wrapper
+    validate_parameter_constraints(
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 98, in validate_parameter_constraints
+    raise InvalidParameterError(
+sklearn.utils._param_validation.InvalidParameterError: The 'X' parameter of permutation_importance must be an array-like. Got <Compressed Sparse Row sparse matrix of dtype 'float64'
+	with 254443 stored elements and shape (5000, 32596)> instead.
+2025-11-18 10:06:05,680 - INFO - ==== Round 8 - Fin 2025-11-18T10:06:05.680546 (duración: 0:00:25.626076) ====
+2025-11-18 10:08:16,020 - INFO - Dispositivo detectado: cuda
+2025-11-18 10:08:16,020 - INFO - ==== Round 8 - Inicio 2025-11-18T10:08:16.020656 ====
+2025-11-18 10:08:16,020 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-18 10:08:16,461 - INFO - Dataset base Round 8. Registros: 150161, Features: 61
+2025-11-18 10:08:16,485 - INFO - Aplicando feature engineering avanzado a NO_HISTORY
+2025-11-18 10:08:16,504 - INFO - FULL dataset: Registros=150161, Features=60
+2025-11-18 10:08:16,504 - INFO - NO_HISTORY dataset (con FE): Registros=150161, Features=43
+2025-11-18 10:08:16,511 - INFO - === Round 8 – Entrenamiento vista: full (Feature Enrichment) ===
+2025-11-18 10:08:16,598 - INFO - [full] scale_pos_weight: 32.36
+2025-11-18 10:08:16,598 - INFO - [full] Feature Enrichment - Target Encoding cols: [], Binning cols: []
+2025-11-18 10:08:16,599 - INFO - [full] Entrenando modelo: XGBoost
+2025-11-18 10:08:20,942 - INFO - [full] Modelo XGBoost entrenado. F1 Train: 0.9569 | F1 Test: 0.9457
+2025-11-18 10:08:20,942 - INFO - [full] Entrenando modelo: LightGBM
+2025-11-18 10:08:37,691 - INFO - [full] Modelo LightGBM entrenado. F1 Train: 0.9619 | F1 Test: 0.9499
+2025-11-18 10:08:37,692 - INFO - [full] Creando Ensemble (Voting soft) con XGBoost + LightGBM
+2025-11-18 10:08:37,871 - INFO - [full] Entrenando Ensemble (XGB+LGBM) en submuestra de 30000 registros
+2025-11-18 10:08:41,683 - INFO - [full] Ensemble entrenado. F1 Train: 0.9680 | F1 Test: 0.9537
+2025-11-18 10:08:41,685 - INFO - [full] Benchmark guardado en /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_8/full/models_benchmark_full.csv
+2025-11-18 10:08:41,685 - INFO - [full] Mejor modelo: Ensemble
+2025-11-18 10:08:41,690 - INFO - [full] Calculando permutation importance
+2025-11-18 10:08:41,712 - INFO - [full] Convirtiendo matriz sparse a densa para permutation importance
+2025-11-18 13:57:05,474 - INFO - [full] Reporte clasificación mejor modelo:
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00     29133
+           1       0.95      0.96      0.95       900
+
+    accuracy                           1.00     30033
+   macro avg       0.97      0.98      0.98     30033
+weighted avg       1.00      1.00      1.00     30033
+
+2025-11-18 13:57:05,481 - INFO - === Round 8 – Entrenamiento vista: no_history (Feature Enrichment) ===
+2025-11-18 13:57:05,573 - INFO - [no_history] Aplicando Target Encoding (K-fold) a: ['nivel_educativo', 'tipo_empleo', 'situacion_vivienda']
+2025-11-18 13:57:08,164 - INFO - [no_history] scale_pos_weight: 32.36
+2025-11-18 13:57:08,164 - INFO - [no_history] Feature Enrichment - Target Encoding cols: ['nivel_educativo', 'tipo_empleo', 'situacion_vivienda'], Binning cols: ['ingreso_anual', 'ratio_cuota_ingreso', 'antiguedad_laboral', 'dependientes']
+2025-11-18 13:57:08,164 - INFO - [no_history] Entrenando modelo: XGBoost
+2025-11-18 13:57:16,066 - INFO - [no_history] Modelo XGBoost entrenado. F1 Train: 0.4750 | F1 Test: 0.4499
+2025-11-18 13:57:16,067 - INFO - [no_history] Entrenando modelo: LightGBM
+2025-11-18 13:57:37,909 - INFO - [no_history] Modelo LightGBM entrenado. F1 Train: 0.5237 | F1 Test: 0.4759
+2025-11-18 13:57:37,910 - INFO - [no_history] Creando Ensemble (Voting soft) con XGBoost + LightGBM
+2025-11-18 13:57:38,102 - INFO - [no_history] Entrenando Ensemble (XGB+LGBM) en submuestra de 30000 registros
+2025-11-18 13:57:42,763 - INFO - [no_history] Ensemble entrenado. F1 Train: 0.5100 | F1 Test: 0.4625
+2025-11-18 13:57:42,764 - INFO - [no_history] Benchmark guardado en /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_8/no_history/models_benchmark_no_history.csv
+2025-11-18 13:57:42,764 - INFO - [no_history] Mejor modelo: LightGBM
+2025-11-18 13:57:42,769 - INFO - [no_history] Calculando permutation importance
+2025-11-18 13:57:51,982 - INFO - [no_history] Reporte clasificación mejor modelo:
+              precision    recall  f1-score   support
+
+           0       0.99      0.98      0.98     29133
+           1       0.41      0.56      0.48       900
+
+    accuracy                           0.96     30033
+   macro avg       0.70      0.77      0.73     30033
+weighted avg       0.97      0.96      0.97     30033
+
+2025-11-18 13:57:52,133 - INFO - Informe comparativo FULL vs NO_HISTORY guardado en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_8/model_report_full_vs_no_history.md
+2025-11-18 13:57:52,133 - INFO - ==== Round 8 - Fin 2025-11-18T13:57:52.133904 (duración: 3:49:36.113248) ====

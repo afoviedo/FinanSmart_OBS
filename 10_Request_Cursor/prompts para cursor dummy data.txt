@@ -1,0 +1,408 @@
+========================
+
+Crea un script en Python llamado `generate_clients.py` que genere un dataset sintético de clientes para un proyecto de evaluación de riesgo crediticio (FinanSmart S.A.).
+
+Requisitos del script:
+- Debe generar un CSV con unas 5,000 filas por defecto.
+- Incluir variables de tipo **Sociodemográfica** y **Laboral/Ingreso**, con nombres de columna exactamente como se indican:
+  - client_id
+  - age (18–75)
+  - gender {M, F, Otro}
+  - marital_status {Single, Married, Divorced, Widowed}
+  - education_level {Primary, Secondary, University, Postgraduate}
+  - dependents (0–10)
+  - residence_duration (0–50 años)
+  - housing_status {Owned, Rented, Family}
+  - region_rating (1–5)
+  - employment_length (0–40 años)
+  - employment_type {Permanent, Temporary, Self-employed}
+  - occupation (texto libre)
+  - annual_income (USD)
+  - verified_income (USD)
+  - income_stability_index (0–1)
+
+Condiciones técnicas:
+- Utiliza las librerías `pandas`, `numpy`, `faker` y `argparse`.
+- Incluye una función `generate_clients(n, seed)` que devuelva un DataFrame con los datos.
+- Implementa distribuciones realistas:
+  - Edad con distribución normal entre 18 y 75 años.
+  - Ingreso anual dependiente de educación y tipo de empleo.
+  - Índice de estabilidad entre 0–1, creciente con antigüedad laboral y tipo de empleo.
+- Permite ejecutar el script desde línea de comandos con:
+  ```bash
+  python generate_clients.py --n 5000 --seed 42 --out ./synthetic_data/clients.csv
+
+  ==================================================================================================
+
+Modifica el script actual `generate_clients.py` para incluir nuevos campos que simulen información personal realista y puedan servir para validaciones de OCR en el futuro.
+
+✅ Requisitos específicos:
+
+1️⃣ **Agregar nuevas columnas al DataFrame final:**
+   - `full_name`: nombre completo generado con Faker (localización en español latino).
+   - `national_id`: número de identificación nacional, con formato aleatorio de 8 a 12 dígitos.
+   - `country_code`: código ISO2 del país (elegido de una lista: ["PA", "GT", "SV", "HN", "CR", "DO", "CO", "PE"]).
+
+2️⃣ **Configuración de Faker:**
+   - Usa `fake = Faker('es_MX')` para generar nombres en español.
+   - Asegura reproducibilidad con `Faker.seed(seed)` igual que `numpy.random.seed(seed)`.
+
+3️⃣ **Reglas de generación:**
+   - `full_name`: combina nombre y apellido, por ejemplo `"María Fernanda Paredes López"`.
+   - `national_id`: genera números aleatorios con `''.join(np.random.choice(list('0123456789'), size=np.random.randint(8,13)))`.
+   - `country_code`: elige aleatoriamente de la lista proporcionada con probabilidades balanceadas.
+   - No debe haber duplicados exactos en `client_id` o `national_id`.
+
+4️⃣ **Inserción de las nuevas columnas:**
+   - Inserta las tres columnas (`full_name`, `national_id`, `country_code`) justo después de `client_id` en el DataFrame `df`.
+   - Asegura que se exporten correctamente al CSV.
+
+5️⃣ **No modifiques el resto del comportamiento del script:**
+   - Mantén las mismas distribuciones y lógica de variables existentes.
+   - Mantén los mismos parámetros de CLI (`--n`, `--seed`, `--out`).
+   - No cambies la estructura ni los mensajes de salida.
+
+6️⃣ **Verificación y salida:**
+   - Asegura que el CSV final contenga los nuevos campos correctamente.
+   - Muestra un ejemplo en consola (primeras 3 filas de `full_name`, `national_id`, `country_code`) para confirmar.
+
+💡 **Objetivo final:**
+El nuevo `generate_clients.py` debe generar nombres y documentos verosímiles (en español), manteniendo la coherencia del dataset existente y preparando la base para el futuro script `generate_documents.py`.
+
+
+
+====================================================================================================
+
+Crea un script en Python llamado `generate_credit_history.py` que genere un dataset sintético de historial crediticio asociado a los clientes existentes en `clients.csv`.
+
+🎯 Objetivo:
+Simular el historial crediticio de cada cliente para entrenar modelos de evaluación de riesgo crediticio (FinanSmart S.A.).
+
+📁 Entrada esperada:
+- Un archivo `clients.csv` previamente generado con variables sociodemográficas y laborales.
+- Cada cliente puede tener entre 1 y 4 créditos históricos.
+
+📁 Salida esperada:
+- Un archivo CSV llamado `credit_history.csv` guardado en la carpeta `./synthetic_data/`.
+
+📌 Estructura del CSV resultante:
+
+| Campo | Tipo | Descripción |
+|--------|------|-------------|
+| `loan_id` | string | Identificador único del crédito (formato L00000001, L00000002, etc.) |
+| `client_id` | string | Identificador del cliente (referencia a clients.csv) |
+| `credit_amount` | float | Monto del crédito otorgado en USD |
+| `duration_months` | int | Duración del crédito en meses (6–84) |
+| `interest_rate` | float | Tasa anual del crédito (%) |
+| `loan_purpose` | string | Motivo del préstamo {Personal, Education, Vehicle, Home, Business} |
+| `num_late_payments` | int | Número de pagos atrasados en la vida del préstamo |
+| `previous_default` | int | Indicador binario (1 si el cliente incumplió, 0 si no) |
+| `credit_utilization` | float | Uso promedio de las líneas de crédito (%) |
+| `delinquency_rate` | float | Porcentaje estimado de pagos en mora (%) |
+| `credit_score_sim` | float | Puntuación sintética 300–900, calculada con base en comportamiento y estabilidad |
+
+📐 Reglas de generación y coherencia:
+
+1. Cada `client_id` debe provenir de `clients.csv`.  
+   - Importar el archivo con pandas (`pd.read_csv("synthetic_data/clients.csv")`).
+   - Asignar aleatoriamente entre 1 y 4 préstamos por cliente.
+
+2. Generar variables dependientes del perfil:
+   - `credit_amount`: proporcional a `annual_income` (entre 0.3x y 1.5x del ingreso anual).
+   - `interest_rate`: inversamente proporcional a `income_stability_index`.
+   - `duration_months`: normal entre 12–60 meses (mín 6, máx 84).
+   - `loan_purpose`: distribuido entre {Personal 40%, Vehicle 25%, Home 15%, Education 10%, Business 10%}.
+   - `num_late_payments`: Poisson con media dependiente de `income_stability_index`.
+   - `previous_default`: 1 si el cliente tuvo historial de morosidad alta (>8 pagos tardíos) o baja estabilidad (<0.3).
+   - `credit_utilization`: correlacionada con `num_late_payments` y `annual_income`.
+   - `delinquency_rate`: calculada como `num_late_payments / (duration_months / 12) * 100`, con ruido aleatorio ±10%.
+   - `credit_score_sim`: función sintética tipo scorecard, 300–900:
+     ```python
+     credit_score_sim = 900 - (
+         num_late_payments * 8 +
+         (1 - income_stability_index) * 250 +
+         previous_default * 150
+     )
+     ```
+     (con límites 300–900)
+
+3. Generar ID secuenciales:
+   - `loan_id` formato L0000001, L0000002, etc.
+   - Mantener `client_id` como llave foránea al dataset `clients.csv`.
+
+4. Agregar CLI con argparse:
+   - Argumentos: `--seed`, `--out`, `--clients`.
+   - Por defecto: `--seed 42`, `--out ./synthetic_data/credit_history.csv`, `--clients ./synthetic_data/clients.csv`.
+
+5. Validaciones:
+   - Verificar existencia de `clients.csv` antes de generar.
+   - Asegurar rangos válidos:
+     - `credit_amount > 0`
+     - `interest_rate` entre 5–40%
+     - `credit_score_sim` entre 300–900
+   - Mostrar resumen final: número de créditos, promedio de monto, tasa media.
+
+📦 Dependencias requeridas:
+`pandas`, `numpy`, `argparse`, `os`
+
+💡 El script debe mostrar:
+[OK] credit_history.csv generado (registros=XXXX)
+Promedio monto: $XX,XXX — Tasa media: X.X%
+
+
+Usa la misma estructura de código, comentarios y estilo que el script `generate_clients.py` para mantener consistencia.
+
+
+======================
+
+Crea un script en Python llamado `generate_current_applications.py` que genere un dataset sintético de **solicitudes de crédito vigentes** enlazado con `clients.csv` (FinanSmart S.A.).
+
+🎯 Objetivo
+Simular solicitudes actuales para entrenar modelos de aprobación y predicción de incumplimiento (PD) sin fuga de información (no usar variables que impliquen conocimiento futuro).
+
+📁 Entradas
+- `clients.csv` ya existente (generado por generate_clients.py) con columnas:
+  client_id, age, gender, marital_status, education_level, dependents,
+  residence_duration, housing_status, region_rating, employment_length,
+  employment_type, occupation, annual_income, verified_income, income_stability_index.
+
+📁 Salida
+- `current_applications.csv` en `./synthetic_data/`.
+
+🧱 Esquema del CSV resultante
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| application_id | string | ID único de solicitud (A0000001, A0000002, …) |
+| client_id | string | Llave foránea a clients.csv |
+| loan_id | string | ID del préstamo solicitado (L00000001, L00000002, …) |
+| application_date | date(YYYY-MM-DD) | Fecha de solicitud dentro de los últimos 18 meses |
+| loan_purpose | string | {Personal, Education, Vehicle, Home, Business} |
+| requested_amount | float | Monto solicitado (USD) |
+| duration_months | int | 6–84 meses (preferencia 12–60) |
+| interest_rate_offer | float | % anual ofrecido según riesgo (5–40%) |
+| monthly_installment | float | Cuota estimada en USD (aprox. annuity simple) |
+| dti_ratio | float | Debt-to-Income (cuota mensual / (verified_income/12)) |
+| app_to_income_ratio | float | requested_amount / (verified_income/12) |
+| risk_tier | string | {A, B, C, D, E} según score simulado |
+| approval_recommendation | int | 1=aprobar, 0=rechazar (según umbral interno) |
+| pd_estimated | float | Probabilidad de default estimada (0–1) |
+| default_flag | int | Etiqueta binaria simulada (0/1) **sin usar información futura** |
+| features_version | string | Versión del set de features (p.ej. v1.0) |
+
+📐 Reglas de generación y coherencia
+
+1) Vínculo con clientes
+- Leer `clients.csv` con pandas.
+- Cada fila de salida debe referenciar un `client_id` existente (muestreo con reemplazo permitido).
+- Generar entre 1 y 2 aplicaciones por cliente en promedio (configurable vía `--apps_per_client_mean`).
+
+2) Variables dependientes del perfil
+- `requested_amount`: proporcional a `verified_income`.
+  Rango típico: 0.2× a 1.2× del ingreso anual (con límites 1,500–120,000 USD).
+- `duration_months`: normal 36±18 meses (clip 6–84).
+- `loan_purpose`: {Personal 45%, Vehicle 20%, Home 15%, Education 10%, Business 10%}.
+- Calcular `monthly_installment` usando una aproximación de anualidad:
+  rate_m = interest_rate_offer/12; installment ≈ P * (rate_m / (1 - (1+rate_m)^(-n))).
+- `dti_ratio` = monthly_installment / (verified_income/12), clip 0–2.
+- `app_to_income_ratio` = requested_amount / (verified_income/12), clip 0–40.
+
+3) Riesgo y precio (pricing)
+- Crear un **score base** (no observable) con:
+  score_raw = 100
+              + 25 * income_stability_index
+              + 0.015 * verified_income
+              - 2.0 * dti_ratio * 100
+              + region_rating * 2
+              + f(education_level: Primary:-6, Secondary:0, University:+4, Postgraduate:+8)
+              + f(employment_type: Permanent:+6, Temporary:-8, Self-employed:-2)
+              - dependents * 1.5
+- Convertir a `pd_estimated` con una función logística:
+  pd_estimated = 1 / (1 + exp(-(a + b * score_raw + c * dti_ratio + ε)))
+  Usa coeficientes razonables (e.g., a=1.5, b=-0.03, c=0.8) y ruido ε~N(0,0.4).
+  Clip a [0.01, 0.85].
+- `risk_tier` por quintiles de pd_estimated (A mejor, E peor).
+- `interest_rate_offer` creciente con pd_estimated (mapear 5% en PD=0.01 hasta 40% en PD=0.85 con ligera aleatoriedad).
+- `approval_recommendation` = 1 si pd_estimated ≤ `--pd_threshold` (por defecto 0.25), si no 0.
+
+4) Etiqueta objetivo sin fuga
+- `default_flag` ~ Bernoulli(pd_estimated) (muestra una realización binaria según PD).
+- **No** uses variables que dependan de pagos futuros.
+- Permite ajustar el ratio de positivos con `--target_rate` (recalibrar intercepto a para aproximar ese objetivo global si se indica).
+
+5) IDs y fechas
+- `application_id`: prefijo "A" con secuencia (A0000001…).
+- `loan_id`: prefijo "L" con secuencia (L00000001…).
+- `application_date`: aleatoria en últimos 18 meses, distribución sesgada a los últimos 6.
+
+6) CLI y parámetros
+- `--seed` (default 42) para reproducibilidad.
+- `--clients` ruta a clients.csv (default: ./synthetic_data/clients.csv).
+- `--out` ruta de salida (default: ./synthetic_data/current_applications.csv).
+- `--n_apps` total de aplicaciones a generar (si se especifica, ignora apps_per_client_mean).
+- `--apps_per_client_mean` (default 1.2).
+- `--pd_threshold` (default 0.25).
+- `--target_rate` (opcional, p.ej. 0.18 para ~18% de defaults simulados).
+
+7) Validaciones
+- Verificar existencia de `clients.csv`.
+- Rangos: interest_rate_offer ∈ [5,40], duration_months ∈ [6,84], dti_ratio ∈ [0,2], pd_estimated ∈ [0,1].
+- Sin NaNs en columnas clave.
+- Imprimir resumen:
+  - total filas,
+  - tasa de aprobación,
+  - tasa de default simulada,
+  - promedio de DTI y tasa de interés.
+
+📦 Dependencias
+`pandas`, `numpy`, `argparse`, `datetime`, `os`, `math` (no se requiere Faker).
+
+🧪 Ejemplos de ejecución
+- `python generate_current_applications.py --n_apps 8000 --seed 7`
+- `python generate_current_applications.py --pd_threshold 0.28 --target_rate 0.20`
+- `python generate_current_applications.py --clients ./synthetic_data/clients.csv --out ./synthetic_data/current_applications.csv`
+
+📝 Estilo y consistencia
+- Sigue el estilo y estructura de `generate_clients.py` (funciones puras + sección CLI).
+- Usa mensajes de estado tipo:
+  `[OK] current_applications.csv generado (registros=XXXX)`
+  `Aprobación: XX.X% | Default simulado: XX.X% | DTI medio: X.XX | Tasa media: XX.X%`
+
+
+============================
+
+
+Crea un script en Python llamado `generate_payments.py` que genere un dataset sintético de **pagos mensuales** por préstamo, enlazado con solicitudes actuales (`current_applications.csv`) y, opcionalmente, con historial (`credit_history.csv`).
+
+🎯 Objetivo
+Simular cronogramas de pago mensuales realistas (cuota, interés, capital, atrasos, prepagos, saldo) para entrenar modelos de riesgo/behavioral scoring sin fuga de información.
+
+📁 Entradas
+- `current_applications.csv` (obligatoria) con columnas mínimas:
+  application_id, client_id, loan_id, application_date, requested_amount,
+  duration_months, interest_rate_offer, monthly_installment, pd_estimated, default_flag
+- `credit_history.csv` (opcional) para enriquecer tasas de morosidad previas (si existe).
+
+📁 Salida
+- `payments.csv` en `./synthetic_data/`.
+
+🧱 Esquema del CSV resultante (una fila por mes por préstamo)
+| Campo | Tipo | Descripción |
+|---|---|---|
+| loan_id | string | Llave del préstamo (de current_applications.csv) |
+| client_id | string | Referencia al cliente |
+| application_id | string | Referencia de solicitud |
+| period_index | int | Número de periodo (1..duration_months) |
+| period_date | date(YYYY-MM-DD) | Fecha simulada del periodo (mensual) |
+| scheduled_installment | float | Cuota programada (annuity) |
+| interest_component | float | Interés del periodo |
+| principal_component | float | Capital amortizado |
+| billed_amount | float | Monto facturado (igual a cuota programada salvo eventos) |
+| paid_amount | float | Monto efectivamente pagado en el periodo |
+| payment_date | date | Fecha de pago (puede ser posterior a period_date) |
+| delay_days | int | Días de atraso (>=0) |
+| status | string | {on_time, late, partial, missed, prepaid, charged_off, closed} |
+| remaining_balance | float | Saldo después del pago del periodo |
+| cumulative_late_payments | int | Conteo acumulado de atrasos |
+| rolling_3m_paid_ratio | float | (Σ pagos 3m) / (Σ facturado 3m) |
+| rolling_6m_paid_ratio | float | (Σ pagos 6m) / (Σ facturado 6m) |
+| ever_30dpd | int | Alguna vez ≥30 días de atraso {0,1} |
+| ever_60dpd | int | Alguna vez ≥60 días de atraso {0,1} |
+| prepayment_flag | int | Hubo prepago significativo en el periodo {0,1} |
+| writeoff_flag | int | Castigo/cancelación {0,1} |
+
+📐 Reglas de generación y coherencia
+
+1) Vínculo y calendario
+- Leer `current_applications.csv`. Para cada fila, generar `duration_months` periodos mensuales.
+- `period_date` = `application_date` + k meses (k=1..duration_months).
+- `scheduled_installment` por fórmula de anualidad:
+  rate_m = interest_rate_offer/12
+  cuota = P * (rate_m / (1 - (1+rate_m)^(-n))) si rate_m>0; si rate_m≈0 usar P/n.
+- Interés/principal:
+  interest = saldo_inicial * rate_m
+  principal = scheduled_installment - interest
+  saldo_siguiente = max(saldo_inicial - principal_pagado_real, 0)
+
+2) Comportamiento de pago (sin fuga)
+- Determinar un **perfil de pago** por préstamo según `pd_estimated`:
+  - PD baja (≤0.1): 85–95% on_time, 5–10% late leves (≤10 días), raros prepagos.
+  - PD media (0.1–0.3): mezcla on_time/late/partial, algún 30–60dpd.
+  - PD alta (>0.3): más `late`, `partial`, `missed`; probabilidad de `charged_off`.
+- Generar `delay_days` con distribución mixta:
+  - on_time: 0–3 días
+  - late: 5–25 días
+  - 30dpd/60dpd eventuales para PD altas
+- `paid_amount`:
+  - on_time: ≈ scheduled (±2%)
+  - late: = scheduled pero con fecha desplazada
+  - partial: 40–80% de scheduled
+  - missed: 0
+  - prepaid: scheduled + extra principal (10–60% de saldo)
+- `status` se deriva del patrón (on_time, late, partial, missed, prepaid).
+- `ever_30dpd` y `ever_60dpd` se calculan a lo largo de la vida del préstamo.
+
+3) Prepagos y castigos (write-off)
+- Prepagos: baja probabilidad para PD baja/media; muy baja en PD alta.
+  - Si hay prepago ≥ 50% del saldo → marcar `prepayment_flag=1`.
+- `charged_off` (writeoff_flag=1) aplicable a PD alta y múltiples `missed/late`:
+  - Al activar castigo, fijar `status=charged_off` y `remaining_balance` puede quedarse > 0.
+  - Los periodos restantes se generan con `billed_amount` y `paid_amount` = 0 y estado `charged_off`.
+  - Marcar `default_flag` del préstamo como 1 si aún no lo estaba (solo a nivel agregación, no reescribir entrada).
+
+4) Consistencia contable
+- Redondeos a 2 decimales en montos.
+- `principal_component` + `interest_component` ≈ `scheduled_installment` (salvo partial/missed/prepaid).
+- `remaining_balance` nunca negativo; el último periodo debe tender a 0 si no hay write-off.
+- `billed_amount` normalmente = `scheduled_installment`; puede variar con prepagos/fees (ignorar fees para simplificar).
+
+5) Enriquecimiento opcional con `credit_history.csv`
+- Si se pasa `--credit_history`, aumentar probabilidad de atrasos si `previous_default=1` o `num_late_payments` alto.
+
+6) Métricas rodantes (rolling)
+- `rolling_3m_paid_ratio` y `rolling_6m_paid_ratio`: ventanas móviles por préstamo.
+- `cumulative_late_payments`: contador acumulado por préstamo.
+
+7) CLI y parámetros
+- `--seed` (default 42)
+- `--apps` ruta a current_applications.csv (default: ./synthetic_data/current_applications.csv)
+- `--out` ruta de salida (default: ./synthetic_data/payments.csv)
+- `--credit_history` (opcional) ruta a credit_history.csv
+- `--max_loans` (opcional) limitar número de préstamos a procesar para pruebas
+- `--grace_days_mean` (default 2) media de “tolerancia” on_time
+- `--prepayment_rate` (default 0.05) prob. global de prepagos
+- `--writeoff_rate_adj` (default 1.0) factor multiplicador sobre probabilidad de castigo en PD alta
+
+8) Validaciones
+- Verificar existencia de archivos de entrada.
+- Sin NaNs en columnas clave (loan_id, period_index, billed_amount, paid_amount, status).
+- Rangos razonables:
+  - delay_days ≥ 0
+  - interest_rate_offer ∈ [5,40] afecta cálculo de cuota
+  - paid_amount ≥ 0; remaining_balance ≥ 0
+- Consistencia por préstamo: saldo inicial = requested_amount; saldo final ≈ 0 si no hay write-off.
+
+9) Resumen en consola (por dataset)
+Imprimir:
+- total filas, total préstamos
+- % on_time, late, partial, missed, prepaid, charged_off
+- tasa de `ever_30dpd` y `ever_60dpd`
+- pago/facturación promedio (paid_amount/billed_amount)
+- saldo final medio (no write-off)
+
+📦 Dependencias
+`pandas`, `numpy`, `argparse`, `datetime`, `dateutil` (o lógica propia para sumar meses), `os`, `math`
+
+🧪 Ejemplos de ejecución
+- `python generate_payments.py --seed 7`
+- `python generate_payments.py --apps ./synthetic_data/current_applications.csv --max_loans 200`
+- `python generate_payments.py --credit_history ./synthetic_data/credit_history.csv --writeoff_rate_adj 1.2`
+
+📝 Estilo y consistencia
+- Mantén el estilo modular de `generate_clients.py` / `generate_current_applications.py`:
+  - funciones puras para: cálculo cuota, generación calendario, simulación comportamiento, métricas rolling.
+  - sección CLI con argparse, mensajes `[OK] payments.csv generado (filas=XXXX, préstamos=YYY)` y resumen de KPIs.
+
+
+==========================================================================================
+

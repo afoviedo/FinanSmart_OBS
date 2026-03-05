@@ -1,0 +1,69 @@
+2025-11-30 22:11:45,214 - INFO - GPU detectada: NVIDIA GeForce RTX 5090
+2025-11-30 22:11:45,214 - INFO - ============================================================
+2025-11-30 22:11:45,214 - INFO - Round 3 - Entrenamiento de Modelos de Riesgo Crediticio
+2025-11-30 22:11:45,214 - INFO - Datasets preprocesados (Application & Behavior)
+2025-11-30 22:11:45,214 - INFO - SEPARACIÓN ESTRICTA DE VARIABLES (sin leakage)
+2025-11-30 22:11:45,214 - INFO - ============================================================
+2025-11-30 22:11:45,214 - INFO - Dispositivo: cuda
+2025-11-30 22:11:45,214 - INFO - GPU disponible: True
+2025-11-30 22:11:45,214 - INFO - Cargando dataset Application desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/application_dataset_ready.csv
+2025-11-30 22:11:45,384 - INFO - Cargando dataset Behavior desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/behavior_dataset_ready.csv
+2025-11-30 22:11:45,536 - INFO - Application: Registros: 150161, Columnas: 55
+2025-11-30 22:11:45,536 - INFO - Behavior: Registros: 150161, Columnas: 34
+2025-11-30 22:11:45,536 - INFO - === Round 3 – Entrenamiento vista: application ===
+2025-11-30 22:11:45,556 - INFO - APPLICATION – columnas usadas tras filtrado: 20 de 53 (ejemplos: app_monto_solicitado, app_duracion_meses, app_tasa_interes_ofrecida, app_cuota_mensual, app_ratio_dti, app_ratio_monto_ingreso, app_categoria_riesgoB, app_categoria_riesgoC, app_categoria_riesgoD, app_categoria_riesgoE...)
+2025-11-30 22:11:45,556 - INFO - APPLICATION – Train: 127636 (10.12% default) | Test: 22525 (10.08% default)
+2025-11-30 22:11:45,578 - INFO - APPLICATION – Usando submuestra de 30000 muestras para GridSearch (de 127636 totales)
+2025-11-30 22:11:45,578 - INFO - [APPLICATION] Entrenando LogisticRegression...
+2025-11-30 22:11:47,697 - INFO - APPLICATION - LogisticRegression - F1_train: 0.3025 | F1_test: 0.2994 | ROC AUC: 0.7073 | Gini: 0.4147 | KS: 0.3327 | PR AUC: 0.2041
+2025-11-30 22:11:47,766 - INFO - [APPLICATION] Entrenando RandomForest...
+2025-11-30 22:13:13,235 - INFO - APPLICATION - RandomForest - F1_train: 0.7906 | F1_test: 0.2311 | ROC AUC: 0.6903 | Gini: 0.3805 | KS: 0.3169 | PR AUC: 0.1969
+2025-11-30 22:13:13,302 - INFO - [APPLICATION] Entrenando XGBoost...
+2025-11-30 22:13:50,785 - INFO - APPLICATION - XGBoost - F1_train: 0.3136 | F1_test: 0.3062 | ROC AUC: 0.7152 | Gini: 0.4304 | KS: 0.3478 | PR AUC: 0.2119
+2025-11-30 22:13:50,852 - INFO - [APPLICATION] Entrenando LightGBM...
+2025-11-30 22:14:52,592 - INFO - APPLICATION - LightGBM - F1_train: 0.3291 | F1_test: 0.3059 | ROC AUC: 0.7138 | Gini: 0.4276 | KS: 0.3438 | PR AUC: 0.2101
+2025-11-30 22:14:52,658 - INFO - [APPLICATION] Entrenando MLP...
+2025-11-30 22:14:58,658 - INFO - APPLICATION - MLP - F1_train: 0.0000 | F1_test: 0.0000 | ROC AUC: 0.7009 | Gini: 0.4018 | KS: 0.3204 | PR AUC: 0.1975
+2025-11-30 22:14:58,740 - INFO - APPLICATION – Mejor modelo: XGBoost (ROC AUC: 0.7152)
+2025-11-30 22:14:58,770 - INFO - 
+application - Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.94      0.73      0.83     20255
+           1       0.20      0.61      0.31      2270
+
+    accuracy                           0.72     22525
+   macro avg       0.57      0.67      0.57     22525
+weighted avg       0.87      0.72      0.77     22525
+
+2025-11-30 22:15:26,107 - INFO - === Round 3 – Entrenamiento vista: behavior ===
+2025-11-30 22:15:26,121 - INFO - BEHAVIOR – usando todas las columnas: 32
+2025-11-30 22:15:26,121 - INFO - BEHAVIOR – Train: 127636 (10.12% default) | Test: 22525 (10.08% default)
+2025-11-30 22:15:26,148 - INFO - BEHAVIOR – Usando submuestra de 30000 muestras para GridSearch (de 127636 totales)
+2025-11-30 22:15:26,148 - INFO - [BEHAVIOR] Entrenando LogisticRegression...
+2025-11-30 22:15:28,228 - INFO - BEHAVIOR - LogisticRegression - F1_train: 0.3148 | F1_test: 0.3157 | ROC AUC: 0.7376 | Gini: 0.4751 | KS: 0.3710 | PR AUC: 0.2217
+2025-11-30 22:15:28,320 - INFO - [BEHAVIOR] Entrenando RandomForest...
+2025-11-30 22:17:42,515 - INFO - BEHAVIOR - RandomForest - F1_train: 0.3715 | F1_test: 0.3200 | ROC AUC: 0.7381 | Gini: 0.4762 | KS: 0.3749 | PR AUC: 0.2132
+2025-11-30 22:17:42,580 - INFO - [BEHAVIOR] Entrenando XGBoost...
+2025-11-30 22:17:47,413 - INFO - BEHAVIOR - XGBoost - F1_train: 0.3149 | F1_test: 0.3107 | ROC AUC: 0.7442 | Gini: 0.4884 | KS: 0.3847 | PR AUC: 0.2221
+2025-11-30 22:17:47,481 - INFO - [BEHAVIOR] Entrenando LightGBM...
+2025-11-30 22:18:50,117 - INFO - BEHAVIOR - LightGBM - F1_train: 0.3370 | F1_test: 0.3141 | ROC AUC: 0.7410 | Gini: 0.4820 | KS: 0.3795 | PR AUC: 0.2195
+2025-11-30 22:18:50,185 - INFO - [BEHAVIOR] Entrenando MLP...
+2025-11-30 22:18:55,592 - INFO - BEHAVIOR - MLP - F1_train: 0.0052 | F1_test: 0.0018 | ROC AUC: 0.7363 | Gini: 0.4726 | KS: 0.3703 | PR AUC: 0.2115
+2025-11-30 22:18:55,676 - INFO - BEHAVIOR – Mejor modelo: XGBoost (ROC AUC: 0.7442)
+2025-11-30 22:18:55,708 - INFO - 
+behavior - Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.95      0.69      0.80     20255
+           1       0.20      0.69      0.31      2270
+
+    accuracy                           0.69     22525
+   macro avg       0.58      0.69      0.56     22525
+weighted avg       0.88      0.69      0.75     22525
+
+2025-11-30 22:19:07,549 - INFO - === Comparación APPLICATION vs BEHAVIOR ===
+2025-11-30 22:19:07,655 - INFO - APPLICATION: 0.7152 | BEHAVIOR: 0.7442 | Diferencia: -0.0290
+2025-11-30 22:19:07,655 - INFO - ============================================================
+2025-11-30 22:19:07,655 - INFO - Round 3 completado exitosamente
+2025-11-30 22:19:07,655 - INFO - ============================================================

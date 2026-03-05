@@ -1,0 +1,6 @@
+Model,F1_Train,F1_Test,Best_Params
+LogisticRegression,0.0743529411764706,0.06776379477250725,"{'model__C': 0.1, 'model__penalty': 'l2', 'model__solver': 'lbfgs'}"
+RandomForest,0.8176542455711667,0.7054263565891473,"{'model__max_depth': None, 'model__min_samples_leaf': 1, 'model__min_samples_split': 5, 'model__n_estimators': 300}"
+XGBoost,0.9759648399945062,0.9544962080173348,"{'model__colsample_bytree': 1.0, 'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__n_estimators': 400, 'model__subsample': 1.0}"
+LightGBM,0.9761346392605876,0.956759715380405,"{'model__learning_rate': 0.1, 'model__max_depth': 10, 'model__min_child_samples': 20, 'model__n_estimators': 200, 'model__num_leaves': 31}"
+MLP,0.7477424992717739,0.6092089728453365,"{'model__mlp__alpha': 0.001, 'model__mlp__hidden_layer_sizes': (256, 128), 'model__mlp__learning_rate_init': 0.01}"

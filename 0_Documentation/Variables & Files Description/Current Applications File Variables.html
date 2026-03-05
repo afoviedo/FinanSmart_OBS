@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación de Variables - current_applications.csv | FinanSmart S.A.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .intro {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .intro h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .intro ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .variables-section {
+            padding: 30px;
+        }
+
+        .variables-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .variable-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .variable-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .variable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .variable-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .variable-type {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .variable-description {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .variable-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #555;
+        }
+
+        .formula-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            color: #1976D2;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, #667eea, transparent);
+            margin: 30px 0;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e9ecef;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .variable-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .variable-type {
+                margin-top: 10px;
+            }
+
+            .variable-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Documentación de Variables</h1>
+            <p>current_applications.csv - Solicitudes de Crédito Vigentes</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">FinanSmart S.A. - Synthetic Data Generator v1.0</p>
+        </header>
+
+        <div class="intro">
+            <h2>📖 Descripción General</h2>
+            <p>
+                Este documento describe todas las variables contenidas en el archivo <strong>current_applications.csv</strong>,
+                generado por el script <code>generate_current_applications.py</code>. El dataset contiene solicitudes de crédito
+                vigentes enlazadas con el archivo <code>clients.csv</code> y está diseñado para entrenar modelos de aprobación
+                crediticia y predicción de incumplimiento (PD) sin fuga de información.
+            </p>
+            <p><strong>Características principales:</strong></p>
+            <ul>
+                <li>Enlace con clientes existentes mediante <code>client_id</code> (Foreign Key)</li>
+                <li>Variables de riesgo calculadas sin usar información futura</li>
+                <li>Etiqueta de default simulada basada en PD estimada</li>
+                <li>Diseñado para modelos de machine learning</li>
+            </ul>
+        </div>
+
+        <div class="variables-section">
+            <h2>🔑 Variables del Dataset</h2>
+
+            <!-- application_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">application_id</span>
+                    <span class="variable-type">STRING</span>
+                </div>
+                <div class="variable-description">
+                    <p>Identificador único de la solicitud de crédito. Formato: A0000001, A0000002, etc.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Formato</div>
+                        <div class="detail-value">A + 7 dígitos (ej: A0000001)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Unicidad</div>
+                        <div class="detail-value">Único por registro</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Clave primaria</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- client_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">client_id</span>
+                    <span class="variable-type">STRING</span>
+                </div>
+                <div class="variable-description">
+                    <p>Identificador del cliente que realiza la solicitud. Llave foránea que referencia a <code>clients.csv</code>.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Formato</div>
+                        <div class="detail-value">C + 7 dígitos (ej: C0000001)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Relación</div>
+                        <div class="detail-value">Foreign Key → clients.csv</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Muestreo</div>
+                        <div class="detail-value">Con reemplazo (1-2 apps/cliente promedio)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <strong>ℹ️ Nota:</strong> Un mismo cliente puede tener múltiples solicitudes. El muestreo permite
+                    reemplazo para simular clientes con múltiples aplicaciones.
+                </div>
+            </div>
+
+            <!-- loan_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">loan_id</span>
+                    <span class="variable-type">STRING</span>
+                </div>
+                <div class="variable-description">
+                    <p>Identificador único del préstamo asociado a la solicitud. Formato: L00000001, L00000002, etc.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Formato</div>
+                        <div class="detail-value">L + 8 dígitos (ej: L00000001)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Unicidad</div>
+                        <div class="detail-value">Único por registro</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Identificación de préstamo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- application_date -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">application_date</span>
+                    <span class="variable-type">DATE</span>
+                </div>
+                <div class="variable-description">
+                    <p>Fecha de solicitud del crédito. Generada aleatoriamente dentro de los últimos 18 meses, con distribución sesgada hacia los últimos 6 meses (70% probabilidad).</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Formato</div>
+                        <div class="detail-value">YYYY-MM-DD (ISO 8601)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">Últimos 18 meses desde fecha actual</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Distribución</div>
+                        <div class="detail-value">70% últimos 6 meses, 30% meses 7-18</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- loan_purpose -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">loan_purpose</span>
+                    <span class="variable-type">CATEGORICAL</span>
+                </div>
+                <div class="variable-description">
+                    <p>Propósito del préstamo solicitado. Categoría que indica para qué se utilizará el crédito.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valores Posibles</div>
+                        <div class="detail-value">Personal, Education, Vehicle, Home, Business</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Distribución</div>
+                        <div class="detail-value">
+                            Personal: 45%<br>
+                            Vehicle: 20%<br>
+                            Home: 15%<br>
+                            Education: 10%<br>
+                            Business: 10%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- requested_amount -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">requested_amount</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Monto solicitado del préstamo en USD. Calculado de forma proporcional al ingreso anual verificado del cliente, con factores aleatorios entre 0.2x y 1.2x del ingreso anual.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">1,500 - 120,000 USD</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">verified_income × factor (0.2 - 1.2)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">2 decimales</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    requested_amount = verified_income × U(0.2, 1.2)<br>
+                    requested_amount = clip(requested_amount, 1500, 120000)
+                </div>
+            </div>
+
+            <!-- duration_months -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">duration_months</span>
+                    <span class="variable-type">INTEGER</span>
+                </div>
+                <div class="variable-description">
+                    <p>Duración del préstamo en meses. Generada usando una distribución normal recortada, centrada en 36 meses con desviación estándar de 18 meses.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">6 - 84 meses</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Distribución</div>
+                        <div class="detail-value">Normal(μ=36, σ=18) recortada</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Preferencia</div>
+                        <div class="detail-value">12-60 meses (mayor probabilidad)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- interest_rate_offer -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">interest_rate_offer</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Tasa de interés anual ofrecida (%). Calculada en función de la probabilidad de default estimada (PD), con mapeo lineal desde 5% (PD baja) hasta 40% (PD alta), más ruido aleatorio para realismo.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">5.0% - 40.0%</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">Función de pd_estimated + ruido</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">2 decimales</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    base_rate = 5.0 + (pd_estimated - 0.01) / (0.85 - 0.01) × (40.0 - 5.0)<br>
+                    interest_rate = base_rate + N(0, 1.0)<br>
+                    interest_rate = clip(interest_rate, 5.0, 40.0)
+                </div>
+            </div>
+
+            <!-- monthly_installment -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">monthly_installment</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Cuota mensual estimada del préstamo en USD. Calculada usando la fórmula de anualidad (amortización), considerando el monto solicitado, tasa de interés y duración.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">Fórmula de anualidad</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Fórmula</div>
+                        <div class="detail-value">P × (r × (1+r)^n) / ((1+r)^n - 1)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">2 decimales</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    r = interest_rate_offer / 12 (tasa mensual)<br>
+                    P = requested_amount (principal)<br>
+                    n = duration_months<br>
+                    monthly_installment = P × (r × (1+r)^n) / ((1+r)^n - 1)
+                </div>
+            </div>
+
+            <!-- dti_ratio -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">dti_ratio</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Ratio de Deuda a Ingreso (Debt-to-Income). Representa la proporción del ingreso mensual que se destinaría al pago de la cuota. Es un indicador clave de capacidad de pago.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">0.0 - 2.0</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">monthly_installment / monthly_income</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">4 decimales</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    monthly_income = verified_income / 12<br>
+                    dti_ratio = monthly_installment / monthly_income<br>
+                    dti_ratio = clip(dti_ratio, 0.0, 2.0)
+                </div>
+                <div class="warning-box">
+                    <strong>⚠️ Importante:</strong> Valores altos de DTI (>0.4) indican mayor riesgo de incumplimiento.
+                    Este ratio se usa en el cálculo del score de riesgo.
+                </div>
+            </div>
+
+            <!-- app_to_income_ratio -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">app_to_income_ratio</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Ratio de Monto Solicitado a Ingreso Mensual. Indica cuántas veces el ingreso mensual representa el monto solicitado. Útil para evaluar la proporcionalidad de la solicitud.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">0.0 - 40.0</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">requested_amount / monthly_income</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">2 decimales</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    monthly_income = verified_income / 12<br>
+                    app_to_income_ratio = requested_amount / monthly_income<br>
+                    app_to_income_ratio = clip(app_to_income_ratio, 0.0, 40.0)
+                </div>
+            </div>
+
+            <!-- risk_tier -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">risk_tier</span>
+                    <span class="variable-type">CATEGORICAL</span>
+                </div>
+                <div class="variable-description">
+                    <p>Nivel de riesgo crediticio asignado según quintiles de la probabilidad de default estimada. Clasifica a los solicitantes en categorías de riesgo de A (mejor) a E (peor).</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valores Posibles</div>
+                        <div class="detail-value">A, B, C, D, E</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Criterio</div>
+                        <div class="detail-value">Quintiles de pd_estimated</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Mejor Riesgo</div>
+                        <div class="detail-value">A (pd_estimated < 0.17)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Peor Riesgo</div>
+                        <div class="detail-value">E (pd_estimated ≥ 0.68)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <strong>ℹ️ Distribución por Quintiles:</strong><br>
+                    A: pd_estimated < 0.17 (quintil 1)<br>
+                    B: 0.17 ≤ pd_estimated < 0.34 (quintil 2)<br>
+                    C: 0.34 ≤ pd_estimated < 0.51 (quintil 3)<br>
+                    D: 0.51 ≤ pd_estimated < 0.68 (quintil 4)<br>
+                    E: pd_estimated ≥ 0.68 (quintil 5)
+                </div>
+            </div>
+
+            <!-- approval_recommendation -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">approval_recommendation</span>
+                    <span class="variable-type">BINARY</span>
+                </div>
+                <div class="variable-description">
+                    <p>Recomendación de aprobación del crédito. Variable binaria que indica si la solicitud debería ser aprobada (1) o rechazada (0) según un umbral interno de probabilidad de default.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valores</div>
+                        <div class="detail-value">0 = Rechazar, 1 = Aprobar</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Criterio</div>
+                        <div class="detail-value">pd_estimated ≤ pd_threshold</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Umbral Default</div>
+                        <div class="detail-value">0.25 (25%)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Variable objetivo para modelos de aprobación</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    approval_recommendation = 1 si pd_estimated ≤ pd_threshold<br>
+                    approval_recommendation = 0 si pd_estimated > pd_threshold<br>
+                    (pd_threshold por defecto = 0.25)
+                </div>
+            </div>
+
+            <!-- pd_estimated -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">pd_estimated</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Probabilidad de Default estimada. Representa la probabilidad estimada de que el cliente incumpla con el pago del préstamo. Calculada usando una función logística basada en un score de riesgo interno.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">0.01 - 0.85 (1% - 85%)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">Función logística (sigmoid)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">4 decimales</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Variable clave para pricing y aprobación</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    score_raw = 100 + 25×income_stability + 0.015×verified_income<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 2.0×dti_ratio×100 + 2×region_rating<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ f(education) + f(employment) - 1.5×dependents<br><br>
+                    logit = 1.5 - 0.03×score_raw + 0.8×dti_ratio + ε<br>
+                    pd_estimated = 1 / (1 + exp(-logit))<br>
+                    pd_estimated = clip(pd_estimated, 0.01, 0.85)
+                </div>
+                <div class="info-box">
+                    <strong>ℹ️ Componentes del Score:</strong><br>
+                    • Income Stability: +25 puntos por unidad de índice<br>
+                    • Verified Income: +0.015 puntos por USD<br>
+                    • DTI Ratio: -200 puntos por unidad de DTI<br>
+                    • Region Rating: +2 puntos por nivel<br>
+                    • Education: Primary(-6), Secondary(0), University(+4), Postgraduate(+8)<br>
+                    • Employment: Permanent(+6), Temporary(-8), Self-employed(-2)<br>
+                    • Dependents: -1.5 puntos por dependiente
+                </div>
+            </div>
+
+            <!-- default_flag -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">default_flag</span>
+                    <span class="variable-type">BINARY</span>
+                </div>
+                <div class="variable-description">
+                    <p>Etiqueta binaria de incumplimiento (default). Variable objetivo simulada que indica si el cliente incumplió con el pago (1) o no (0). Generada mediante muestreo binomial usando pd_estimated como probabilidad, sin usar información futura.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valores</div>
+                        <div class="detail-value">0 = No default, 1 = Default</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Generación</div>
+                        <div class="detail-value">Bernoulli(pd_estimated)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Sin Fuga</div>
+                        <div class="detail-value">No usa información futura</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Variable objetivo para modelos de PD</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    default_flag ~ Bernoulli(pd_estimated)<br>
+                    P(default_flag = 1) = pd_estimated<br>
+                    P(default_flag = 0) = 1 - pd_estimated
+                </div>
+                <div class="warning-box">
+                    <strong>⚠️ Importante:</strong> Esta variable es sintética y se genera para entrenar modelos.
+                    No representa defaults reales, sino una realización probabilística basada en pd_estimated.
+                    El diseño evita fuga de información (data leakage) al no usar variables que impliquen
+                    conocimiento futuro.
+                </div>
+            </div>
+
+            <!-- features_version -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">features_version</span>
+                    <span class="variable-type">STRING</span>
+                </div>
+                <div class="variable-description">
+                    <p>Versión del conjunto de features utilizado. Identifica la versión del esquema de variables y metodología de cálculo empleada en la generación del dataset.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valor Actual</div>
+                        <div class="detail-value">v1.0</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Trazabilidad y versionado</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Consistencia</div>
+                        <div class="detail-value">Mismo valor para todos los registros</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="variables-section">
+            <h2>📊 Metodología de Generación</h2>
+
+            <div class="info-box">
+                <h3 style="margin-bottom: 10px;">Proceso de Generación</h3>
+                <ol style="margin-left: 20px; line-height: 2;">
+                    <li><strong>Lectura de Clientes:</strong> Se lee el archivo clients.csv con información demográfica y financiera.</li>
+                    <li><strong>Muestreo:</strong> Se seleccionan clientes con reemplazo (1-2 aplicaciones por cliente en promedio).</li>
+                    <li><strong>Generación de Variables Básicas:</strong> Se generan loan_purpose, requested_amount, duration_months, application_date.</li>
+                    <li><strong>Cálculo Iterativo:</strong> Se calcula score_raw, pd_estimated, interest_rate_offer, monthly_installment, dti_ratio (con iteración para consistencia).</li>
+                    <li><strong>Clasificación:</strong> Se asigna risk_tier y approval_recommendation basado en pd_estimated.</li>
+                    <li><strong>Etiqueta de Default:</strong> Se genera default_flag mediante muestreo binomial usando pd_estimated.</li>
+                </ol>
+            </div>
+
+            <div class="warning-box">
+                <h3 style="margin-bottom: 10px;">Prevención de Fuga de Información</h3>
+                <p>El diseño del dataset garantiza que no haya fuga de información (data leakage):</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>No se usan variables que dependan de eventos futuros.</li>
+                    <li>default_flag se genera usando solo información disponible al momento de la solicitud.</li>
+                    <li>pd_estimated se calcula usando solo variables del perfil del cliente y características de la solicitud.</li>
+                    <li>No se incluyen variables de historial de pagos futuros.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="variables-section">
+            <h2>🔧 Parámetros de Configuración</h2>
+
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">Parámetros CLI</span>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">--seed</div>
+                        <div class="detail-value">Semilla aleatoria (default: 42)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--clients</div>
+                        <div class="detail-value">Ruta a clients.csv (default: ./synthetic_data/clients.csv)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--out</div>
+                        <div class="detail-value">Ruta de salida (default: ./synthetic_data/current_applications.csv)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--n_apps</div>
+                        <div class="detail-value">Número total de aplicaciones (opcional)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--apps_per_client_mean</div>
+                        <div class="detail-value">Promedio de apps por cliente (default: 1.2)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--pd_threshold</div>
+                        <div class="detail-value">Umbral de PD para aprobación (default: 0.25)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--target_rate</div>
+                        <div class="detail-value">Tasa objetivo de defaults (opcional)</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>FinanSmart S.A. - Documentación de Variables</p>
+            <p style="font-size: 0.9em; margin-top: 5px;">Generado: 2025 | Versión del Dataset: v1.0</p>
+        </footer>
+    </div>
+</body>
+</html>
+

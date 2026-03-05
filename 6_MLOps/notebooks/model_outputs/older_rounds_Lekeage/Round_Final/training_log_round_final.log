@@ -1,0 +1,51 @@
+2025-11-18 15:05:09,755 - INFO - Dispositivo detectado: cuda
+2025-11-18 15:05:09,756 - INFO - ==== Round Final - Inicio 2025-11-18T15:05:09.756127 ====
+2025-11-18 15:05:09,756 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-18 15:05:10,303 - INFO - Dataset base Round Final. Registros: 150161, Features: 61
+2025-11-18 15:05:10,334 - INFO - Aplicando feature engineering avanzado a NO_HISTORY
+2025-11-18 15:05:10,355 - INFO - FULL dataset: Registros=150161, Features=60
+2025-11-18 15:05:10,355 - INFO - NO_HISTORY dataset (con FE): Registros=150161, Features=43
+2025-11-18 15:05:10,362 - INFO - ============================================================
+2025-11-18 15:05:10,362 - INFO - Entrenando modelo FULL (Ensemble XGB+LGBM)
+2025-11-18 15:05:10,362 - INFO - ============================================================
+2025-11-18 15:05:10,362 - INFO - === Round Final – Entrenamiento vista: FULL (Ensemble XGB+LGBM) ===
+2025-11-18 15:05:10,420 - INFO - [full] scale_pos_weight: 32.36
+2025-11-18 15:05:10,997 - INFO - [full] Entrenando modelos base: XGBoost y LightGBM
+2025-11-18 15:05:52,407 - INFO - [full] Creando Ensemble (Voting soft) con XGBoost + LightGBM
+2025-11-18 15:05:52,408 - INFO - [full] Entrenando Ensemble en train completo
+2025-11-18 15:06:28,791 - INFO - [full] Evaluando modelo Ensemble
+2025-11-18 15:06:33,025 - INFO - [full] Ensemble entrenado. F1 Train: 0.9994 | F1 Test: 0.9553 | ROC AUC: 0.9998 | PR AUC: 0.9929
+2025-11-18 15:06:33,029 - INFO - [full] Reporte clasificación:
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00     29133
+           1       0.93      0.98      0.96       900
+
+    accuracy                           1.00     30033
+   macro avg       0.96      0.99      0.98     30033
+weighted avg       1.00      1.00      1.00     30033
+
+2025-11-18 15:06:33,080 - INFO - [full] Pipeline guardado en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_Final/full/ensemble_full_pipeline.joblib
+2025-11-18 15:06:33,229 - INFO - ============================================================
+2025-11-18 15:06:33,229 - INFO - Entrenando modelo NO_HISTORY (LightGBM)
+2025-11-18 15:06:33,229 - INFO - ============================================================
+2025-11-18 15:06:33,229 - INFO - === Round Final – Entrenamiento vista: NO_HISTORY (LightGBM) ===
+2025-11-18 15:06:33,280 - INFO - [no_history] scale_pos_weight: 32.36
+2025-11-18 15:06:33,287 - INFO - [no_history] Entrenando modelo LightGBM
+2025-11-18 15:06:33,287 - INFO - [no_history] Entrenando pipeline completo
+2025-11-18 15:06:37,908 - INFO - [no_history] Evaluando modelo LightGBM
+2025-11-18 15:06:39,771 - INFO - [no_history] LightGBM entrenado. F1 Train: 0.5652 | F1 Test: 0.4675 | ROC AUC: 0.8131 | PR AUC: 0.3843
+2025-11-18 15:06:39,775 - INFO - [no_history] Reporte clasificación:
+              precision    recall  f1-score   support
+
+           0       0.99      0.97      0.98     29133
+           1       0.37      0.63      0.47       900
+
+    accuracy                           0.96     30033
+   macro avg       0.68      0.80      0.72     30033
+weighted avg       0.97      0.96      0.96     30033
+
+2025-11-18 15:06:39,800 - INFO - [no_history] Pipeline guardado en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_Final/no_history/lightgbm_no_history_pipeline.joblib
+2025-11-18 15:06:39,923 - INFO - Generando gráficas comparativas FULL vs NO_HISTORY
+2025-11-18 15:06:40,085 - INFO - Informe comparativo guardado en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_Final/model_report_full_vs_no_history.md
+2025-11-18 15:06:40,085 - INFO - ==== Round Final - Fin 2025-11-18T15:06:40.085623 (duración: 0:01:30.329496) ====

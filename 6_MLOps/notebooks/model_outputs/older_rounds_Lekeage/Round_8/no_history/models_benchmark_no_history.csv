@@ -1,0 +1,4 @@
+Model,F1_Train,F1_Test,Best_Params
+XGBoost,0.474989749897499,0.4498977505112474,"{'model__colsample_bytree': 0.8, 'model__learning_rate': 0.05, 'model__max_depth': 5, 'model__n_estimators': 300, 'model__subsample': 0.8}"
+LightGBM,0.523689576586302,0.47587511825922424,"{'model__bagging_fraction': 0.8, 'model__feature_fraction': 0.8, 'model__learning_rate': 0.03, 'model__max_depth': 8, 'model__min_child_samples': 5, 'model__n_estimators': 400, 'model__num_leaves': 63}"
+Ensemble,0.5100405785037977,0.4625,Voting(soft): XGB+LGBM + Feature Enrichment

@@ -1,0 +1,21 @@
+2025-11-21 20:31:05,092 - INFO - GPU detectada: NVIDIA GeForce RTX 5090
+2025-11-21 20:31:05,092 - INFO - ============================================================
+2025-11-21 20:31:05,092 - INFO - Round 1 - Entrenamiento de Modelos de Riesgo Crediticio
+2025-11-21 20:31:05,092 - INFO - Sin Data Leakage - Nuevo Punto de Partida
+2025-11-21 20:31:05,092 - INFO - ============================================================
+2025-11-21 20:31:05,092 - INFO - Dispositivo: cuda
+2025-11-21 20:31:05,092 - INFO - GPU disponible: True
+2025-11-21 20:31:05,093 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-21 20:31:05,556 - INFO - Dataset base Round 1. Registros: 150161, Features: 61
+2025-11-21 20:31:05,606 - INFO - FULL: 59 features | NO_HISTORY: 34 features (eliminadas 25)
+2025-11-21 20:31:05,606 - INFO - Aplicando feature engineering básico a NO_HISTORY
+2025-11-21 20:31:05,616 - INFO - === Round 1 – Entrenamiento vista: full ===
+2025-11-21 20:31:05,669 - INFO - Train: 120128 (3.00% default) | Test: 30033 (3.00% default)
+2025-11-21 20:31:05,710 - INFO - Convertida fecha 'app_fecha_solicitud' a numérico (timestamp)
+2025-11-21 20:31:05,804 - INFO - Target Encoding aplicado a 9 variables categóricas: ['app_proposito_prestamo', 'app_categoria_riesgo', 'codigo_pais', 'genero', 'estado_civil']
+2025-11-21 20:31:05,846 - INFO - Usando submuestra de 30000 muestras para GridSearch (de 120128 totales)
+2025-11-21 20:31:05,846 - INFO - Entrenando LogisticRegression...
+2025-11-21 20:31:12,842 - INFO - Re-entrenando mejor modelo con dataset completo...
+2025-11-21 20:31:14,606 - INFO - LogisticRegression - F1: 0.7749 | ROC AUC: 0.9981 | PR AUC: 0.9392
+2025-11-21 20:31:14,718 - INFO - Entrenando RandomForest...
+2025-11-21 20:31:57,272 - INFO - Re-entrenando mejor modelo con dataset completo...

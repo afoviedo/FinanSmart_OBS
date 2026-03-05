@@ -1,0 +1,266 @@
+2025-11-15 20:08:21,594 - INFO - Dispositivo detectado: cuda
+2025-11-15 20:08:21,594 - INFO - ==== Inicio de entrenamiento 2025-11-15T20:08:21.594470 ====
+2025-11-15 20:08:21,594 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-15 20:08:22,434 - INFO - Dataset cargado. Registros: 150161, Features: 60
+2025-11-15 20:08:22,435 - INFO - Tasa de default: 3.00%
+2025-11-15 20:08:22,516 - ERROR - Error durante el entrenamiento: OneHotEncoder.__init__() got an unexpected keyword argument 'sparse'
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 422, in <module>
+    train_and_evaluate()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 209, in train_and_evaluate
+    OneHotEncoder(handle_unknown="ignore", sparse=True),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: OneHotEncoder.__init__() got an unexpected keyword argument 'sparse'
+2025-11-15 20:08:22,517 - INFO - ==== Fin de entrenamiento 2025-11-15T20:08:22.517305 (duración: 0:00:00.922835) ====
+2025-11-15 20:40:51,405 - INFO - Dispositivo detectado: cuda
+2025-11-15 20:40:51,405 - INFO - ==== Inicio de entrenamiento 2025-11-15T20:40:51.405940 ====
+2025-11-15 20:40:51,406 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-15 20:40:51,863 - INFO - Dataset cargado. Registros: 150161, Features: 60
+2025-11-15 20:40:51,863 - INFO - Tasa de default: 3.00%
+2025-11-15 20:40:51,922 - INFO - scale_pos_weight: 32.36
+2025-11-15 20:40:51,922 - ERROR - Error durante el entrenamiento: TabModel.__init__() got an unexpected keyword argument 'max_epochs'
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 421, in <module>
+    train_and_evaluate()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 222, in train_and_evaluate
+    model_space = build_model_space(scale_pos_weight)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 146, in build_model_space
+    "estimator": TabNetClassifier(
+                 ^^^^^^^^^^^^^^^^^
+TypeError: TabModel.__init__() got an unexpected keyword argument 'max_epochs'
+2025-11-15 20:40:51,923 - INFO - ==== Fin de entrenamiento 2025-11-15T20:40:51.923036 (duración: 0:00:00.517096) ====
+2025-11-15 20:41:44,449 - INFO - Dispositivo detectado: cuda
+2025-11-15 20:41:44,449 - INFO - ==== Inicio de entrenamiento 2025-11-15T20:41:44.449646 ====
+2025-11-15 20:41:44,449 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-15 20:41:44,906 - INFO - Dataset cargado. Registros: 150161, Features: 60
+2025-11-15 20:41:44,907 - INFO - Tasa de default: 3.00%
+2025-11-15 20:41:44,969 - INFO - scale_pos_weight: 32.36
+2025-11-15 20:41:44,978 - INFO - Entrenando modelo: XGBoost
+2025-11-15 20:41:53,254 - ERROR - Error durante el entrenamiento: 
+All the 96 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+96 fits failed with the following error:
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 859, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/pipeline.py", line 663, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params["fit"])
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/core.py", line 774, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1803, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/core.py", line 774, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/training.py", line 199, in train
+    bst.update(dtrain, iteration=i, fobj=obj)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/core.py", line 2433, in update
+    _check_call(
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/core.py", line 323, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: Invalid Input: 'gpu_hist', valid values are: {'approx', 'auto', 'exact', 'hist'}
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 418, in <module>
+    train_and_evaluate()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 251, in train_and_evaluate
+    clf.fit(X_train, y_train)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_search.py", line 1051, in fit
+    self._run_search(evaluate_candidates)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_search.py", line 1605, in _run_search
+    evaluate_candidates(ParameterGrid(self.param_grid))
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_search.py", line 1028, in evaluate_candidates
+    _warn_or_raise_about_fit_failures(out, self.error_score)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 505, in _warn_or_raise_about_fit_failures
+    raise ValueError(all_fits_failed_message)
+ValueError: 
+All the 96 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+96 fits failed with the following error:
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 859, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/pipeline.py", line 663, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params["fit"])
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/core.py", line 774, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1803, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/core.py", line 774, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/training.py", line 199, in train
+    bst.update(dtrain, iteration=i, fobj=obj)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/core.py", line 2433, in update
+    _check_call(
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/xgboost/core.py", line 323, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: Invalid Input: 'gpu_hist', valid values are: {'approx', 'auto', 'exact', 'hist'}
+
+2025-11-15 20:41:53,255 - INFO - ==== Fin de entrenamiento 2025-11-15T20:41:53.255166 (duración: 0:00:08.805520) ====
+2025-11-15 20:43:27,925 - INFO - Dispositivo detectado: cuda
+2025-11-15 20:43:27,925 - INFO - ==== Inicio de entrenamiento 2025-11-15T20:43:27.925417 ====
+2025-11-15 20:43:27,925 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-15 20:43:28,387 - INFO - Dataset cargado. Registros: 150161, Features: 60
+2025-11-15 20:43:28,388 - INFO - Tasa de default: 3.00%
+2025-11-15 20:43:28,447 - INFO - scale_pos_weight: 32.36
+2025-11-15 20:43:28,448 - INFO - Entrenando modelo: XGBoost
+2025-11-15 20:45:36,858 - INFO - Modelo XGBoost entrenado. F1 Train: 0.9997 | F1 Test: 0.9563
+2025-11-15 20:45:36,858 - INFO - Entrenando modelo: LightGBM
+2025-11-15 22:04:00,557 - INFO - Modelo LightGBM entrenado. F1 Train: 1.0000 | F1 Test: 0.9536
+2025-11-15 22:04:00,562 - INFO - Entrenando modelo: TabNet
+2025-11-15 22:04:16,916 - ERROR - Error durante el entrenamiento: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker.
+
+The exit codes of the workers are {SIGKILL(-9)}
+Detailed tracebacks of the workers should have been printed to stderr in the executor process if faulthandler was not disabled.
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 418, in <module>
+    train_and_evaluate()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 251, in train_and_evaluate
+    clf.fit(X_train, y_train)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_search.py", line 1051, in fit
+    self._run_search(evaluate_candidates)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_search.py", line 1605, in _run_search
+    evaluate_candidates(ParameterGrid(self.param_grid))
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_search.py", line 997, in evaluate_candidates
+    out = parallel(
+          ^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/utils/parallel.py", line 82, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 773, in _return_or_raise
+    raise self._result
+joblib.externals.loky.process_executor.TerminatedWorkerError: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker.
+
+The exit codes of the workers are {SIGKILL(-9)}
+Detailed tracebacks of the workers should have been printed to stderr in the executor process if faulthandler was not disabled.
+2025-11-15 22:04:16,950 - INFO - ==== Fin de entrenamiento 2025-11-15T22:04:16.950032 (duración: 1:20:49.024615) ====
+2025-11-15 23:35:52,367 - INFO - Dispositivo detectado: cuda
+2025-11-15 23:35:52,367 - INFO - ==== Inicio de entrenamiento 2025-11-15T23:35:52.367908 ====
+2025-11-15 23:35:52,367 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-15 23:35:52,896 - INFO - Dataset cargado. Registros: 150161, Features: 60
+2025-11-15 23:35:52,896 - INFO - Tasa de default: 3.00%
+2025-11-15 23:35:52,975 - INFO - scale_pos_weight: 32.36
+2025-11-15 23:35:52,983 - INFO - Entrenando modelo: XGBoost
+2025-11-15 23:38:00,958 - INFO - Modelo XGBoost entrenado. F1 Train: 0.9997 | F1 Test: 0.9563
+2025-11-15 23:38:00,959 - INFO - Entrenando modelo: LightGBM
+2025-11-15 23:47:35,122 - INFO - ==== Fin de entrenamiento 2025-11-15T23:47:35.118281 (duración: 0:11:42.750373) ====
+2025-11-15 23:54:56,409 - INFO - Dispositivo detectado: cuda
+2025-11-15 23:54:56,409 - INFO - ==== Inicio de entrenamiento 2025-11-15T23:54:56.409388 ====
+2025-11-15 23:54:56,409 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-15 23:54:57,221 - INFO - Dataset cargado. Registros: 150161, Features: 60
+2025-11-15 23:54:57,221 - INFO - Tasa de default: 3.00%
+2025-11-15 23:54:57,291 - INFO - scale_pos_weight: 32.36
+2025-11-15 23:54:57,292 - INFO - Entrenando modelo: LogisticRegression
+2025-11-15 23:55:30,113 - INFO - Modelo LogisticRegression entrenado. F1 Train: 0.0750 | F1 Test: 0.0674
+2025-11-15 23:55:30,113 - INFO - Entrenando modelo: RandomForest
+2025-11-15 23:57:49,847 - INFO - Modelo RandomForest entrenado. F1 Train: 0.9976 | F1 Test: 0.7196
+2025-11-15 23:57:49,848 - INFO - Entrenando modelo: XGBoost
+2025-11-16 00:20:49,593 - ERROR - Error durante el entrenamiento: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker.
+
+The exit codes of the workers are {SIGKILL(-9)}
+Detailed tracebacks of the workers should have been printed to stderr in the executor process if faulthandler was not disabled.
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 491, in <module>
+    train_and_evaluate()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models.py", line 271, in train_and_evaluate
+    clf.fit(X_train, y_train)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_search.py", line 1051, in fit
+    self._run_search(evaluate_candidates)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_search.py", line 1605, in _run_search
+    evaluate_candidates(ParameterGrid(self.param_grid))
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_search.py", line 997, in evaluate_candidates
+    out = parallel(
+          ^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/utils/parallel.py", line 82, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/joblib/parallel.py", line 773, in _return_or_raise
+    raise self._result
+joblib.externals.loky.process_executor.TerminatedWorkerError: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker.
+
+The exit codes of the workers are {SIGKILL(-9)}
+Detailed tracebacks of the workers should have been printed to stderr in the executor process if faulthandler was not disabled.
+2025-11-16 00:20:49,628 - INFO - ==== Fin de entrenamiento 2025-11-16T00:20:49.628657 (duración: 0:25:53.219269) ====
+2025-11-16 00:27:53,294 - INFO - Dispositivo detectado: cuda
+2025-11-16 00:27:53,294 - INFO - ==== Inicio de entrenamiento 2025-11-16T00:27:53.294282 ====
+2025-11-16 00:27:53,294 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-16 00:27:54,103 - INFO - Dataset cargado. Registros: 150161, Features: 60
+2025-11-16 00:27:54,103 - INFO - Tasa de default: 3.00%
+2025-11-16 00:27:54,221 - INFO - scale_pos_weight: 32.36
+2025-11-16 00:27:54,222 - INFO - Entrenando modelo: LogisticRegression
+2025-11-16 00:28:56,324 - INFO - Modelo LogisticRegression entrenado. F1 Train: 0.0744 | F1 Test: 0.0678
+2025-11-16 00:28:56,324 - INFO - Entrenando modelo: RandomForest
+2025-11-16 00:29:42,872 - INFO - Modelo RandomForest entrenado. F1 Train: 0.8177 | F1 Test: 0.7054
+2025-11-16 00:29:42,872 - INFO - Entrenando modelo: XGBoost
+2025-11-16 00:31:47,947 - INFO - Modelo XGBoost entrenado. F1 Train: 0.9760 | F1 Test: 0.9545
+2025-11-16 00:31:47,947 - INFO - Entrenando modelo: LightGBM
+2025-11-16 00:35:59,951 - INFO - Modelo LightGBM entrenado. F1 Train: 0.9761 | F1 Test: 0.9568
+2025-11-16 00:35:59,951 - INFO - Entrenando modelo: MLP
+2025-11-16 02:29:49,347 - INFO - Modelo MLP entrenado. F1 Train: 0.7477 | F1 Test: 0.6092
+2025-11-16 02:29:49,354 - INFO - Benchmark guardado en /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/models_benchmark.csv
+2025-11-16 02:29:49,354 - INFO - Mejor modelo: LightGBM
+2025-11-16 02:29:49,858 - INFO - Calculando permutation importance para el mejor modelo
+2025-11-16 02:29:57,259 - INFO - Reporte clasificación mejor modelo:
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00     29133
+           1       0.94      0.97      0.96       900
+
+    accuracy                           1.00     30033
+   macro avg       0.97      0.98      0.98     30033
+weighted avg       1.00      1.00      1.00     30033
+
+2025-11-16 02:29:57,262 - INFO - Informe Markdown guardado en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/model_report.md
+2025-11-16 02:29:57,270 - INFO - ==== Fin de entrenamiento 2025-11-16T02:29:57.270663 (duración: 2:02:03.976381) ====

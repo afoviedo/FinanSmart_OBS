@@ -1,0 +1,109 @@
+Quiero que modifiques el código de mi proyecto FinanSmart-AI para incorporar explícitamente el manejo del “Cold Start Problem” en el modelo de riesgo crediticio.
+
+### 1. Contexto del problema
+
+Estoy trabajando con un dataset unificado de riesgo crediticio que contiene aproximadamente 150K registros y ~60 variables.  
+Los modelos que entreno incluyen, entre otros:
+
+- LogisticRegression
+- RandomForest
+- XGBoost
+- LightGBM
+- CatBoost
+- (en rondas anteriores se intentó TabNet y MLP) --- Descartarlos para esta ronda
+
+La tasa de default aproximada es del 3%, por lo que el problema está fuertemente desbalanceado.
+
+En el Round 1 de entrenamiento se detectó que las variables históricas (comportamiento de pago, días de mora, atrasos previos, antigüedad, etc.) tienen mucha importancia en el modelo, lo cual es correcto, pero plantea un problema importante:
+
+> ¿Cómo evaluar a un cliente nuevo que no tiene historial?
+
+Este es el clásico **Cold Start Problem**: los clientes sin historial carecen de las variables más predictivas, y si no se trata explícitamente, el modelo puede ser injusto o inestable para nuevos solicitantes.
+
+### 2. Estrategia recomendada que quiero implementar
+
+Quiero que apliques en el código la siguiente estrategia (llamémosla **Estrategia B – Modelo único con imputación diferenciada y feature “cliente nuevo”**):
+
+1. **Imputación diferenciada para variables históricas**  
+   - Para todas las variables que representan comportamiento histórico (moras, atrasos, ratios de pago históricos, métricas de comportamiento pasado, etc.), cuando un cliente es nuevo y no tiene información, se debe imputar un valor especial (por ejemplo `-1`) en lugar de `NaN`.
+   - Este valor especial le indica al modelo “no hay historial” en lugar de “dato faltante cualquiera”.
+   - Ejemplos de lo que quiero (los nombres reales debes tomarlos del script/feature engineering actual):
+     ```python
+     df["dias_mora_12m"] = df["dias_mora_12m"].fillna(-1)
+     df["total_atrasos"] = df["total_atrasos"].fillna(-1)
+     df["avg_payment_ratio"] = df["avg_payment_ratio"].fillna(-1)
+     ```
+   - IMPORTANTE: Usa los nombres reales de las columnas históricas que ya existan en el script y en el dataset. No inventes nombres; detecta las columnas históricas a partir del código actual (por ejemplo, las que se calculan con ventanas temporales, moras, atrasos, ratios de pago, etc.).
+
+2. **Feature engineering para “cliente nuevo”**  
+   - Debes agregar una feature binaria que indique si el cliente es nuevo o no.  
+   - Si existe una columna de antigüedad (por ejemplo `antiguedad_meses`, `antiguedad_cliente_meses` o similar), utilízala.
+   - Lógica esperada:
+     ```python
+     df["es_cliente_nuevo"] = (df["antiguedad_meses"] == 0).astype(int)
+     ```
+   - Si el nombre real de la columna de antigüedad es distinto, ajusta el código usando el nombre correcto y deja un comentario claro indicando qué columna se usó:
+     ```python
+     # Usamos 'antiguedad_cliente_meses' como proxy de antigüedad del cliente
+     df["es_cliente_nuevo"] = (df["antiguedad_cliente_meses"] == 0).astype(int)
+     ```
+   - Esta feature debe estar presente tanto en entrenamiento como en inferencia (es decir, en cualquier pipeline o función que prepare los datos).
+
+3. **Modelo único que maneje ambos casos (nuevo vs histórico)**  
+   - No quiero tener dos modelos separados.  
+   - Quiero un **solo modelo** (o conjunto de modelos) capaz de:
+     - usar principalmente las variables históricas cuando el cliente NO es nuevo  
+     - apoyarse en variables de perfil / onboarding y en la bandera `es_cliente_nuevo` cuando el cliente NO tiene historial  
+   - Los algoritmos basados en árboles (LightGBM, XGBoost, RandomForest) son capaces de aprender reglas del tipo:
+     - `if es_cliente_nuevo == 1` entonces usar otros splits
+     - `if es_cliente_nuevo == 0` entonces considerar comportamiento histórico
+
+### 3. Cambios concretos que quiero en el código
+
+#### 3.1. Crear un nuevo archivo de entrenamiento para Round 2
+
+- Quiero que trabajes sobre :
+  train_credit_risk_models_Round_2.py
+- El archivo nuevo debe:
+  - Mantener la estructura general (logging, carga de dataset, split train/test, entrenamiento de modelos, benchmark, generación de reportes).
+  - Incluir la lógica de Cold Start descrita arriba.
+  - NO debe romper nada de lo que ya funciona (modelos, métricas, logs, archivo de benchmark, permutation importance, etc.).
+  -  En las curvas de Preiscion Recall y  AUC ROC ademas de generar la del mejor modelo como hace ahora,  agrega otra imagen en donde se muestren todos los nodelos entrenados para el comparativo visual
+    
+
+#### 3.2. Encapsular la lógica de Cold Start en una función clara
+
+En el nuevo archivo `train_credit_risk_models (Round 2).py` crea una función dedicada al feature engineering de Cold Start, por ejemplo:
+
+```python
+def apply_cold_start_features(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Aplica la lógica de manejo de clientes nuevos (Cold Start):
+    - Imputación diferenciada (-1) para variables históricas sin información.
+    - Creación de la columna binaria 'es_cliente_nuevo'.
+    """
+    # 1) Identificar y rellenar variables históricas con -1
+    vars_historicas = [
+        # COMPLETAR con los nombres reales detectados en el script actual:
+        # "dias_mora_12m",
+        # "total_atrasos",
+        # "avg_payment_ratio",
+        # ...
+    ]
+    for col in vars_historicas:
+        if col in df.columns:
+            df[col] = df[col].fillna(-1)
+
+    # 2) Crear la variable 'es_cliente_nuevo' usando la columna de antigüedad real
+    # Ajustar el nombre de columna de antigüedad según lo que exista en el dataset/script
+    if "antiguedad_meses" in df.columns:
+        df["es_cliente_nuevo"] = (df["antiguedad_meses"] == 0).astype(int)
+    elif "antiguedad_cliente_meses" in df.columns:
+        df["es_cliente_nuevo"] = (df["antiguedad_cliente_meses"] == 0).astype(int)
+    else:
+        # Si no encuentras ninguna columna de antigüedad, deja un TODO/documentación clara.
+        # NO rompas el pipeline, pero deja un comentario para que pueda ajustarlo manualmente.
+        df["es_cliente_nuevo"] = 0  # placeholder
+        # TODO: ajustar la lógica de 'es_cliente_nuevo' cuando se disponga de la columna adecuada
+
+    return df

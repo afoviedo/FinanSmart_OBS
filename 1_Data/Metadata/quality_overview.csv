@@ -1,0 +1,5 @@
+table,rows,duplicate_pct,mean_null_pct
+clients,100000,0.0,0.0
+credit_history,249811,0.0,0.0
+current_applications,150161,0.0,0.0
+payments,5376584,0.0,0.16

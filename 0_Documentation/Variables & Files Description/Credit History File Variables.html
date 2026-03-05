@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación de Variables - credit_history.csv | FinanSmart S.A.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .intro {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .intro h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .intro ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .intro li {
+            margin-bottom: 5px;
+        }
+
+        .variables-section {
+            padding: 30px;
+        }
+
+        .variables-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .variable-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .variable-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .variable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .variable-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+        }
+
+        .variable-type {
+            background: #764ba2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .variable-type.categorical {
+            background: #28a745;
+        }
+
+        .variable-type.numerical {
+            background: #007bff;
+        }
+
+        .variable-type.text {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .variable-type.binary {
+            background: #dc3545;
+        }
+
+        .variable-details {
+            margin-top: 15px;
+        }
+
+        .variable-details p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .variable-details strong {
+            color: #333;
+        }
+
+        .value-list {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .value-list code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin: 2px;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+        }
+
+        .range-info {
+            background: #e7f3ff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #007bff;
+        }
+
+        .range-info strong {
+            color: #007bff;
+        }
+
+        .formula-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #ffc107;
+            font-family: 'Courier New', monospace;
+        }
+
+        .formula-box code {
+            color: #856404;
+            font-size: 0.95em;
+        }
+
+        .logic-box {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #17a2b8;
+        }
+
+        .logic-box strong {
+            color: #0c5460;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .category-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-align: center;
+            border: 2px solid #28a745;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #667eea, transparent);
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .variable-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .variable-type {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Documentación de Variables</h1>
+            <p>Dataset: credit_history.csv | FinanSmart S.A. - Evaluación de Riesgo Crediticio</p>
+        </header>
+
+        <div class="intro">
+            <h2>📋 Descripción General</h2>
+            <p><strong>Archivo:</strong> credit_history.csv</p>
+            <p><strong>Propósito:</strong> Dataset sintético de historial crediticio asociado a los clientes existentes en clients.csv</p>
+            <p><strong>Total de Variables:</strong> 11 variables (Historial Crediticio y Comportamiento de Pago)</p>
+            <p><strong>Formato:</strong> CSV (Comma-Separated Values)</p>
+            <p><strong>Generación:</strong> Datos sintéticos generados mediante script Python (generate_credit_history.py)</p>
+            <p><strong>Dependencia:</strong> Requiere el archivo clients.csv como entrada</p>
+            <p><strong>Relación:</strong> Cada cliente puede tener entre 1 y 4 préstamos históricos</p>
+        </div>
+
+        <div class="intro">
+            <h2>🔗 Relación con clients.csv</h2>
+            <p>Este dataset está vinculado a <strong>clients.csv</strong> mediante la variable <code>client_id</code>. Las siguientes variables de clients.csv influyen en la generación del historial crediticio:</p>
+            <ul>
+                <li><strong>annual_income:</strong> Determina el monto del crédito (proporcional 0.3x-1.5x)</li>
+                <li><strong>income_stability_index:</strong> Influye en la tasa de interés, número de pagos atrasados, y puntuación de crédito</li>
+                <li><strong>client_id:</strong> Clave foránea que relaciona cada préstamo con su cliente</li>
+            </ul>
+        </div>
+
+        <div class="variables-section">
+            <h2>🔍 Variables del Dataset</h2>
+
+            <!-- Variable 1: loan_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">loan_id</span>
+                    <span class="variable-type text">Texto (ID)</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Identificador único para cada préstamo en el sistema.</p>
+                    <p><strong>Tipo de dato:</strong> String (texto)</p>
+                    <p><strong>Formato:</strong> Prefijo "L" seguido de 8 dígitos (ej: L00000001, L00000002, ...)</p>
+                    <p><strong>Características:</strong> Valores únicos, no nulos, secuenciales</p>
+                    <p><strong>Generación:</strong> Generado secuencialmente durante la creación del dataset</p>
+                </div>
+            </div>
+
+            <!-- Variable 2: client_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">client_id</span>
+                    <span class="variable-type text">Texto (ID - Clave Foránea)</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Identificador del cliente al que pertenece el préstamo. Referencia a clients.csv.</p>
+                    <p><strong>Tipo de dato:</strong> String (texto)</p>
+                    <p><strong>Formato:</strong> Prefijo "C" seguido de 7 dígitos (ej: C0000001, C0000002, ...)</p>
+                    <p><strong>Características:</strong> Clave foránea, debe existir en clients.csv</p>
+                    <p><strong>Relación:</strong> Cada cliente puede tener entre 1 y 4 préstamos históricos</p>
+                    <p><strong>Generación:</strong> Extraído directamente del archivo clients.csv</p>
+                </div>
+            </div>
+
+            <!-- Variable 3: credit_amount -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">credit_amount</span>
+                    <span class="variable-type numerical">Numérico Decimal</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Monto del crédito otorgado al cliente.</p>
+                    <p><strong>Tipo de dato:</strong> Float (decimal)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> $500 - $500,000 USD
+                    </div>
+                    <p><strong>Lógica de generación:</strong></p>
+                    <div class="logic-box">
+                        <strong>Fórmula:</strong> El monto es proporcional al ingreso anual del cliente
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Multiplicador aleatorio: entre 0.3x y 1.5x del <code>annual_income</code></li>
+                            <li>Ruido aleatorio: ±10% multiplicativo</li>
+                            <li>Fórmula: <code>credit_amount = annual_income × multiplier × noise_factor</code></li>
+                        </ul>
+                        <strong>Ejemplo:</strong> Si un cliente tiene un ingreso anual de $30,000, el crédito puede variar entre $9,000 (0.3x) y $45,000 (1.5x), con variaciones de ±10%.
+                    </div>
+                    <p><strong>Unidad:</strong> USD (Dólares estadounidenses)</p>
+                    <p><strong>Precisión:</strong> 2 decimales</p>
+                </div>
+            </div>
+
+            <!-- Variable 4: duration_months -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">duration_months</span>
+                    <span class="variable-type numerical">Numérico Entero</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Duración del crédito en meses (plazo de pago).</p>
+                    <p><strong>Tipo de dato:</strong> Integer (entero)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 6 - 84 meses
+                    </div>
+                    <p><strong>Distribución:</strong> Normal (μ=36, σ=15), recortada al rango [6, 84]</p>
+                    <div class="logic-box">
+                        <strong>Lógica:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Media: 36 meses (3 años)</li>
+                            <li>Desviación estándar: 15 meses</li>
+                            <li>La mayoría de préstamos tienen duración entre 12-60 meses</li>
+                        </ul>
+                    </div>
+                    <p><strong>Unidad:</strong> Meses</p>
+                    <p><strong>Nota:</strong> Esta variable influye en el cálculo de <code>num_late_payments</code> y <code>delinquency_rate</code></p>
+                </div>
+            </div>
+
+            <!-- Variable 5: interest_rate -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">interest_rate</span>
+                    <span class="variable-type numerical">Numérico Decimal</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Tasa de interés anual del crédito otorgado.</p>
+                    <p><strong>Tipo de dato:</strong> Float (decimal)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 5% - 40% anual
+                    </div>
+                    <p><strong>Lógica de generación:</strong></p>
+                    <div class="logic-box">
+                        <strong>Fórmula:</strong> Inversamente proporcional a <code>income_stability_index</code>
+                        <div class="formula-box">
+                            <code>base_rate = 12 + (1 - income_stability_index) × 13</code><br>
+                            <code>interest_rate = base_rate + noise ± 2.5%</code>
+                        </div>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Estabilidad alta (0.8-1.0):</strong> Tasas bajas (5-12%)</li>
+                            <li><strong>Estabilidad media (0.4-0.8):</strong> Tasas medias (10-18%)</li>
+                            <li><strong>Estabilidad baja (0.0-0.4):</strong> Tasas altas (15-40%)</li>
+                        </ul>
+                        <strong>Interpretación:</strong> Clientes con mayor estabilidad de ingresos obtienen mejores tasas de interés.
+                    </div>
+                    <p><strong>Unidad:</strong> Porcentaje anual (%)</p>
+                    <p><strong>Precisión:</strong> 2 decimales</p>
+                </div>
+            </div>
+
+            <!-- Variable 6: loan_purpose -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">loan_purpose</span>
+                    <span class="variable-type categorical">Categórica</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Motivo o propósito del préstamo.</p>
+                    <p><strong>Tipo de dato:</strong> String (categórica)</p>
+                    <p><strong>Valores posibles:</strong></p>
+                    <div class="categories-grid">
+                        <div class="category-item">Personal</div>
+                        <div class="category-item">Education</div>
+                        <div class="category-item">Vehicle</div>
+                        <div class="category-item">Home</div>
+                        <div class="category-item">Business</div>
+                    </div>
+                    <p><strong>Distribución de probabilidades:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Personal:</strong> 40%</li>
+                        <li><strong>Vehicle:</strong> 25%</li>
+                        <li><strong>Home:</strong> 15%</li>
+                        <li><strong>Education:</strong> 10%</li>
+                        <li><strong>Business:</strong> 10%</li>
+                    </ul>
+                    <p><strong>Generación:</strong> Selección aleatoria con distribución de probabilidades especificada</p>
+                </div>
+            </div>
+
+            <!-- Variable 7: num_late_payments -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">num_late_payments</span>
+                    <span class="variable-type numerical">Numérico Entero</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Número de pagos atrasados durante la vida del préstamo.</p>
+                    <p><strong>Tipo de dato:</strong> Integer (entero)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 0 - duration_months (no puede exceder el número total de pagos)
+                    </div>
+                    <p><strong>Lógica de generación:</strong></p>
+                    <div class="logic-box">
+                        <strong>Distribución:</strong> Poisson con parámetro lambda dependiente de estabilidad
+                        <div class="formula-box">
+                            <code>λ = (1 - income_stability_index) × (duration_months / 12) × 0.5</code><br>
+                            <code>num_late_payments ~ Poisson(λ)</code>
+                        </div>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Clientes con alta estabilidad (0.7+): típicamente 0-2 pagos tardíos</li>
+                            <li>Clientes con estabilidad media: 1-5 pagos tardíos</li>
+                            <li>Clientes con baja estabilidad: 3-10+ pagos tardíos</li>
+                        </ul>
+                        <strong>Nota:</strong> Esta variable influye directamente en <code>previous_default</code>, <code>credit_utilization</code>, <code>delinquency_rate</code> y <code>credit_score_sim</code>.
+                    </div>
+                    <p><strong>Unidad:</strong> Número de pagos</p>
+                </div>
+            </div>
+
+            <!-- Variable 8: previous_default -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">previous_default</span>
+                    <span class="variable-type binary">Binaria</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Indicador binario de incumplimiento previo del cliente.</p>
+                    <p><strong>Tipo de dato:</strong> Integer (binario: 0 o 1)</p>
+                    <div class="range-info">
+                        <strong>Valores:</strong> 0 = No incumplió, 1 = Incumplió
+                    </div>
+                    <p><strong>Lógica de generación:</strong></p>
+                    <div class="logic-box">
+                        <strong>Reglas de decisión:</strong> Basado en <code>num_late_payments</code> y <code>income_stability_index</code>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Casos extremos (>10 pagos tardíos y estabilidad <0.3, o >15 pagos tardíos):</strong> 90% probabilidad de default</li>
+                            <li><strong>Alto riesgo (>8 pagos tardíos, o estabilidad <0.2 y >3 pagos tardíos):</strong> 70% probabilidad</li>
+                            <li><strong>Riesgo medio-alto (>5 pagos tardíos, o estabilidad <0.3 y >2 pagos tardíos):</strong> 35% probabilidad</li>
+                            <li><strong>Riesgo medio (>3 pagos tardíos, o estabilidad <0.4):</strong> 12% probabilidad</li>
+                            <li><strong>Riesgo bajo:</strong> 2% probabilidad</li>
+                        </ul>
+                        <strong>Resultado esperado:</strong> Tasa de incumplimiento realista (~5-15%)</strong>
+                    </div>
+                    <p><strong>Nota:</strong> Esta variable tiene un impacto significativo en <code>credit_score_sim</code> (penalización de -150 puntos)</p>
+                </div>
+            </div>
+
+            <!-- Variable 9: credit_utilization -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">credit_utilization</span>
+                    <span class="variable-type numerical">Numérico Decimal</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Uso promedio de las líneas de crédito disponibles (porcentaje de crédito utilizado).</p>
+                    <p><strong>Tipo de dato:</strong> Float (decimal)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 0% - 100%
+                    </div>
+                    <p><strong>Lógica de generación:</strong></p>
+                    <div class="logic-box">
+                        <strong>Fórmula:</strong> Correlacionada con <code>num_late_payments</code>, <code>annual_income</code> y <code>credit_amount</code>
+                        <div class="formula-box">
+                            <code>base_utilization = 40 + (num_late_payments × 3)</code><br>
+                            <code>income_ratio = credit_amount / annual_income</code><br>
+                            <code>Si income_ratio < 0.5: base_utilization -= 10</code><br>
+                            <code>Si income_ratio > 1.2: base_utilization += 15</code><br>
+                            <code>credit_utilization = base_utilization + noise ± 8%</code>
+                        </div>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Clientes con más pagos tardíos tienden a usar más crédito</li>
+                            <li>Créditos pequeños relativos al ingreso → menor utilización</li>
+                            <li>Créditos grandes relativos al ingreso → mayor utilización</li>
+                        </ul>
+                    </div>
+                    <p><strong>Unidad:</strong> Porcentaje (%)</p>
+                    <p><strong>Precisión:</strong> 2 decimales</p>
+                    <p><strong>Interpretación:</strong> Valores altos (>70%) pueden indicar sobreendeudamiento</p>
+                </div>
+            </div>
+
+            <!-- Variable 10: delinquency_rate -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">delinquency_rate</span>
+                    <span class="variable-type numerical">Numérico Decimal</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Porcentaje estimado de pagos en mora (delinquency rate).</p>
+                    <p><strong>Tipo de dato:</strong> Float (decimal)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 0% - 100%
+                    </div>
+                    <p><strong>Lógica de generación:</strong></p>
+                    <div class="logic-box">
+                        <strong>Fórmula:</strong> Calculada a partir de <code>num_late_payments</code> y <code>duration_months</code>
+                        <div class="formula-box">
+                            <code>years = duration_months / 12</code><br>
+                            <code>base_rate = (num_late_payments / years) × 100</code><br>
+                            <code>delinquency_rate = base_rate × noise_factor ± 10%</code>
+                        </div>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Calcula la tasa de morosidad anualizada</li>
+                            <li>Ruido aleatorio de ±10% para variabilidad realista</li>
+                            <li>Refleja la frecuencia de pagos tardíos por año</li>
+                        </ul>
+                        <strong>Ejemplo:</strong> Si un préstamo de 36 meses (3 años) tuvo 6 pagos tardíos, la tasa base sería (6/3) × 100 = 200% anual, luego ajustada con ruido.
+                    </div>
+                    <p><strong>Unidad:</strong> Porcentaje (%)</p>
+                    <p><strong>Precisión:</strong> 2 decimales</p>
+                    <p><strong>Nota:</strong> Valores >100% son posibles cuando hay más pagos tardíos que años de duración</p>
+                </div>
+            </div>
+
+            <!-- Variable 11: credit_score_sim -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">credit_score_sim</span>
+                    <span class="variable-type numerical">Numérico Decimal</span>
+                </div>
+                <div class="variable-details">
+                    <p><strong>Descripción:</strong> Puntuación de crédito sintética calculada mediante función tipo scorecard.</p>
+                    <p><strong>Tipo de dato:</strong> Float (decimal)</p>
+                    <div class="range-info">
+                        <strong>Rango:</strong> 300 - 900 (donde 900 = mejor puntuación, 300 = peor puntuación)
+                    </div>
+                    <p><strong>Lógica de generación:</strong></p>
+                    <div class="logic-box">
+                        <strong>Fórmula tipo scorecard:</strong>
+                        <div class="formula-box">
+                            <code>score = 900 - (num_late_payments × 8 + (1 - income_stability_index) × 250 + previous_default × 150)</code><br>
+                            <code>credit_score_sim = score + noise ± 15 puntos</code><br>
+                            <code>credit_score_sim = clip(credit_score_sim, 300, 900)</code>
+                        </div>
+                        <strong>Componentes de la fórmula:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Puntuación base:</strong> 900 puntos (máximo)</li>
+                            <li><strong>Penalización por pagos tardíos:</strong> -8 puntos por cada pago tardío</li>
+                            <li><strong>Penalización por baja estabilidad:</strong> -250 puntos × (1 - income_stability_index)</li>
+                            <li><strong>Penalización por default:</strong> -150 puntos si previous_default = 1</li>
+                            <li><strong>Ruido aleatorio:</strong> ±15 puntos para variabilidad</li>
+                        </ul>
+                        <strong>Interpretación de rangos:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>750-900:</strong> Excelente crédito (bajo riesgo)</li>
+                            <li><strong>650-749:</strong> Buen crédito (riesgo moderado-bajo)</li>
+                            <li><strong>550-649:</strong> Crédito regular (riesgo moderado)</li>
+                            <li><strong>450-549:</strong> Crédito pobre (riesgo alto)</li>
+                            <li><strong>300-449:</strong> Crédito muy pobre (riesgo muy alto)</li>
+                        </ul>
+                    </div>
+                    <p><strong>Precisión:</strong> 2 decimales</p>
+                    <p><strong>Nota:</strong> Esta es una puntuación sintética para fines de modelado. No reemplaza puntuaciones reales de agencias crediticias.</p>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="intro">
+                <h2>📈 Relaciones entre Variables</h2>
+                <p><strong>Flujo de dependencias:</strong></p>
+                <ul>
+                    <li><strong>client_id, annual_income, income_stability_index</strong> (de clients.csv) → Variables base</li>
+                    <li><strong>annual_income</strong> → <code>credit_amount</code> (proporcional 0.3x-1.5x)</li>
+                    <li><strong>income_stability_index</strong> → <code>interest_rate</code> (inversamente proporcional)</li>
+                    <li><strong>income_stability_index, duration_months</strong> → <code>num_late_payments</code> (Poisson)</li>
+                    <li><strong>num_late_payments, income_stability_index</strong> → <code>previous_default</code> (binario)</li>
+                    <li><strong>num_late_payments, annual_income, credit_amount</strong> → <code>credit_utilization</code></li>
+                    <li><strong>num_late_payments, duration_months</strong> → <code>delinquency_rate</code></li>
+                    <li><strong>num_late_payments, income_stability_index, previous_default</strong> → <code>credit_score_sim</code> (scorecard)</li>
+                </ul>
+            </div>
+
+            <div class="intro">
+                <h2>🔢 Distribución de Préstamos por Cliente</h2>
+                <p><strong>Número de préstamos:</strong> Cada cliente puede tener entre <strong>1 y 4 préstamos históricos</strong></p>
+                <p><strong>Distribución:</strong> Aleatoria uniforme (cada cliente tiene igual probabilidad de tener 1, 2, 3 o 4 préstamos)</p>
+                <p><strong>Resultado esperado:</strong> Para 5,000 clientes, se generan aproximadamente 12,000-13,000 registros de préstamos</p>
+            </div>
+
+            <div class="intro">
+                <h2>⚠️ Notas Importantes</h2>
+                <p><strong>Datos Sintéticos:</strong> Este dataset contiene datos generados sintéticamente para fines de análisis y desarrollo de modelos de riesgo crediticio.</p>
+                <p><strong>Validaciones:</strong> Todas las variables son validadas para asegurar que se encuentren dentro de los rangos especificados:</p>
+                <ul>
+                    <li>credit_amount > 0</li>
+                    <li>interest_rate entre 5% y 40%</li>
+                    <li>duration_months entre 6 y 84</li>
+                    <li>credit_score_sim entre 300 y 900</li>
+                    <li>previous_default es 0 o 1</li>
+                    <li>loan_purpose es uno de los valores permitidos</li>
+                </ul>
+                <p><strong>Reproducibilidad:</strong> Los datos se generan utilizando semillas aleatorias para garantizar reproducibilidad en experimentos.</p>
+                <p><strong>Dependencia:</strong> Este script requiere que el archivo clients.csv exista y contenga las columnas: client_id, annual_income, income_stability_index</p>
+                <p><strong>Uso:</strong> Este dataset está diseñado para proyectos de evaluación de riesgo crediticio en FinanSmart S.A., complementando el dataset de clientes.</p>
+            </div>
+
+            <div class="intro">
+                <h2>🛠️ Uso del Script</h2>
+                <p><strong>Comando básico:</strong></p>
+                <div class="formula-box">
+                    <code>python generate_credit_history.py --seed 42 --out ./synthetic_data/credit_history.csv --clients ./synthetic_data/clients.csv</code>
+                </div>
+                <p><strong>Parámetros:</strong></p>
+                <ul>
+                    <li><strong>--seed:</strong> Semilla aleatoria para reproducibilidad (default: 42)</li>
+                    <li><strong>--out:</strong> Ruta de salida del CSV (default: ./synthetic_data/credit_history.csv)</li>
+                    <li><strong>--clients:</strong> Ruta del archivo clients.csv (default: ./synthetic_data/clients.csv)</li>
+                </ul>
+                <p><strong>Salida del script:</strong></p>
+                <div class="formula-box">
+                    <code>[OK] credit_history.csv generado (registros=XXXX)</code><br>
+                    <code>Promedio monto: $XX,XXX — Tasa media: X.X%</code><br>
+                    <code>Puntuación promedio: XXX.XX — Tasa de incumplimiento: X.XX%</code>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 FinanSmart S.A. | Documentación de Variables - credit_history.csv</p>
+            <p>Generado para evaluación de riesgo crediticio</p>
+        </footer>
+    </div>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,6 @@
+model,f1_test,roc_auc,gini,ks,pr_auc,best_params
+LogisticRegression,0.31142953095264747,0.7297196210866518,0.45943924217330356,0.35631034703999775,0.21730372795603534,"{'classifier__C': 0.1, 'classifier__penalty': 'l2'}"
+RandomForest,0.3184140111894916,0.7332767565956957,0.4665535131913914,0.3638554465803298,0.214492018002545,"{'classifier__max_depth': 10, 'classifier__min_samples_leaf': 2, 'classifier__min_samples_split': 5, 'classifier__n_estimators': 200}"
+XGBoost,0.3113087674714104,0.7379979164333166,0.47599583286663316,0.3746783575491775,0.22021548796255547,"{'classifier__colsample_bytree': 0.8, 'classifier__learning_rate': 0.05, 'classifier__max_depth': 3, 'classifier__n_estimators': 200, 'classifier__subsample': 0.8}"
+LightGBM,0.31186293645630014,0.7341792585069004,0.4683585170138007,0.37206237215589344,0.218715796979398,"{'classifier__learning_rate': 0.05, 'classifier__max_depth': 10, 'classifier__min_child_samples': 20, 'classifier__n_estimators': 200, 'classifier__num_leaves': 31}"
+MLP,0.0008798944126704796,0.7253322125281514,0.4506644250563028,0.3524858712212245,0.21324823446104893,"{'classifier__alpha': 0.01, 'classifier__hidden_layer_sizes': (100,), 'classifier__learning_rate_init': 0.001}"

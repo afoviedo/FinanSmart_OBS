@@ -1,0 +1,100 @@
+2025-11-16 11:02:09,436 - INFO - Dispositivo detectado: cuda
+2025-11-16 11:02:09,436 - INFO - ==== Round 3 - Inicio 2025-11-16T11:02:09.436663 ====
+2025-11-16 11:02:09,436 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-16 11:02:09,902 - INFO - Dataset tras Cold Start. Registros: 150161, Features: 62
+2025-11-16 11:02:09,935 - INFO - Segmentos: historicos=150161, nuevos=0
+2025-11-16 11:02:09,945 - INFO - Historicos - Registros: 150161, Features: 61
+2025-11-16 11:02:09,945 - INFO - Nuevos - Registros: 0, Features: 61
+2025-11-16 11:02:09,954 - INFO - === Entrenamiento segmento: historicos ===
+2025-11-16 11:02:10,084 - INFO - [historicos] scale_pos_weight: 32.36
+2025-11-16 11:02:10,085 - INFO - [historicos] Entrenando modelo: LogisticRegression
+2025-11-16 11:02:19,140 - INFO - [historicos] Modelo LogisticRegression entrenado. F1 Train: 0.0744 | F1 Test: 0.0678
+2025-11-16 11:02:19,141 - INFO - [historicos] Entrenando modelo: XGBoost
+2025-11-16 11:02:23,226 - INFO - [historicos] Modelo XGBoost entrenado. F1 Train: 0.5878 | F1 Test: 0.0000
+2025-11-16 11:02:23,226 - INFO - [historicos] Entrenando modelo: LightGBM
+2025-11-16 11:02:38,743 - INFO - ==== Round 3 - Fin 2025-11-16T11:02:38.742984 (duración: 0:00:29.306321) ====
+2025-11-16 11:02:50,876 - INFO - Dispositivo detectado: cuda
+2025-11-16 11:02:50,876 - INFO - ==== Round 3 - Inicio 2025-11-16T11:02:50.876668 ====
+2025-11-16 11:02:50,876 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-16 11:02:51,351 - INFO - Dataset tras Cold Start. Registros: 150161, Features: 62
+2025-11-16 11:02:51,384 - INFO - Segmentos: historicos=150161, nuevos=0
+2025-11-16 11:02:51,394 - INFO - Historicos - Registros: 150161, Features: 61
+2025-11-16 11:02:51,394 - INFO - Nuevos - Registros: 0, Features: 61
+2025-11-16 11:02:51,403 - INFO - === Entrenamiento segmento: historicos ===
+2025-11-16 11:02:51,529 - INFO - [historicos] scale_pos_weight: 32.36
+2025-11-16 11:02:51,530 - INFO - [historicos] Entrenando modelo: LogisticRegression
+2025-11-16 11:03:00,689 - INFO - [historicos] Modelo LogisticRegression entrenado. F1 Train: 0.0744 | F1 Test: 0.0678
+2025-11-16 11:03:00,690 - INFO - [historicos] Entrenando modelo: XGBoost
+2025-11-16 11:03:04,775 - INFO - [historicos] Modelo XGBoost entrenado. F1 Train: 0.5878 | F1 Test: 0.0000
+2025-11-16 11:03:04,775 - INFO - [historicos] Entrenando modelo: LightGBM
+2025-11-16 11:03:27,338 - INFO - [historicos] Modelo LightGBM entrenado. F1 Train: 0.0957 | F1 Test: 0.0582
+2025-11-16 11:03:27,339 - INFO - [historicos] Benchmark guardado en /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_3/historicos/models_benchmark_historicos.csv
+2025-11-16 11:03:27,340 - INFO - [historicos] Mejor modelo: LogisticRegression
+2025-11-16 11:03:27,690 - INFO - [historicos] Calculando permutation importance
+2025-11-16 11:03:30,082 - INFO - [historicos] Reporte clasificación mejor modelo:
+              precision    recall  f1-score   support
+
+           0       0.97      0.93      0.95     29133
+           1       0.05      0.12      0.07       900
+
+    accuracy                           0.90     30033
+   macro avg       0.51      0.52      0.51     30033
+weighted avg       0.94      0.90      0.92     30033
+
+2025-11-16 11:03:30,084 - INFO - [historicos] Informe Markdown guardado en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_3/historicos/model_report_historicos.md
+2025-11-16 11:03:30,089 - INFO - === Entrenamiento segmento: nuevos ===
+2025-11-16 11:03:30,090 - ERROR - Error durante Round 3: With n_samples=0, test_size=0.2 and train_size=None, the resulting train set will be empty. Adjust any of the aforementioned parameters.
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models_Round_3.py", line 708, in main
+    train_and_evaluate_segment(
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models_Round_3.py", line 387, in train_and_evaluate_segment
+    X_train, X_test, y_train, y_test = train_test_split(
+                                       ^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_split.py", line 2919, in train_test_split
+    n_train, n_test = _validate_shuffle_split(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/model_selection/_split.py", line 2499, in _validate_shuffle_split
+    raise ValueError(
+ValueError: With n_samples=0, test_size=0.2 and train_size=None, the resulting train set will be empty. Adjust any of the aforementioned parameters.
+2025-11-16 11:03:30,090 - INFO - ==== Round 3 - Fin 2025-11-16T11:03:30.090934 (duración: 0:00:39.214266) ====
+2025-11-16 11:17:36,259 - INFO - Dispositivo detectado: cuda
+2025-11-16 11:17:36,259 - INFO - ==== Round 3 - Inicio 2025-11-16T11:17:36.259676 ====
+2025-11-16 11:17:36,259 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-16 11:17:36,771 - INFO - Dataset tras Cold Start. Registros: 150161, Features: 62
+2025-11-16 11:17:36,809 - INFO - Segmentos: historicos=150161, nuevos=0
+2025-11-16 11:17:36,822 - INFO - Historicos - Registros: 150161, Features: 61
+2025-11-16 11:17:36,822 - INFO - Nuevos - Registros: 0, Features: 61
+2025-11-16 11:17:36,832 - INFO - === Entrenamiento segmento: historicos ===
+2025-11-16 11:17:36,938 - INFO - [historicos] scale_pos_weight: 32.36
+2025-11-16 11:17:36,939 - INFO - [historicos] Entrenando modelo: LogisticRegression
+2025-11-16 11:17:48,737 - INFO - [historicos] Modelo LogisticRegression entrenado. F1 Train: 0.0744 | F1 Test: 0.0678
+2025-11-16 11:17:48,737 - INFO - [historicos] Entrenando modelo: XGBoost
+2025-11-16 11:18:35,039 - INFO - [historicos] Modelo XGBoost entrenado. F1 Train: 0.9740 | F1 Test: 0.9521
+2025-11-16 11:18:35,039 - INFO - [historicos] Entrenando modelo: LightGBM
+2025-11-16 11:19:03,432 - INFO - [historicos] Modelo LightGBM entrenado. F1 Train: 0.9768 | F1 Test: 0.9535
+2025-11-16 11:19:03,434 - ERROR - Error durante Round 3: Cannot save file into a non-existent directory: '/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_3/historicos'
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models_Round_3.py", line 643, in main
+    train_and_evaluate_segment(
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models_Round_3.py", line 431, in train_and_evaluate_segment
+    results_df.to_csv(results_path)
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/pandas/core/generic.py", line 3989, in to_csv
+    return DataFrameRenderer(formatter).to_csv(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/pandas/io/formats/format.py", line 1014, in to_csv
+    csv_formatter.save()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/pandas/io/formats/csvs.py", line 251, in save
+    with get_handle(
+         ^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/pandas/io/common.py", line 749, in get_handle
+    check_parent_directory(str(handle))
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/pandas/io/common.py", line 616, in check_parent_directory
+    raise OSError(rf"Cannot save file into a non-existent directory: '{parent}'")
+OSError: Cannot save file into a non-existent directory: '/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_3/historicos'
+2025-11-16 11:19:03,441 - INFO - ==== Round 3 - Fin 2025-11-16T11:19:03.441404 (duración: 0:01:27.181728) ====

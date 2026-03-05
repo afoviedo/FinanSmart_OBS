@@ -1,0 +1,80 @@
+Contexto general del proyecto FinanSmart S.A.:
+
+El proyecto consiste en el desarrollo de un sistema multiagente de evaluación crediticia asistido por Inteligencia Artificial (IA), Machine Learning (ML) y Visión por Computador (OCR), orientado a automatizar el proceso de originación de crédito en una entidad financiera digital ficticia llamada FinanSmart S.A. El sistema busca reducir tiempos de aprobación, mejorar la precisión del scoring, detectar fraudes documentales y ofrecer una experiencia de usuario moderna y conversacional.
+
+🎯 Objetivo tecnológico:
+Construir una plataforma modular, escalable y segura que integre los siguientes componentes:
+1. Un modelo predictivo de riesgo crediticio (PD) entrenado con datos sintéticos.
+2. Un módulo OCR y de validación documental (KYC) con simulación de lectura y puntuaciones de consistencia.
+3. Un motor de reglas de negocio parametrizable.
+4. Un asistente conversacional LLM para interacción cliente.
+5. Una capa de orquestación que coordine los agentes y flujos (basada en n8n y/o LangChain).
+6. Un Frontend web (portal de solicitud) y un Backend API (FastAPI).
+7. Integración de MLOps básico para registro y trazabilidad de modelos (MLflow).
+
+🏗️ Arquitectura de referencia:
+Arquitectura por capas desacopladas:
+
+1️⃣ **Capa de Entrada / Interfaz Web**
+   - Framework: React.js (posible uso de Tailwind o Material UI)
+   - Funciones: captura de datos, carga de documentos, validaciones en cliente, invocación API `/score` y `/upload`.
+   - Comunicación con backend vía API Gateway (FastAPI).
+
+2️⃣ **Capa de Backend / API Gateway**
+   - Lenguaje: Python (FastAPI)
+   - Funciones: validación, control de flujo, persistencia de datos, comunicación con agentes ML y OCR.
+   - Seguridad: autenticación JWT, HTTPS, control de roles.
+   - Logs y observabilidad: Prometheus + Grafana o equivalentes.
+
+3️⃣ **Capa de Orquestación / Agentes Inteligentes**
+   - Herramientas: n8n y LangChain.
+   - Agentes:
+       a) OCR/KYC → validación documental (Tesseract, OpenCV o simulación).
+       b) Scoring → modelo ML (LightGBM, Logistic Regression, Random Forest).
+       c) Reglas de negocio → thresholds, límites por segmento.
+       d) LLM Asistente → comunicación contextual (LangChain + modelo local u OpenAI API).
+   - Comunicación: eventos asincrónicos o API REST.
+
+4️⃣ **Capa de Almacenamiento**
+   - Datos estructurados: PostgreSQL.
+   - Archivos/documentos: MinIO (S3-compatible).
+   - Modelos/artefactos: carpeta `ml_models/` o registro MLflow.
+   - Datos sintéticos en `synthetic_data/` (clients.csv, credit_history.csv, current_applications.csv, payments.csv, targets.csv, documents.csv).
+
+5️⃣ **Capa de MLOps y Monitoreo**
+   - MLflow para versionado de experimentos y métricas.
+   - Scripts de entrenamiento, validación y despliegue del modelo.
+   - Dashboards con métricas de precisión, KS, AUC, default_rate, etc.
+
+🧰 Tecnologías principales:
+- Python 3.13 (FastAPI, Pandas, NumPy, Faker, LightGBM, Scikit-learn, Tesseract, OpenCV, MLflow)
+- React.js / Tailwind para interfaz web.
+- PostgreSQL + MinIO.
+- Docker / Docker Compose para orquestación de servicios.
+- n8n + LangChain para flujos automáticos e integración con LLMs.
+
+📦 Estructura de scripts y datos:
+- `generate_clients.py` → datos de clientes (perfil socioeconómico).
+- `generate_credit_history.py` → historial crediticio.
+- `generate_current_applications.py` → solicitudes activas.
+- `generate_payments.py` → cronogramas de pago mensuales.
+- `generate_targets.py` → etiquetas de default y desempeño.
+- `generate_documents.py` → documentos simulados con OCR y validaciones.
+- `train_pd_baseline.py` → entrenamiento modelo PD.
+- `app/main.py` → API para inferencia (FastAPI).
+- `frontend/` → interfaz React o Streamlit.
+
+⚙️ Objetivos del sistema:
+- Automatizar la evaluación crediticia.
+- Disminuir tiempos de respuesta (<24h en 80% de solicitudes).
+- Reducir la intervención manual (<25% primer año).
+- Optimizar costos operativos (-30%).
+- Detectar fraude documental (>90% precisión en validaciones OCR).
+- Alcanzar >85% accuracy en predicciones PD.
+
+💡 Pedidos a Cursor:
+- Mantener consistencia entre módulos (`synthetic_data` → entrenamiento → API → Frontend).
+- Generar código limpio, modular y documentado.
+- Facilitar pruebas unitarias y ejemplos de ejecución.
+- Incluir mensajes tipo `[OK] archivo_generado.csv (rows=xxxx)` en scripts.
+- Respetar rutas relativas actuales y estándares de naming snake_case.

@@ -1,0 +1,208 @@
+👉 ¿Cómo evalúo a un cliente nuevo si no tiene historial?
+
+Vamos paso a paso.
+
+✅ 1. Por qué las variables históricas dominan el modelo
+
+En tu dataset unificado, las features tipo:
+
+comportamiento de pago histórico
+
+días de mora pasados
+
+score crediticio previo
+
+antigüedad de cuenta
+
+número de atrasos previos
+
+ratio de pagos puntuales
+
+comportamiento bancario mensual
+
+…son altamente predictivas.
+
+Esto es típico en scoring crediticio:
+➡️ El mejor predictor del futuro es el pasado del cliente.
+
+Por eso LightGBM y XGBoost los están usando como motor principal.
+
+🚨 2. El problema: clientes nuevos (cold start problem)
+
+El término técnico es:
+
+Cold Start en Credit Scoring
+
+Cuando el cliente no tiene:
+
+historial de pagos
+
+antigüedad
+
+moras previas
+
+comportamiento histórico
+
+→ El modelo queda “ciego”.
+
+Esto pasa en bancos, fintechs, telcos y aseguradoras.
+
+🔍 3. Cómo se resuelve en la industria (lo que hará fuerte tu entrega final)
+
+Existen tres estrategias que son estándar en modelos de riesgo:
+
+Estrategia A — Modelo dual (two-model architecture)
+
+Se crean dos modelos:
+
+✔ Modelo 1: Clientes con historial
+
+Usa todas las variables (como tu LightGBM actual).
+
+✔ Modelo 2: Clientes sin historial
+
+Usa únicamente:
+
+edad
+
+género
+
+ingresos
+
+ocupación
+
+zona geográfica
+
+scoring externo (si existe)
+
+variables del onboarding
+
+ratios derivados del perfil inicial
+
+➡️ Este modelo es mucho más simple
+➡️ Y típicamente es menos preciso
+
+Pero permite puntuar clientes nuevos.
+
+✔ Motor de decisión:
+Si antigüedad_cliente >= 3 meses → Modelo 1
+Si cliente nuevo → Modelo 2
+
+Estrategia B — Modelo híbrido + imputación estratégica
+
+El enfoque es:
+
+Para clientes nuevos, las variables históricas = 0 o “no aplica”.
+
+El modelo aprende a manejar esos casos como una categoría distinta.
+
+Ejemplo:
+
+dias_mora_ultimos_12m = -1 → caso especial = new customer
+num_atrasos_previos = -1 → imputación diferenciada
+
+Con LightGBM y CatBoost funciona muy bien porque:
+
+CatBoost maneja missing values de forma natural
+
+Trees learn special splits for "missing"
+
+➡️ Te permite un solo modelo sin necesidad de modelo dual.
+
+Estrategia C — Variables Proxy
+
+Cuando NO hay historial, se utilizan variables que aproximan el riesgo:
+
+variables del producto que solicita (montos altos → más riesgo)
+
+nivel de ingresos vs monto solicitado
+
+ratio cuota/ingreso
+
+tipo de empleo
+
+edad
+
+antigüedad laboral
+
+distrito de residencia (geolocalización del riesgo)
+
+validación documental / OCR del onboarding
+
+device fingerprint (si aplica)
+
+patrones de llenado del formulario
+
+horario de solicitud (fintechs lo usan mucho)
+
+Estas features funcionan muy bien para cold start.
+
+⭐ 4. ¿Qué opción es la ideal para FinanSmart-AI (tu proyecto final)?
+
+Por la naturaleza de tu dataset y tus objetivos, lo óptimo para tu TFM es:
+
+→ Implementar Estrategia B (Modelo único con manejo explícito de missing / cliente nuevo)
+
+Ventajas:
+
+más simple
+
+más elegante
+
+evita mantener dos modelos separados
+
+transparente en producción
+
+fácil de justificar en tu TFM
+
+CatBoost + LightGBM pueden manejarlo perfecto
+
+Cómo se implementa:
+
+Para cada variable histórica:
+
+df["dias_mora_12m"] = df["dias_mora_12m"].fillna(-1)
+df["total_atrasos"] = df["total_atrasos"].fillna(-1)
+df["avg_payment_ratio"] = df["avg_payment_ratio"].fillna(-1)
+
+
+Y agregar una nueva variable:
+
+df["es_cliente_nuevo"] = (df["antiguedad_meses"] == 0).astype(int)
+
+
+LightGBM y CatBoost van a aprender automáticamente patrones como:
+
+si es_cliente_nuevo == 1 → usar solo variables de perfil
+si es_cliente_nuevo == 0 → usar comportamiento
+
+
+No se rompe nada y mejora el modelo.
+
+🎓 5. Cómo explicar esto en tu entrega final
+
+Te dejo un texto que puedes usar literalmente en tu TFM:
+
+Gestión de clientes nuevos (Cold Start Problem)
+
+En los modelos de riesgo crediticio, los atributos históricos de comportamiento son altamente predictivos. Sin embargo, los clientes nuevos carecen de esta información, lo que genera un problema de “cold start”.
+Para resolverlo, se implementó una estrategia híbrida consistente en:
+
+Imputación diferenciada para todas las variables de comportamiento histórico, asignando un valor especial (-1) cuando no existe historial.
+
+Incorporación de una variable binaria que indica si el solicitante es un cliente nuevo.
+
+Uso de modelos basados en árboles (LightGBM, XGBoost y CatBoost) que son capaces de aprender reglas específicas para este tipo de casos, manejando adecuadamente la ausencia de historial.
+
+Esta estrategia permite que un único modelo pueda evaluar tanto a clientes existentes como nuevos, manteniendo coherencia en la arquitectura y facilitando su despliegue operativo en la plataforma FinanSmart-AI.
+
+📌 6. ¿Quieres que prepare el código para añadir esta lógica a tu pipeline?
+
+Puedo generarte:
+
+✔ imputación diferenciada
+✔ feature engineering para "cliente nuevo"
+✔ actualización del script de entrenamiento Round 2
+✔ prompt listo para Cursor para modificar todo el archivo automáticamen
+
+==================================================================================

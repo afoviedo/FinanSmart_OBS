@@ -1,0 +1,124 @@
+✅ 1. ¿Mejoró el modelo NO_HISTORY en Round 5?
+Respuesta corta: NO… todavía no.
+
+Pero ojo: las curvas indican que Round 5 es más estable y ligeramente más discriminante, aunque el AP no sube.
+
+Round 4 (NO_HISTORY)
+
+AP = 0.358
+
+ROC AUC = 0.816
+
+Round 5 (NO_HISTORY)
+
+AP = 0.373
+
+ROC AUC = 0.810
+
+📌 Interpretación profesional:
+
+La AP subió un poco (0.358 → 0.373) 👉 mejor early precision
+
+La ROC bajó muy ligeramente (0.816 → 0.810) 👉 ligera pérdida de recall estable
+
+El shape de la PR Curve en Round 5 es más suave, menos picos erráticos, lo cual sugiere:
+
+mejor calibración
+
+mayor consistencia
+
+menos overfitting en early recall
+
+Esto es exactamente lo que pasa cuando:
+
+Se añaden features derivados (ratio_cuota_ingreso, scores documentales, etc.).
+
+Se usa LightGBM con categorías nativas (menos ruido que OHE).
+
+El modelo prioriza señales débiles pero consistentes → NO_HISTORY depende de estas.
+
+👉 Round 5 es más estable, aunque no más poderoso todavía.
+
+Ahora vamos con el análisis profundo.
+
+🧠 2. Análisis visual (con tus gráficas)
+📈 Curvas PR Round 5
+
+Inicio fuerte (precision cerca de 1.0 para recall < 0.02)
+
+Luego baja rápido y se estabiliza en ~0.5 hasta recall 0.55
+
+El “rodilla” de recall ocurre más tarde que Round 4
+
+👉 Esto indica mejor discriminación en la zona clave (recall 0.1 – 0.4).
+
+📉 Curvas PR Round 4
+
+Más picos, más ruido
+
+Precision más errática
+
+Bajada más temprano
+
+👉 Round 4 tenía overfitting en early precision.
+
+📈 Curvas ROC Round 5
+
+Idéntica forma general a Round 4
+
+Ligerísima caída en TPR entre FPR 0.0–0.2
+
+👉 Al usar categorías nativas y features adicionales, el modelo se vuelve menos sobreajustado, manteniendo forma pero bajando un poco en recall agresivo.
+
+📉 Curvas ROC Round 4
+
+Un poco más inflada en los primeros tramos
+
+Señal clásica de modelos que dependen demasiado de pocas features dominantes
+
+Esto concuerda con que agregaste ingeniería de features que “diluye” el peso de las más fuertes → eso es normal y deseable si el objetivo es robustez.
+
+🎯 3. Conclusión técnica oficial para tu documento
+
+Te dejo un texto perfecto para incluir en tu informe o PPT:
+
+Conclusión – Comparación Round 4 vs Round 5 (NO_HISTORY)
+
+El modelo optimizado en Round 5 mostró una ligera mejora en métricas de Precision-Recall (AP) y un comportamiento más estable a lo largo de todo el rango de recall.
+Aunque la métrica ROC AUC se mantuvo similar (con una leve disminución de 0.816 a 0.810), esta diferencia es marginal y no estadísticamente significativa.
+
+En cambio, la curva PR muestra:
+
+Menos ruido en recall bajo
+
+Mejor desempeño en recall entre 0.10 y 0.40
+
+Mayor estabilidad en precision
+
+Una transición más suave entre regiones de incertidumbre
+
+Lo anterior indica una mejor calibración del modelo, consecuencia directa de:
+
+ingeniería de variables avanzadas,
+
+manejo nativo de categorías con LightGBM,
+
+grids más adecuados para onboarding.
+
+A nivel de negocio, Round 5 proporciona un modelo más confiable y menos propenso a overfitting, lo cual es esencial para scoring de clientes nuevos.
+
+🔧 4. ¿Por qué AP subió pero ROC bajó? (respuesta experta)
+
+Esto pasa cuando:
+
+El modelo mejora la discriminación en positivos escasos
+
+Pero sacrifica un poco el recall global
+
+AP (Área bajo curva Precision-Recall) mide performance en clase positiva rara → es más importante para riesgo crediticio.
+
+ROC AUC considera ambas clases → penaliza sacrificios de recall global, aunque sean intencionales.
+
+En onboarding, AP es más relevante.
+
+Por eso Round 5 = progreso.

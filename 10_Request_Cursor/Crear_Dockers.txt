@@ -1,0 +1,196 @@
+Actúa como un ingeniero DevOps senior. Necesito que generes toda la configuración Docker y Docker Compose para desplegar en un servidor con Ubuntu 24.04.3 LTS el proyecto FinanSmart S.A. que tiene:
+
+- backend/  -> FastAPI + PostgreSQL (como BD externa en otro contenedor)
+- frontend/ -> React + TypeScript + Vite
+
+OBJETIVO
+--------
+Quiero poder clonar el repo en mi Ubuntu 24.04.3 LTS y, ejecutando SOLO:
+  docker compose up -d
+tenga funcionando:
+- Contenedor de PostgreSQL con volumen persistente.
+- Contenedor de backend FastAPI.
+- Contenedor de frontend React+Vite servido detrás de un servidor de archivos estáticos (por ejemplo, nginx) o usando el propio servidor de Vite en modo producción según recomiendes.
+Todo comunicado en la misma red interna de Docker.
+
+SUPUESTOS DEL HOST
+-------------------
+- SO host: Ubuntu 24.04.3 LTS.
+- Docker y Docker Compose v2 ya instalados.
+- El código fuente del proyecto tiene esta estructura:
+  /
+  ├── backend/
+  └── frontend/
+
+Quiero que GENERES:
+-------------------
+1) Un archivo docker-compose.yml en la raíz del proyecto.
+2) Un Dockerfile para backend en backend/Dockerfile.
+3) Un Dockerfile para frontend en frontend/Dockerfile.
+4) Archivos de entorno de ejemplo:
+   - backend/.env.example
+   - .env.example en la raíz para variables globales (por ejemplo credenciales de DB que se pasan a los servicios).
+
+DETALLES DEL BACKEND (FastAPI)
+-------------------------------
+- Imagen base: una imagen oficial ligera de Python 3.11 (por ejemplo python:3.11-slim).
+- El Dockerfile del backend debe:
+  - Copiar el código de backend/.
+  - Crear y usar un directorio /app.
+  - Instalar dependencias desde requirements.txt.
+  - Exponer el puerto 8000.
+  - Usar un comando de arranque del tipo:
+      uvicorn app.main:app --host 0.0.0.0 --port 8000
+- Debe conectarse a PostgreSQL usando una URL del tipo:
+      postgresql+psycopg2://finansmart_user:finansmart_pass@db:5432/finansmart_db
+  donde:
+    - El host de la BD será el servicio "db" definido en docker-compose.yml.
+- Gestionar variables de entorno vía archivo .env montado como volumen o copiado:
+  - DATABASE_URL
+  - JWT_SECRET_KEY
+  - JWT_ALGORITHM
+  - PROJECT_NAME
+  - BACKEND_CORS_ORIGINS (por ejemplo ["http://localhost:5173", "http://frontend:80"])
+
+DETALLES DEL FRONTEND (React + Vite)
+------------------------------------
+- Imagen base sugerida: node:20-alpine para build.
+- Dockerfile multi-stage recomendado:
+  - Etapa 1 (builder):
+      FROM node:20-alpine
+      WORKDIR /app
+      COPY package.json package-lock.json* pnpm-lock.yaml* yarn.lock* ./  (usa lo que corresponda según el gestor que propongas)
+      RUN instalar dependencias
+      COPY . .
+      RUN comando de build de Vite (por ejemplo: npm run build)
+  - Etapa 2 (runtime estático):
+      FROM nginx:alpine
+      COPY --from=builder /app/dist /usr/share/nginx/html
+      Copiar un nginx.conf minimal para servir SPA (manejo de rutas /).
+- El contenedor frontend debe escuchar en el puerto 80 interno.
+- En tiempo de build o en tiempo de ejecución, la URL de API del backend debe venir de variable de entorno (por ejemplo VITE_API_BASE_URL). Explica en comentarios cómo inyectarla (build-time).
+
+DETALLES DE POSTGRESQL
+----------------------
+- Servicio PostgreSQL en docker-compose.yml:
+  - Imagen oficial postgres:16-alpine
+  - Variables de entorno:
+      POSTGRES_USER=finansmart_user
+      POSTGRES_PASSWORD=finansmart_pass
+      POSTGRES_DB=finansmart_db
+  - Volumen persistente: por ejemplo named volume "postgres_data".
+  - Exponer puerto 5432 solo si es necesario (preferible solo interno a la red docker).
+
+- (Opcional, pero útil) Servicio pgAdmin:
+  - Imagen: dpage/pgadmin4
+  - Configurar usuario/contraseña vía variables de entorno.
+  - Exponer un puerto (por ejemplo 5050) para acceder vía navegador.
+  - Conectarse al servicio "db" interno.
+
+RED Y DEPENDENCIAS
+-------------------
+- Definir una red interna llamada "finansmart_net".
+- Todos los servicios (db, backend, frontend, y opcional pgadmin) deben usar esa red.
+- Definir dependencias:
+  - backend depende de db.
+  - frontend depende de backend (solo a nivel de arranque opcional, o al menos en comentarios explicar la relación).
+
+ESTRUCTURA ESPERADA DE docker-compose.yml
+-----------------------------------------
+Ejemplo orientativo de servicios (tú lo completas con sintaxis válida):
+
+version: "3.9"
+services:
+  db:
+    image: ...
+    environment: ...
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - finansmart_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    networks:
+      - finansmart_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"   # o 80:80 si prefieres
+    depends_on:
+      - backend
+    networks:
+      - finansmart_net
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: "admin@finansmart.local"
+      PGADMIN_DEFAULT_PASSWORD: "admin"
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - finansmart_net
+
+volumes:
+  postgres_data:
+
+networks:
+  finansmart_net:
+
+*Ajusta los nombres de puertos externos si lo crees conveniente.*
+
+ARCHIVOS .env DE EJEMPLO
+-------------------------
+Quiero que generes:
+- backend/.env.example con algo como:
+    DATABASE_URL=postgresql+psycopg2://finansmart_user:finansmart_pass@db:5432/finansmart_db
+    JWT_SECRET_KEY=change_this_secret_key
+    JWT_ALGORITHM=HS256
+    PROJECT_NAME=FinanSmart API
+    BACKEND_CORS_ORIGINS=["http://localhost:5173", "http://127.0.0.1:5173"]
+
+- .env.example en la raíz para variables generales si las necesitas.
+
+INSTRUCCIONES PARA UBUNTU 24.04.3 LTS
+--------------------------------------
+En el README principal del proyecto explica, paso a paso, cómo levantar el stack en Ubuntu 24.04.3 LTS:
+
+1) Instalar Docker y Docker Compose (supón que ya están, pero deja los comandos de referencia).
+2) Copiar .env.example a .env cuando sea necesario.
+3) Copiar backend/.env.example a backend/.env y ajustar credenciales.
+4) Construir y levantar contenedores:
+   docker compose build
+   docker compose up -d
+5) Ver logs:
+   docker compose logs -f
+6) Acceder a:
+   - Backend API docs: http://localhost:8000/docs
+   - Frontend:        http://localhost:5173 (o el puerto que definas)
+   - pgAdmin:         http://localhost:5050
+
+PIDE QUE EL CÓDIGO SEA:
+------------------------
+- Claro, comentado y listo para producción básica.
+- Sin atajos mágicos: mostrar todas las instrucciones necesarias.
+- Validado sintácticamente (docker-compose.yml y Dockerfiles deben ser correctos).
+
+Fin del prompt.
+```txt
+
+---  
+
+Cuando lo pases a Cursor y te genere los archivos, si quieres luego revisamos juntos el `docker-compose.yml` y los Dockerfile para ajustarlos a tu entorno real (puertos, rutas, etc.).

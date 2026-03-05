@@ -1,0 +1,194 @@
+🔷 1. Comportamiento general del script Round 5
+
+El script debe:
+
+Cargar el dataset:
+
+1_Data/Processed/training_dataset_unificado.csv
+
+
+Crear dos vistas, igual que Round 4:
+
+FULL: con todas las variables excepto identificadores y variables auxiliares.
+
+NO_HISTORY: eliminando toda variable pay_*, credit_*, y las columnas:
+
+app_pd_estimada
+app_indicador_incumplimiento
+app_categoria_riesgo
+id_nacional
+es_cliente_nuevo
+
+
+Entrenar exactamente los mismos modelos de Round 4:
+
+Logistic Regression
+
+XGBoost
+
+LightGBM
+
+Ejecutar todas las tareas de benchmarking de Round 4, incluyendo:
+
+Benchmark F1 train/test por modelo
+
+ROC/PR curve por modelo
+
+ROC/PR comparativas
+
+Permutation Importance del modelo ganador
+
+Reportes Markdown
+
+CSVs de métricas
+
+Gráficos por modelo
+
+Gráficos comparativos FULL vs NO_HISTORY
+
+Guardar todos los artefactos en:
+
+6_MLOps/notebooks/model_outputs/Round_5/<vista>/
+
+🔷 2. Mejoras específicas para Round 5 (aplican SOLO a NO_HISTORY)
+## 🚀 2.1 Feature Engineering Avanzado
+
+Tras construir X_no_hist, crear las siguientes variables derivadas:
+
+X_no_hist["ratio_cuota_ingreso"] = X_no_hist["app_cuota_mensual"] / (X_no_hist["ingreso_verificado"] + 1)
+X_no_hist["ratio_monto_ingreso"] = X_no_hist["app_monto_solicitado"] / (X_no_hist["ingreso_verificado"] + 1)
+X_no_hist["ratio_dependientes_carga"] = X_no_hist["dependents"] / (X_no_hist["annual_income"] + 1)
+
+X_no_hist["doc_risk_score"] = (
+    X_no_hist["doc_avg_alteracion"] * X_no_hist["doc_total"] * (1 + X_no_hist["doc_flag_inconsistencias"])
+)
+
+X_no_hist["doc_consistency_score"] = (
+    X_no_hist["doc_avg_confianza"] / (1 + X_no_hist["doc_max_alteracion"])
+)
+
+# Timestamp engineering (app_fecha_solicitud)
+dt = pd.to_datetime(X_no_hist["app_fecha_solicitud"])
+X_no_hist["solicitud_mes"] = dt.dt.month
+X_no_hist["solicitud_dia_semana"] = dt.dt.weekday
+X_no_hist["solicitud_hora"] = dt.dt.hour
+
+🔷 3. Preprocesamiento Round 5
+## 3.1 FULL — usar el preprocesador habitual (OneHotEncoder)
+
+SIN CAMBIOS respecto a Round 4.
+
+## 3.2 NO_HISTORY — cambiar LightGBM a categorías nativas
+
+No usar OneHotEncoder para LightGBM en NO_HISTORY.
+
+Implementar lo siguiente:
+
+categorical_cols = X_train.select_dtypes(include=["object"]).columns.tolist()
+
+for col in categorical_cols:
+    X_train[col] = X_train[col].astype("category")
+    X_test[col] = X_test[col].astype("category")
+
+
+Para Logistic Regression, mantener OneHotEncoder.
+
+🔷 4. Grids para Round 5 (usar SOLO cuando corresponde)
+## 4.1 LightGBM grid (Round 5, NO_HISTORY)
+{
+ "n_estimators": [400, 600, 800],
+ "learning_rate": [0.03, 0.05],
+ "num_leaves": [63, 95, 127],
+ "max_depth": [8, 10, 12],
+ "min_child_samples": [5, 10],
+ "feature_fraction": [0.7, 0.9],
+ "bagging_fraction": [0.7, 0.9]
+}
+
+## 4.2 LightGBM grid (FULL)
+
+Mantener el grid de Round 4.
+
+🔷 5. Modelos a entrenar (igual que Round 4)
+LogisticRegression:
+{
+ "C": [0.1, 1.0],
+ "penalty": ["l2"],
+ "solver": ["lbfgs"]
+}
+
+XGBoost:
+{
+ "n_estimators": [200, 300, 500],
+ "learning_rate": [0.05, 0.1],
+ "max_depth": [3, 5],
+ "subsample": [0.8],
+ "colsample_bytree": [0.8],
+}
+
+LightGBM:
+
+Para FULL → grid de Round 4
+
+Para NO_HISTORY → grid optimizado de Round 5
+
+🔷 6. Evaluaciones ampliamente completas (igual que Round 4)
+
+Para cada vista (FULL y NO_HISTORY):
+
+ROC curve por modelo
+
+PR curve por modelo
+
+ROC comparativa modelos
+
+PR comparativa modelos
+
+Benchmark F1 train/test
+
+Selección del mejor modelo por F1 Test
+
+Permutation Importance del mejor
+
+Reporte Markdown
+
+CSV de métricas
+
+Curva comparativa FULL vs NO_HISTORY al final del script
+
+🔷 7. Estructura de carpetas Round 5
+
+Guardar todo en:
+
+6_MLOps/notebooks/model_outputs/Round_5/full/
+6_MLOps/notebooks/model_outputs/Round_5/no_history/
+
+🔷 8. Consideraciones
+
+Mantener logs igual que Round 4.
+
+Usar tqdm para barras de progreso.
+
+Mantener submuestreo para GridSearch (hasta 50k registros).
+
+Mantener la estructura típica train/test = 80/20.
+
+Mantener stratify.
+
+🔷 9. Resultado esperado
+
+Un script 100% operativo que entrene Round 5 con:
+
+Vista FULL → misma lógica Round 4
+
+Vista NO_HISTORY → mejorada con:
+
+Feature engineering
+
+LightGBM categorical
+
+Grid especializado
+
+Benchmarks completos
+
+Comparativas Round 5 FULL vs NO_HISTORY

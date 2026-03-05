@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentacion: generate_documents.py - FinanSmart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin: 15px 0 15px 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .badge-required {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .badge-optional {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .highlight {
+            background: #ecf8ff;
+            border-left: 4px solid #3498db;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Documentacion: generate_documents.py</h1>
+        <p>
+            Este documento describe la logica, definicion de variables y uso del script
+            <code>generate_documents.py</code> del pipeline de datos sinteticos de FinanSmart S.A.
+            El script produce el dataset <code>documents.csv</code> con informacion de documentos cliente,
+            extraccion OCR simulada y senales de riesgo/fraude aprovechables por modelos de originacion.
+        </p>
+
+        <div class="highlight">
+            <strong>Resumen ejecutivo:</strong>
+            <ul>
+                <li>Entrada obligatoria: <code>clients.csv</code> generado previamente por <code>generate_clients.py</code>.</li>
+                <li>Entrada opcional: <code>current_applications.csv</code> para asociar solicitudes y fechas de referencia.</li>
+                <li>Salida: <code>../Synthetic_data/documents.csv</code> con una fila por documento.</li>
+                <li>Cobertura base: ID, Proof of Address, Income Proof y Bank Statement por cliente, extensible via CLI.</li>
+            </ul>
+        </div>
+
+        <h2>1. Entradas requeridas</h2>
+        <h3>1.1 clients.csv <span class="badge badge-required">Obligatoria</span></h3>
+        <p>Ubicacion por defecto: <code>../Synthetic_data/clients.csv</code> relativa a <code>generate_documents.py</code>.</p>
+        <p>Columnas minimas utilizadas:</p>
+        <ul>
+            <li><code>client_id</code>, <code>full_name</code>, <code>national_id</code>, <code>country_code</code></li>
+            <li><code>annual_income</code>, <code>verified_income</code>, <code>income_stability_index</code></li>
+            <li><code>age</code>, <code>employment_type</code>, <code>education_level</code>, <code>region_rating</code>, <code>dependents</code></li>
+        </ul>
+
+        <h3>1.2 current_applications.csv <span class="badge badge-optional">Opcional</span></h3>
+        <p>Permite asociar <code>application_id</code> y <code>application_date</code> para simular documentos alrededor de una solicitud reciente.</p>
+        <p>Columnas requeridas si se usa: <code>application_id</code>, <code>client_id</code>, <code>application_date</code> (fecha parseable).</p>
+
+        <h2>2. Salida generada: documents.csv</h2>
+        <p>Archivo ubicado en <code>../Synthetic_data/documents.csv</code> (crea directorios si no existen). Cada fila corresponde a un documento individual por cliente.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descripcion</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>doc_id</td><td>string</td><td>Identificador unico (formato D00000001).</td></tr>
+                <tr><td>client_id</td><td>string</td><td>Llave a <code>clients.csv</code>.</td></tr>
+                <tr><td>application_id</td><td>string</td><td>Referencia a solicitud si existe <code>current_applications.csv</code>.</td></tr>
+                <tr><td>doc_type</td><td>string</td><td>Tipo de documento: ID, PROOF_OF_ADDRESS, INCOME_PROOF, BANK_STATEMENT.</td></tr>
+                <tr><td>issue_date</td><td>date</td><td>Fecha de emision del documento.</td></tr>
+                <tr><td>expiry_date</td><td>date/null</td><td>Fecha de expiracion (principalmente para ID).</td></tr>
+                <tr><td>received_date</td><td>date</td><td>Fecha en que el documento llega a FinanSmart.</td></tr>
+                <tr><td>doc_country</td><td>string</td><td>Pais de emision; coincide con <code>country_code</code> salvo casos intencionales de inconsistencia.</td></tr>
+                <tr><td>file_hash</td><td>string</td><td>Hash hexadecimal simulado para detectar duplicados.</td></tr>
+                <tr><td>ocr_confidence_score</td><td>float</td><td>Confianza OCR (0.60 - 0.99) dependiente del tipo de documento.</td></tr>
+                <tr><td>extracted_name</td><td>string</td><td>Nombre extraido via OCR con ruido y errores tipicos.</td></tr>
+                <tr><td>extracted_id_number</td><td>string</td><td>Numero de identificacion extraido con posibles errores.</td></tr>
+                <tr><td>extracted_income_amount</td><td>float/null</td><td>Monto mensual derivado del documento de ingresos cuando aplica.</td></tr>
+                <tr><td>id_match_score</td><td>float</td><td>Similitud entre <code>full_name</code> y <code>extracted_name</code> (0 - 1).</td></tr>
+                <tr><td>id_number_match</td><td>int</td><td>1 si el numero de ID coincide con tolerancia, 0 en caso contrario.</td></tr>
+                <tr><td>income_doc_match</td><td>float</td><td>Similitud relativa entre ingreso verificado y extraido (0 - 1).</td></tr>
+                <tr><td>proof_of_address_valid</td><td>int</td><td>1 si la prueba de domicilio esta vigente (<=90 dias) y pais consistente.</td></tr>
+                <tr><td>doc_freshness_days</td><td>int</td><td>Dias entre emision y recepcion (>=0).</td></tr>
+                <tr><td>tamper_score</td><td>float</td><td>Probabilidad heuristica de manipulacion (0 - 1).</td></tr>
+                <tr><td>duplicate_detected</td><td>int</td><td>1 si el hash coincide con otro documento del mismo cliente.</td></tr>
+                <tr><td>inconsistent_fields</td><td>string</td><td>Lista separada por comas de campos incoherentes (name, id_number, amount, country).</td></tr>
+                <tr><td>quality_flags</td><td>string</td><td>Flags agregadas separadas por ';' (low_confidence, stale_doc, id_mismatch, etc.).</td></tr>
+                <tr><td>version</td><td>string</td><td>Version de la generacion (v1.0).</td></tr>
+            </tbody>
+        </table>
+
+        <h2>3. Logica de generacion</h2>
+        <h3>3.1 Cardinalidad por tipo</h3>
+        <p>Por defecto se generan cuatro documentos por cliente (uno de cada tipo). La cardinalidad se modifica con <code>--docs_per_client</code> usando JSON o pares clave=valor.</p>
+
+        <h3>3.2 Fechas y recencia</h3>
+        <ul>
+            <li><strong>received_date:</strong> se deriva de la <code>application_date</code> mas reciente (si existe), ajustada con ruido entre -3 y +15 dias. Si no hay solicitudes, utiliza la fecha actual.</li>
+            <li><strong>issue_date:</strong> siempre anterior a <code>received_date</code>, con ventanas especificas (hasta 365 dias en general, 120 para estados de cuenta).</li>
+            <li><strong>expiry_date:</strong> aplica mayormente a IDs con probabilidad del 70% y vigencia aleatoria de 3 a 10 anos.</li>
+            <li><strong>doc_freshness_days:</strong> diferencia absoluta en dias; se clippea a cero para evitar valores negativos.</li>
+            <li><strong>proof_of_address_valid:</strong> 1 si <code>doc_freshness_days</code> <= 90 y el pais coincide con el cliente.</li>
+        </ul>
+
+        <h3>3.3 Simulacion OCR</h3>
+        <ul>
+            <li><strong>Confianza OCR:</strong> se muestrea con distribucion normal truncada, medias especificas por tipo (ID 0.95, POA 0.92, Income 0.90, Bank 0.88).</li>
+            <li><strong>Nombre extraido:</strong> se normaliza el nombre real (sin acentos) y se introducen mutaciones leves (baja probabilidad de truncar ultima palabra, sustituciones o eliminaciones de caracteres).</li>
+            <li><strong>ID extraido:</strong> se alteran 1 o 2 caracteres con probabilidad total aprox. 15% para simular OCR ruidoso.</li>
+            <li><strong>Ingreso extraido:</strong> para documentos de ingreso se toma el ingreso verificado mensual y se aplica ruido +-10%-25% con perturbaciones gaussianas ligeras.</li>
+        </ul>
+
+        <h3>3.4 Puntajes de similitud</h3>
+        <ul>
+            <li><strong>id_match_score:</strong> ratio de coincidencia basado en <code>SequenceMatcher</code> entre nombre original y OCR.</li>
+            <li><strong>id_number_match:</strong> compara cadenas alfanumericas con tolerancia hasta dos errores o 10% de mismatch.</li>
+            <li><strong>income_doc_match:</strong> calcula la diferencia relativa del monto extraido respecto al ingreso mensual verificado (max(0, 1 - error relativo)).</li>
+        </ul>
+
+        <h3>3.5 Senales de calidad y fraude</h3>
+        <ul>
+            <li><strong>tamper_score:</strong> combina (1 - confianza OCR), mismatch de ID, similitud de nombre inferior a 0.8 y discrepancias de ingreso.</li>
+            <li><strong>duplicate_detected:</strong> con probabilidad <code>--dup_rate</code> (por defecto 1%) se reutiliza un hash previo del cliente.</li>
+            <li><strong>quality_flags:</strong> lista de banderas derivadas de los checks (low_confidence, stale_doc, id_mismatch, country_mismatch, duplicate, tamper_risk).</li>
+            <li><strong>inconsistent_fields:</strong> resume en texto corto las columnas que presentan discrepancias (name, id_number, amount, country).</li>
+        </ul>
+
+        <h2>4. Parametros CLI</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parametro</th>
+                    <th>Descripcion</th>
+                    <th>Default</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>--seed</code></td><td>Semilla de reproducibilidad para NumPy RNG.</td><td>42</td></tr>
+                <tr><td><code>--clients</code></td><td>Ruta al archivo <code>clients.csv</code>.</td><td>../Synthetic_data/clients.csv</td></tr>
+                <tr><td><code>--apps</code></td><td>Ruta opcional a <code>current_applications.csv</code>.</td><td>None</td></tr>
+                <tr><td><code>--out</code></td><td>Ruta de salida para <code>documents.csv</code>.</td><td>../Synthetic_data/documents.csv</td></tr>
+                <tr><td><code>--docs_per_client</code></td><td>Cardinalidad por tipo (JSON o pares tipo <code>ID=2,BANK_STATEMENT=3</code>).</td><td>1 por tipo</td></tr>
+                <tr><td><code>--dup_rate</code></td><td>Probabilidad de reutilizar hash para simular duplicado.</td><td>0.01</td></tr>
+                <tr><td><code>--stale_days_warn</code></td><td>Umbral en dias para flag <code>stale_doc</code>.</td><td>180</td></tr>
+            </tbody>
+        </table>
+
+        <h2>5. Flujo de trabajo</h2>
+        <ol>
+            <li>Cargar clientes y validar columnas requeridas.</li>
+            <li>Opcional: cargar aplicaciones, filtrar fechas validas y agrupar por cliente.</li>
+            <li>Para cada cliente y tipo de documento segun configuracion:
+                <ul>
+                    <li>Seleccionar application_id (si aplica) y definir fechas.</li>
+                    <li>Asignar pais de emision con posibilidad de inconsistencia del 8%.</li>
+                    <li>Generar hash unico o duplicado segun <code>--dup_rate</code>.</li>
+                    <li>Simular OCR ruidoso, calcular puntajes y flags.</li>
+                </ul>
+            </li>
+            <li>Ensamblar DataFrame, aplicar clips de seguridad en rangos y escribir CSV.</li>
+            <li>Imprimir resumen con volumen, mezcla de tipos, medias de confianza e indicadores de calidad.</li>
+        </ol>
+
+        <h2>6. Validaciones implementadas</h2>
+        <ul>
+            <li>Chequeo de existencia de <code>clients.csv</code> (y <code>current_applications.csv</code> si se indica).</li>
+            <li>Verificacion de columnas obligatorias en ambos archivos.</li>
+            <li>Conversion de <code>application_date</code> a datetime y descarte de filas nulas.</li>
+            <li>Control de rangos: <code>ocr_confidence_score</code> [0.60, 0.99], puntajes en [0,1], <code>doc_freshness_days</code> >= 0.</li>
+            <li>No se generan claves nulas en <code>doc_id</code>, <code>client_id</code>, <code>doc_type</code> ni <code>received_date</code>.</li>
+        </ul>
+
+        <h2>7. Ejemplos de uso</h2>
+        <pre><code># Reproduccion basica
+python generate_documents.py --seed 7
+
+# Asociar aplicaciones existentes
+python generate_documents.py --apps ../Synthetic_data/current_applications.csv
+
+# Cambiar cardinalidad y sensibilidad a documentos vencidos
+python generate_documents.py --docs_per_client "ID=2,BANK_STATEMENT=2" --dup_rate 0.02 --stale_days_warn 120
+</code></pre>
+
+        <h2>8. Salida de consola</h2>
+        <p>Al finalizar, el script imprime un resumen estilo:</p>
+        <pre><code>[OK] documents.csv generado (registros=4800) | doc_mix[ID:25.0%, PROOF_OF_ADDRESS:25.0%, ...] | ocr_conf(mean)=0.92 | id_match(mean)=0.88 | proof_addr_valid=84.2% | quality_flags(non_empty)=31.5%
+</code></pre>
+
+        <h2>9. Notas y extensiones</h2>
+        <ul>
+            <li>El helper <code>infer_docs_per_client</code> permite personalizar cardinalidad segun atributos del cliente en futuras versiones.</li>
+            <li>Se clippean probabilidades y puntajes para evitar valores fuera de rango en procesos posteriores.</li>
+            <li>La semilla controla toda la generacion aleatoria, lo que permite reproducibilidad exacta del dataset.</li>
+            <li>Para integrar nuevos tipos de documento basta con extender <code>DOC_TYPES</code>, sus medias de confianza y la logica en <code>generate_documents()</code>.</li>
+        </ul>
+
+        <h2>10. Versionado</h2>
+        <p>Version actual del script: <strong>v1.0</strong>. Ultima actualizacion: noviembre 2025.</p>
+    </div>
+</body>
+</html>
+

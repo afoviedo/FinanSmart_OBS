@@ -1,0 +1,59 @@
+2025-11-16 15:11:49,167 - INFO - Dispositivo detectado: cuda
+2025-11-16 15:11:49,167 - INFO - ==== Round 7 - Inicio 2025-11-16T15:11:49.167927 ====
+2025-11-16 15:11:49,168 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-16 15:11:49,638 - INFO - Dataset base Round 7. Registros: 150161, Features: 61
+2025-11-16 15:11:49,665 - INFO - Aplicando feature engineering avanzado a NO_HISTORY
+2025-11-16 15:11:49,684 - INFO - FULL dataset: Registros=150161, Features=60
+2025-11-16 15:11:49,685 - INFO - NO_HISTORY dataset (con FE): Registros=150161, Features=43
+2025-11-16 15:11:49,691 - INFO - === Round 7 – Entrenamiento vista: full (con Ensemble XGB+LGBM) ===
+2025-11-16 15:11:49,783 - INFO - [full] scale_pos_weight: 32.36
+2025-11-16 15:11:49,784 - INFO - [full] Entrenando modelo base: LogisticRegression
+2025-11-16 15:11:59,357 - INFO - [full] Modelo base LogisticRegression entrenado. F1 Train: 0.0744 | F1 Test: 0.0678
+2025-11-16 15:11:59,357 - INFO - [full] Entrenando modelo base: XGBoost
+2025-11-16 15:12:14,922 - INFO - [full] Modelo base XGBoost entrenado. F1 Train: 0.9742 | F1 Test: 0.9538
+2025-11-16 15:12:14,923 - INFO - [full] Entrenando modelo base: LightGBM
+2025-11-16 15:12:43,721 - INFO - [full] Modelo base LightGBM entrenado. F1 Train: 0.9768 | F1 Test: 0.9529
+2025-11-16 15:12:43,722 - INFO - [full] Creando Ensemble (Voting soft) con XGBoost + LightGBM (sin LR)
+2025-11-16 15:12:43,722 - INFO - [full] Creando preprocessor para Ensemble (ajustado con train completo)
+2025-11-16 15:12:44,134 - INFO - [full] Entrenando Ensemble (XGB+LGBM) en train completo (preprocesado)
+2025-11-16 15:12:54,870 - INFO - [full] Ensemble (XGB+LGBM) entrenado. F1 Train: 0.9994 | F1 Test: 0.9553
+2025-11-16 15:12:54,871 - INFO - [full] Benchmark guardado en /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_7/full/models_benchmark_full.csv
+2025-11-16 15:12:54,871 - INFO - [full] Mejor modelo: Ensemble
+2025-11-16 15:12:54,876 - INFO - [full] Calculando permutation importance
+2025-11-16 15:13:27,871 - INFO - [full] Reporte clasificación mejor modelo:
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00     29133
+           1       0.93      0.98      0.96       900
+
+    accuracy                           1.00     30033
+   macro avg       0.96      0.99      0.98     30033
+weighted avg       1.00      1.00      1.00     30033
+
+2025-11-16 15:13:27,878 - INFO - === Round 7 – Entrenamiento vista: no_history (con Ensemble XGB+LGBM) ===
+2025-11-16 15:13:27,968 - INFO - [no_history] scale_pos_weight: 32.36
+2025-11-16 15:13:27,968 - INFO - [no_history] Entrenando modelo base: LogisticRegression
+2025-11-16 15:13:46,783 - INFO - [no_history] Modelo base LogisticRegression entrenado. F1 Train: 0.1336 | F1 Test: 0.1349
+2025-11-16 15:13:46,783 - INFO - [no_history] Entrenando modelo base: XGBoost
+2025-11-16 15:14:41,816 - INFO - [no_history] Modelo base XGBoost entrenado. F1 Train: 0.5247 | F1 Test: 0.4386
+2025-11-16 15:14:41,816 - INFO - [no_history] Entrenando modelo base: LightGBM
+2025-11-16 15:36:26,514 - INFO - [no_history] Modelo base LightGBM entrenado. F1 Train: 0.5736 | F1 Test: 0.4820
+2025-11-16 15:36:26,514 - INFO - [no_history] Creando Ensemble (Voting soft) con XGBoost + LightGBM (sin LR)
+2025-11-16 15:36:26,515 - INFO - [no_history] Creando preprocessor para Ensemble (ajustado con train completo)
+2025-11-16 15:36:26,886 - INFO - [no_history] Entrenando Ensemble (XGB+LGBM) en train completo (preprocesado)
+2025-11-16 15:36:43,433 - INFO - [no_history] Ensemble (XGB+LGBM) entrenado. F1 Train: 0.5402 | F1 Test: 0.4589
+2025-11-16 15:36:43,434 - INFO - [no_history] Benchmark guardado en /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_7/no_history/models_benchmark_no_history.csv
+2025-11-16 15:36:43,434 - INFO - [no_history] Mejor modelo: LightGBM
+2025-11-16 15:36:43,439 - INFO - [no_history] Calculando permutation importance
+2025-11-16 15:36:50,773 - INFO - [no_history] Reporte clasificación mejor modelo:
+              precision    recall  f1-score   support
+
+           0       0.99      0.97      0.98     29133
+           1       0.40      0.60      0.48       900
+
+    accuracy                           0.96     30033
+   macro avg       0.69      0.79      0.73     30033
+weighted avg       0.97      0.96      0.96     30033
+
+2025-11-16 15:36:50,924 - INFO - Informe comparativo FULL vs NO_HISTORY guardado en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/Round_7/model_report_full_vs_no_history.md
+2025-11-16 15:36:50,925 - INFO - ==== Round 7 - Fin 2025-11-16T15:36:50.925016 (duración: 0:25:01.757089) ====

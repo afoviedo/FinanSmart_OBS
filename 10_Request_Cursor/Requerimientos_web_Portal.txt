@@ -1,0 +1,206 @@
+Actúa como un arquitecto de software senior y generador de código para un proyecto full-stack llamado "FinanSmart S.A.".
+
+OBJETIVO GENERAL DEL SISTEMA
+--------------------------------
+Construir una plataforma web de evaluación de riesgo crediticio para la empresa ficticia "FinanSmart S.A.", que permita:
+- Registrar solicitudes de crédito de clientes (personas y PYMEs).
+- Almacenar información básica del solicitante, datos financieros y documentación.
+- Consultar resultados de modelos de scoring/riesgo (por ahora mock o dummy, luego se integrará un modelo real de ML).
+- Aplicar reglas de negocio básicas para aprobar, rechazar o enviar a revisión manual.
+- Ofrecer un dashboard para analistas de riesgo y administradores.
+
+El resultado debe ser un proyecto organizado en dos carpetas:
+- backend/
+- frontend/
+
+STACK TECNOLÓGICO
+------------------
+BACKEND:
+- Lenguaje: Python 3.11+
+- Framework: FastAPI
+- ORM: SQLAlchemy + Alembic para migraciones
+- BD: PostgreSQL
+- Autenticación: JWT (login con email + password)
+- Validación: Pydantic para esquemas de entrada/salida
+- Documentación API automática: OpenAPI/Swagger de FastAPI
+- Configuración: usar variables de entorno (.env) para credenciales y parámetros sensibles
+
+FRONTEND:
+- Stack: React + TypeScript + Vite
+- Estilos: Tailwind CSS
+- Componentes UI: librería sencilla (por ejemplo, Headless + componentes propios) o una librería ligera compatible con Tailwind
+- Gestión de estado: React Query o Zustand (elige la opción más simple y explícala en comentarios)
+- Consumo de API: fetch o axios (elige uno y sé consistente)
+
+BRANDING Y DISEÑO (IMPORTANTE)
+------------------------------
+Aplicar el siguiente brand kit en el frontend:
+
+Nombre empresa: "FinanSmart S.A."
+Eslogan (opcional en el header): "Smart credit. Smarter decisions."
+
+Colores:
+- Primario (FinanSmart Blue): #073B61
+- Secundario (FinanSmart Green): #1E7A46
+- Resalte (FinanSmart Lime): #A3D97A
+- Neutro oscuro (Graphite): #222831
+- Neutro claro (Sand): #F5F1E8
+- Error/Alerta (Risk Red): #C0392B
+
+Tipografías:
+- Titulares y logo: Poppins (semibold/bold)
+- Texto UI: Inter o Roboto
+
+Estilo de componentes:
+- Tarjetas con border-radius 16px y sombras suaves.
+- Botones primarios: fondo #073B61, texto blanco, hover con ligero aclarado.
+- Botones secundarios: borde #073B61 o #1E7A46, fondo transparente, texto en azul/verde.
+- Dashboard con fondo general #F5F1E8 y tarjetas blancas o ligeramente beige.
+
+REQUISITOS BACKEND
+-------------------
+1. Estructura de proyecto en carpeta backend/ algo similar a:
+   backend/
+   ├── app/
+   │   ├── main.py
+   │   ├── api/
+   │   │   ├── v1/
+   │   │   │   ├── auth.py
+   │   │   │   ├── applicants.py
+   │   │   │   ├── applications.py
+   │   │   │   ├── scoring.py
+   │   │   │   └── rules.py
+   │   ├── core/
+   │   │   ├── config.py
+   │   │   ├── security.py
+   │   ├── db/
+   │   │   ├── base.py
+   │   │   ├── session.py
+   │   │   └── models/
+   │   │       ├── user.py
+   │   │       ├── applicant.py
+   │   │       ├── application.py
+   │   │       ├── document.py
+   │   │       └── rule.py
+   │   ├── schemas/
+   │   └── services/
+   ├── alembic/
+   ├── alembic.ini
+   ├── requirements.txt
+   └── README.md
+
+2. Modelos principales (ORM SQLAlchemy):
+   - User
+     - id, name, email (único), hashed_password, role (admin, analyst, agent), created_at
+   - Applicant
+     - id, full_name, document_id, document_type, birth_date, phone, email, created_at
+   - Application (solicitud de crédito)
+     - id, applicant_id (FK), amount_requested, term_months, income, expenses, product_type (personal, pyme, etc.), status (pending, approved, rejected, review), risk_score (float), risk_level (low, medium, high), created_at, updated_at
+   - Document
+     - id, application_id (FK), doc_type (ID_FRONT, ID_BACK, PAYSLIP, BANK_STATEMENT, OTHER), file_path o file_url, uploaded_at, ocr_status (pending, processed, failed), ocr_summary (texto corto)
+   - Rule (reglas de negocio simplificadas)
+     - id, name, description, condition_json, action (approve, reject, review), active (bool)
+
+3. Endpoints REST básicos (prefijo /api/v1):
+   - Auth:
+     - POST /auth/login -> recibe email + password, devuelve JWT y datos básicos del usuario.
+   - Users:
+     - GET /users/me -> datos del usuario autenticado.
+   - Applicants:
+     - POST /applicants -> crear solicitante.
+     - GET /applicants/{id} -> obtener detalle.
+   - Applications:
+     - POST /applications -> crear nueva solicitud de crédito (ligada a un Applicant).
+     - GET /applications -> listar solicitudes con filtros básicos (status, date range, applicant name).
+     - GET /applications/{id} -> detalle completo de la solicitud.
+     - PATCH /applications/{id}/status -> actualizar status (approved, rejected, review) con comentario opcional.
+   - Scoring (mock):
+     - POST /scoring/calculate -> dado el payload de la solicitud, devolver un risk_score dummy y risk_level ("low", "medium", "high") usando lógica simple mientras se integra ML real.
+   - Rules:
+     - GET /rules -> listar reglas activas.
+     - POST /rules -> crear regla.
+     - PATCH /rules/{id} -> activar/desactivar o modificar condición.
+
+4. Seguridad:
+   - Implementar autenticación con JWT.
+   - Middleware o dependencias de FastAPI para exigir token en endpoints protegidos.
+   - Roles: admin puede crear reglas, ver todo; analyst puede ver aplicaciones y cambiar status; agent puede registrar nuevas aplicaciones.
+
+5. Configuración:
+   - Usar archivo .env con variables como:
+     - DATABASE_URL
+     - JWT_SECRET_KEY
+     - JWT_ALGORITHM
+   - Cargar estas variables desde config.py.
+
+6. Migraciones:
+   - Configurar Alembic para manejar el esquema de base de datos.
+   - Incluir un ejemplo de comando en el README para ejecutar migraciones.
+
+REQUISITOS FRONTEND
+--------------------
+1. Estructura de proyecto en carpeta frontend/ generada con Vite + React + TypeScript.
+
+2. Configurar Tailwind CSS y aplicar la paleta de colores y tipografías indicadas en el brand kit.
+
+3. Páginas principales:
+   - /login
+     - Formulario de email + password.
+     - Al autenticarse, guardar el token JWT en almacenamiento seguro (por ejemplo, localStorage con prefijo claro) y redirigir al dashboard.
+   - /dashboard
+     - Tarjetas con métricas principales (nº solicitudes pendientes, aprobadas, rechazadas, en revisión).
+     - Gráfica simple de distribución de riesgo (low/medium/high) usando colores de la paleta.
+   - /applications
+     - Tabla de solicitudes de crédito con columnas básicas (ID, nombre solicitante, monto, estado, nivel de riesgo, fecha).
+     - Filtros por estado y por rango de fechas.
+     - Botón para ver detalle.
+   - /applications/:id
+     - Vista detallada de la solicitud:
+       - Datos del solicitante.
+       - Información financiera.
+       - Resultado de scoring (risk_score, risk_level).
+       - Documentos asociados (solo listarlos con su tipo y estado de OCR).
+       - Controles para cambiar el estado (approve, reject, review) según el rol del usuario.
+   - /rules (solo admin)
+     - Lista de reglas configuradas.
+     - Formulario simple para crear/editar reglas (por ahora el campo condition_json puede ser un textarea).
+
+4. Componentes UI (React):
+   - Layout principal con sidebar o topbar usando FinanSmart Blue como color dominante.
+   - Componente <Card>, <Button>, <Badge>, <Tag de riesgo>:
+     - Tag “Low risk”: fondo #A3D97A, texto #073B61
+     - Tag “Medium risk”: fondo amarillo suave (puede derivarse de la paleta, por ejemplo #F4D35E)
+     - Tag “High risk”: fondo #C0392B, texto blanco
+
+5. Consumo de API:
+   - Crear un cliente de API centralizado (por ejemplo apiClient.ts) que incluya:
+     - Base URL configurable vía variable de entorno (por ejemplo VITE_API_BASE_URL).
+     - Interceptor para añadir Authorization: Bearer <token> cuando exista.
+
+6. Manejo de sesiones:
+   - Si el usuario no está autenticado, redirigir al /login.
+   - Si el token expira (ejemplo: error 401), limpiar sesión y regresar al login.
+
+7. Documentación mínima:
+   - README en la carpeta frontend/ explicando:
+     - Comandos para iniciar el servidor de desarrollo.
+     - Cómo configurar la URL del backend.
+     - Breve resumen de la estructura del proyecto.
+
+ENTREGABLE ESPERADO
+-------------------
+Genera todo el código necesario para:
+- backend/ (proyecto FastAPI completo listo para ejecutar con uvicorn)
+- frontend/ (proyecto React+TS+Vite+Tailwind con las páginas descritas)
+
+Incluye:
+- Archivo requirements.txt en backend/ con todas las dependencias.
+- Archivo package.json en frontend/ con scripts y dependencias.
+- Instrucciones básicas en cada README para levantar backend y frontend.
+
+En el código, añade comentarios claros donde posteriormente se integrará el modelo de Machine Learning real de scoring, por ejemplo en los endpoints de /scoring y en los servicios relacionados.
+
+FIN DEL PROMPT
+```txt
+
+Si quieres, después armamos otro prompt similar para que Cursor te genere también un `docker-compose.yml` que levante **PostgreSQL + backend + frontend** todo integrado.

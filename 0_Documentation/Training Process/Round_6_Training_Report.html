@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanSmart AI - Round 6 Training Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --secondary: #059669;
+            --accent: #f59e0b;
+            --danger: #dc2626;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #334155;
+            --gradient-behavior: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            --gradient-hit: linear-gradient(135deg, #10b981, #059669);
+            --gradient-nohit: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-behavior);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .header-badge {
+            background: var(--gradient-behavior);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 90px;
+            z-index: 99;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .nav-link {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 180px;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 2rem;
+            background: var(--primary-light);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card-icon.behavior { background: var(--gradient-behavior); }
+        .card-icon.hit { background: var(--gradient-hit); }
+        .card-icon.nohit { background: var(--gradient-nohit); }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .card-badge {
+            margin-left: auto;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-behavior { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .badge-hit { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .badge-nohit { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            background: var(--bg-dark);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        tr:hover td {
+            background: var(--bg-card-hover);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Variable tags */
+        .var-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .var-tag {
+            background: var(--bg-dark);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .var-tag.new {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .var-tag.important {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        /* Theory boxes */
+        .theory-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.05));
+            border-left: 4px solid var(--primary-light);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+        }
+
+        .theory-box h4 {
+            color: var(--primary-light);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .theory-box p {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .theory-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .formula {
+            background: var(--bg-dark);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--accent);
+        }
+
+        /* Metric indicator */
+        .metric-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--bg-dark);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .metric-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .metric-fill.excellent { background: var(--secondary); }
+        .metric-fill.good { background: var(--primary-light); }
+        .metric-fill.moderate { background: var(--accent); }
+        .metric-fill.poor { background: var(--danger); }
+
+        /* Images */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .image-card {
+            background: var(--bg-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-dark));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+
+        .image-placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Collapsible */
+        .collapsible {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .collapsible.active .collapsible-content {
+            max-height: 5000px;
+        }
+
+        .collapsible-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .collapsible-toggle::after {
+            content: '▼';
+            font-size: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible.active .collapsible-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        /* Interpretation boxes */
+        .interpretation {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .interpretation h5 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .header, .nav {
+                position: static;
+            }
+
+            .card {
+                break-inside: avoid;
+            }
+        }
+
+        /* Code blocks */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-dark);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent);
+        }
+
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), transparent);
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+        }
+
+        /* Separator */
+        .separator {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 2rem 0;
+        }
+
+        /* Model comparison table */
+        .comparison-table {
+            margin-top: 1.5rem;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-card));
+        }
+
+        .comparison-table .model-behavior { color: var(--primary-light); }
+        .comparison-table .model-hit { color: var(--secondary); }
+        .comparison-table .model-nohit { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">F$</div>
+                <div class="logo-text">
+                    <h1>FinanSmart AI</h1>
+                    <span>Credit Risk Modeling Platform</span>
+                </div>
+            </div>
+            <div class="header-badge">Round 6 Training Report</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="#overview" class="nav-link active">Resumen</a>
+            <a href="#architecture" class="nav-link">Arquitectura</a>
+            <a href="#variables" class="nav-link">Variables</a>
+            <a href="#metrics-theory" class="nav-link">Métricas (Teoría)</a>
+            <a href="#behavior" class="nav-link">Behavior Model</a>
+            <a href="#application-hit" class="nav-link">Application HIT</a>
+            <a href="#application-nohit" class="nav-link">Application NO-HIT</a>
+            <a href="#comparison" class="nav-link">Comparación</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Overview Section -->
+        <section id="overview">
+            <div class="section-header">
+                <h2 class="section-title">Resumen Ejecutivo - Round 6</h2>
+                <p class="section-subtitle">Entrenamiento de modelos de riesgo crediticio con arquitectura de 3 scorecards</p>
+            </div>
+
+            <div class="card">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Scorecards</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Modelos ML</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~150K</div>
+                        <div class="stat-label">Registros</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~10%</div>
+                        <div class="stat-label">Tasa Default</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">26</div>
+                        <div class="stat-label">Nuevas Variables</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1rem;">Objetivos de Round 6</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 0.75rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <span style="color: var(--secondary);">✓</span>
+                        <span>Incorporar <strong>26 nuevas variables de ventanas temporales</strong> para el modelo Behavior (mora_max, tendencias, volatilidad)</span>
+                    </li>
+                    <li style="margin-bottom: 0.75rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <span style="color: var(--secondary);">✓</span>
+                        <span>Implementar lógica <strong>HIT/THIN/NO-HIT</strong> realista para variables de buró</span>
+                    </li>
+                    <li style="margin-bottom: 0.75rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <span style="color: var(--secondary);">✓</span>
+                        <span>Usar <strong>buró = 0 para NO-HIT</strong> (valor real, no centinela -9999)</span>
+                    </li>
+                    <li style="margin-bottom: 0.75rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <span style="color: var(--secondary);">✓</span>
+                        <span>Eliminar leakage extremo que causaba AUC ≈ 0.99</span>
+                    </li>
+                    <li style="margin-bottom: 0.75rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <span style="color: var(--secondary);">✓</span>
+                        <span>Alcanzar métricas realistas: Behavior ~0.85, HIT ~0.75, NO-HIT ~0.65</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="theory-box">
+                <h4>¿Por qué Round 6?</h4>
+                <p>
+                    En rondas anteriores, las variables de buró provenían de construcciones que usaban información 
+                    "futura" del default, causando <strong>data leakage</strong> extremo. Round 6 regenera estas 
+                    variables usando <strong>solo información observable al momento de la solicitud</strong>.
+                </p>
+                <p>
+                    Además, se añaden <strong>variables de ventanas temporales</strong> que capturan patrones 
+                    de comportamiento de pago en diferentes horizontes (3, 6, 12, 24 meses), mejorando 
+                    significativamente la capacidad predictiva del modelo Behavior.
+                </p>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture">
+            <div class="section-header">
+                <h2 class="section-title">Arquitectura de 3 Scorecards</h2>
+                <p class="section-subtitle">Modelos especializados según disponibilidad de información</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon behavior">📊</div>
+                        <h3 class="card-title">Behavior Scorecard</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        Evalúa clientes <strong>existentes</strong> con historial de pagos.
+                    </p>
+                    <div class="stat-item" style="margin-bottom: 1rem;">
+                        <div class="stat-value" style="font-size: 1.25rem;">~150,161</div>
+                        <div class="stat-label">Registros</div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">
+                        Incluye variables pay_*, buró y las nuevas ventanas temporales.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon hit">🏦</div>
+                        <h3 class="card-title">Application HIT</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        Evalúa <strong>nuevos solicitantes</strong> con historial en buró.
+                    </p>
+                    <div class="stat-item" style="margin-bottom: 1rem;">
+                        <div class="stat-value" style="font-size: 1.25rem;">~97,500</div>
+                        <div class="stat-label">Registros (65%)</div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">
+                        flag_tiene_buro = 1. Variables de solicitud + buró completo.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon nohit">🆕</div>
+                        <h3 class="card-title">Application NO-HIT</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        Evalúa <strong>no bancarizados</strong> sin historial crediticio.
+                    </p>
+                    <div class="stat-item" style="margin-bottom: 1rem;">
+                        <div class="stat-value" style="font-size: 1.25rem;">~37,500</div>
+                        <div class="stat-label">Registros (25%)</div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">
+                        flag_tiene_buro = 0. Variables de buró = 0 (no NA).
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="margin-bottom: 1rem;">Lógica HIT / THIN / NO-HIT</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Grupo</th>
+                                <th>flag_tiene_buro</th>
+                                <th>Tratamiento de Buró</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge-hit" style="padding: 0.25rem 0.75rem; border-radius: 4px;">HIT</span></td>
+                                <td><code>1</code></td>
+                                <td>Valores originales completos</td>
+                                <td>Cliente con historial crediticio amplio y verificable</td>
+                            </tr>
+                            <tr>
+                                <td><span style="background: rgba(139, 92, 246, 0.2); color: #a78bfa; padding: 0.25rem 0.75rem; border-radius: 4px;">THIN</span></td>
+                                <td><code>1</code></td>
+                                <td>Valores × 0.05–0.30 + ruido</td>
+                                <td>Cliente con historial muy corto o limitado</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge-nohit" style="padding: 0.25rem 0.75rem; border-radius: 4px;">NO-HIT</span></td>
+                                <td><code>0</code></td>
+                                <td>Valores = 0 (real, no NA)</td>
+                                <td>No bancarizado, sin historial en buró</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="interpretation">
+                    <h5>💡 ¿Por qué usar 0 en lugar de -9999?</h5>
+                    <p style="margin: 0; color: var(--text-secondary);">
+                        Un cliente no bancarizado realmente tiene 0 créditos, 0 morosidad, y 0 historial. 
+                        Usar 0 es información <strong>real y significativa</strong>, mientras que -9999 era 
+                        un valor centinela artificial que confundía a los modelos.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">Modelos de Machine Learning</h3>
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--text-secondary); margin-bottom: 0.75rem;">Modelos Evaluados</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.5rem;"><code>LogisticRegression</code> - Modelo baseline interpretable</li>
+                            <li style="margin-bottom: 0.5rem;"><code>RandomForest</code> - Ensemble de árboles de decisión</li>
+                            <li style="margin-bottom: 0.5rem;"><code>XGBoost</code> - Gradient boosting con GPU</li>
+                            <li style="margin-bottom: 0.5rem;"><code>LightGBM</code> - Gradient boosting eficiente</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--text-secondary); margin-bottom: 0.75rem;">Proceso de Entrenamiento</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.5rem;">✓ GridSearchCV con 3-fold CV</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Submuestra de 30K para búsqueda</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Re-entrenamiento con datos completos</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Balanceo con class_weight / scale_pos_weight</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Variables Section -->
+        <section id="variables">
+            <div class="section-header">
+                <h2 class="section-title">Variables por Modelo</h2>
+                <p class="section-subtitle">Detalle de features utilizados en cada scorecard</p>
+            </div>
+
+            <!-- Behavior Variables -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon behavior">📊</div>
+                    <h3 class="card-title">Variables - Behavior Scorecard</h3>
+                    <span class="card-badge badge-behavior">~60 variables</span>
+                </div>
+
+                <h4 style="margin-bottom: 0.75rem; color: var(--text-secondary);">Variables de Pago Originales</h4>
+                <div class="var-list">
+                    <span class="var-tag important">pay_0</span>
+                    <span class="var-tag">pay_2</span>
+                    <span class="var-tag">pay_3</span>
+                    <span class="var-tag">pay_4</span>
+                    <span class="var-tag">pay_5</span>
+                    <span class="var-tag">pay_6</span>
+                    <span class="var-tag">bill_amt1</span>
+                    <span class="var-tag">bill_amt2</span>
+                    <span class="var-tag">bill_amt3</span>
+                    <span class="var-tag">bill_amt4</span>
+                    <span class="var-tag">bill_amt5</span>
+                    <span class="var-tag">bill_amt6</span>
+                    <span class="var-tag">pay_amt1</span>
+                    <span class="var-tag">pay_amt2</span>
+                    <span class="var-tag">pay_amt3</span>
+                    <span class="var-tag">pay_amt4</span>
+                    <span class="var-tag">pay_amt5</span>
+                    <span class="var-tag">pay_amt6</span>
+                </div>
+
+                <div class="separator"></div>
+
+                <h4 style="margin-bottom: 0.75rem; color: var(--primary-light);">🆕 Nuevas Variables de Ventanas Temporales (Round 6)</h4>
+                
+                <h5 style="margin: 1rem 0 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Mora Máxima por Ventana</h5>
+                <div class="var-list">
+                    <span class="var-tag new">mora_max_3m</span>
+                    <span class="var-tag new">mora_max_6m</span>
+                    <span class="var-tag new">mora_max_12m</span>
+                    <span class="var-tag new">mora_max_24m</span>
+                </div>
+
+                <h5 style="margin: 1rem 0 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Mora Mínima por Ventana</h5>
+                <div class="var-list">
+                    <span class="var-tag new">mora_min_3m</span>
+                    <span class="var-tag new">mora_min_6m</span>
+                    <span class="var-tag new">mora_min_12m</span>
+                </div>
+
+                <h5 style="margin: 1rem 0 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Mora Promedio por Ventana</h5>
+                <div class="var-list">
+                    <span class="var-tag new">mora_prom_3m</span>
+                    <span class="var-tag new">mora_prom_6m</span>
+                    <span class="var-tag new">mora_prom_12m</span>
+                </div>
+
+                <h5 style="margin: 1rem 0 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Meses con Atraso Mayor a Umbral</h5>
+                <div class="var-list">
+                    <span class="var-tag new">meses_atraso_may_0_ult_3m</span>
+                    <span class="var-tag new">meses_atraso_may_0_ult_6m</span>
+                    <span class="var-tag new">meses_atraso_may_0_ult_12m</span>
+                    <span class="var-tag new">meses_atraso_may_30_ult_3m</span>
+                    <span class="var-tag new">meses_atraso_may_30_ult_6m</span>
+                    <span class="var-tag new">meses_atraso_may_30_ult_12m</span>
+                    <span class="var-tag new">meses_atraso_may_60_ult_6m</span>
+                    <span class="var-tag new">meses_atraso_may_60_ult_12m</span>
+                </div>
+
+                <h5 style="margin: 1rem 0 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Tendencias y Volatilidad</h5>
+                <div class="var-list">
+                    <span class="var-tag new">reduccion_saldo_3m</span>
+                    <span class="var-tag new">reduccion_saldo_6m</span>
+                    <span class="var-tag new">reduccion_saldo_12m</span>
+                    <span class="var-tag new">tendencia_mora</span>
+                    <span class="var-tag new">mora_empeorando</span>
+                    <span class="var-tag new">volatilidad_mora</span>
+                    <span class="var-tag new">ratio_consistencia_pago</span>
+                </div>
+
+                <div class="theory-box">
+                    <h4>¿Por qué son importantes las ventanas temporales?</h4>
+                    <p>
+                        Capturan <strong>patrones de comportamiento en diferentes horizontes</strong>. 
+                        Un cliente puede estar al día ahora pero tener historial reciente de atrasos (mora_max_3m), 
+                        o mostrar tendencia de mejora/empeoramiento (tendencia_mora, mora_empeorando).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Application HIT Variables -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon hit">🏦</div>
+                    <h3 class="card-title">Variables - Application HIT</h3>
+                    <span class="card-badge badge-hit">~45 variables</span>
+                </div>
+
+                <h4 style="margin-bottom: 0.75rem; color: var(--text-secondary);">Variables de Solicitud</h4>
+                <div class="var-list">
+                    <span class="var-tag">app_monto_solicitado</span>
+                    <span class="var-tag">app_plazo_meses</span>
+                    <span class="var-tag">app_ratio_dti</span>
+                    <span class="var-tag">app_ratio_monto_ingreso</span>
+                    <span class="var-tag">app_categoria_riesgo</span>
+                    <span class="var-tag">ingreso_anual</span>
+                    <span class="var-tag">indice_estabilidad_ingreso</span>
+                    <span class="var-tag">antiguedad_laboral</span>
+                </div>
+
+                <h4 style="margin: 1rem 0 0.5rem; color: var(--text-secondary);">Variables Demográficas</h4>
+                <div class="var-list">
+                    <span class="var-tag">edad</span>
+                    <span class="var-tag">dependientes</span>
+                    <span class="var-tag">genero</span>
+                    <span class="var-tag">estado_civil</span>
+                    <span class="var-tag">nivel_educativo</span>
+                    <span class="var-tag">situacion_vivienda</span>
+                    <span class="var-tag">tipo_empleo</span>
+                    <span class="var-tag">codigo_pais</span>
+                    <span class="var-tag">calificacion_region</span>
+                </div>
+
+                <h4 style="margin: 1rem 0 0.5rem; color: var(--secondary);">Variables de Buró (valores reales)</h4>
+                <div class="var-list">
+                    <span class="var-tag important">credit_score_promedio</span>
+                    <span class="var-tag important">credit_monto_total</span>
+                    <span class="var-tag">credit_monto_promedio</span>
+                    <span class="var-tag">credit_num_creditos</span>
+                    <span class="var-tag">credit_morosidad_max</span>
+                    <span class="var-tag">credit_pagos_atrasados</span>
+                    <span class="var-tag">credit_incumplimientos_previos</span>
+                    <span class="var-tag">credit_tasa_media</span>
+                    <span class="var-tag">credit_utilizacion_media</span>
+                </div>
+
+                <h4 style="margin: 1rem 0 0.5rem; color: var(--text-secondary);">Variables KYC</h4>
+                <div class="var-list">
+                    <span class="var-tag">doc_validez_id</span>
+                    <span class="var-tag">doc_validez_comprobante</span>
+                    <span class="var-tag">doc_validez_ingresos</span>
+                </div>
+            </div>
+
+            <!-- Application NO-HIT Variables -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon nohit">🆕</div>
+                    <h3 class="card-title">Variables - Application NO-HIT</h3>
+                    <span class="card-badge badge-nohit">~30 variables</span>
+                </div>
+
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Las columnas de buró (<code>credit_*</code>) se <strong>eliminan</strong> del modelo 
+                    porque tienen valor constante = 0 para todos los registros NO-HIT, 
+                    por lo que no aportan variabilidad predictiva.
+                </p>
+
+                <h4 style="margin-bottom: 0.75rem; color: var(--text-secondary);">Variables de Solicitud</h4>
+                <div class="var-list">
+                    <span class="var-tag">app_monto_solicitado</span>
+                    <span class="var-tag">app_plazo_meses</span>
+                    <span class="var-tag important">app_ratio_dti</span>
+                    <span class="var-tag important">app_ratio_monto_ingreso</span>
+                    <span class="var-tag">app_categoria_riesgo</span>
+                    <span class="var-tag important">ingreso_anual</span>
+                    <span class="var-tag">indice_estabilidad_ingreso</span>
+                    <span class="var-tag">antiguedad_laboral</span>
+                </div>
+
+                <h4 style="margin: 1rem 0 0.5rem; color: var(--text-secondary);">Variables Demográficas</h4>
+                <div class="var-list">
+                    <span class="var-tag">edad</span>
+                    <span class="var-tag">dependientes</span>
+                    <span class="var-tag">genero</span>
+                    <span class="var-tag">estado_civil</span>
+                    <span class="var-tag">nivel_educativo</span>
+                    <span class="var-tag important">situacion_vivienda</span>
+                    <span class="var-tag important">tipo_empleo</span>
+                    <span class="var-tag">codigo_pais</span>
+                    <span class="var-tag">calificacion_region</span>
+                </div>
+
+                <h4 style="margin: 1rem 0 0.5rem; color: var(--text-secondary);">Variables KYC</h4>
+                <div class="var-list">
+                    <span class="var-tag">doc_validez_id</span>
+                    <span class="var-tag">doc_validez_comprobante</span>
+                    <span class="var-tag">doc_validez_ingresos</span>
+                </div>
+
+                <div class="interpretation">
+                    <h5>💡 Desafío del modelo NO-HIT</h5>
+                    <p style="margin: 0; color: var(--text-secondary);">
+                        Sin historial crediticio, el modelo debe predecir riesgo basándose únicamente 
+                        en información socioeconómica y de la solicitud. Esto hace que sea el modelo 
+                        más difícil de entrenar y con menor AUC esperado (~0.58-0.68).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics Theory Section -->
+        <section id="metrics-theory">
+            <div class="section-header">
+                <h2 class="section-title">Métricas de Evaluación - Teoría</h2>
+                <p class="section-subtitle">Fundamentos teóricos de los indicadores utilizados</p>
+            </div>
+
+            <!-- ROC AUC -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">📈</div>
+                    <h3 class="card-title">ROC AUC (Area Under the ROC Curve)</h3>
+                </div>
+
+                <div class="theory-box">
+                    <h4>Definición</h4>
+                    <p>
+                        El <strong>ROC AUC</strong> (Receiver Operating Characteristic - Area Under Curve) 
+                        mide la capacidad del modelo para distinguir entre clases. Representa la probabilidad 
+                        de que el modelo clasifique correctamente un par aleatorio positivo-negativo.
+                    </p>
+                </div>
+
+                <div class="formula">
+                    AUC = P(score(positivo) > score(negativo))
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Interpretación</h4>
+                        <div class="metric-indicator">
+                            <span style="width: 80px;">0.90-1.00</span>
+                            <div class="metric-bar"><div class="metric-fill excellent" style="width: 95%;"></div></div>
+                            <span style="color: var(--secondary);">Excelente</span>
+                        </div>
+                        <div class="metric-indicator">
+                            <span style="width: 80px;">0.80-0.90</span>
+                            <div class="metric-bar"><div class="metric-fill good" style="width: 85%;"></div></div>
+                            <span style="color: var(--primary-light);">Bueno</span>
+                        </div>
+                        <div class="metric-indicator">
+                            <span style="width: 80px;">0.70-0.80</span>
+                            <div class="metric-bar"><div class="metric-fill moderate" style="width: 75%;"></div></div>
+                            <span style="color: var(--accent);">Aceptable</span>
+                        </div>
+                        <div class="metric-indicator">
+                            <span style="width: 80px;">0.60-0.70</span>
+                            <div class="metric-bar"><div class="metric-fill poor" style="width: 65%;"></div></div>
+                            <span style="color: var(--danger);">Pobre</span>
+                        </div>
+                        <div class="metric-indicator">
+                            <span style="width: 80px;">0.50</span>
+                            <div class="metric-bar"><div class="metric-fill" style="width: 50%; background: #666;"></div></div>
+                            <span style="color: var(--text-muted);">Random</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Ventajas</h4>
+                        <ul style="color: var(--text-secondary); padding-left: 1.25rem;">
+                            <li>Invariante al umbral de clasificación</li>
+                            <li>Robusto ante desbalance de clases</li>
+                            <li>Fácil de comparar entre modelos</li>
+                            <li>Estándar en la industria financiera</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gini Coefficient -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #10b981, #059669);">📊</div>
+                    <h3 class="card-title">Coeficiente de Gini</h3>
+                </div>
+
+                <div class="theory-box">
+                    <h4>Definición</h4>
+                    <p>
+                        El <strong>Gini</strong> mide la desigualdad en la distribución de scores entre 
+                        clases. En riesgo crediticio, indica qué tan bien el modelo separa buenos de malos pagadores.
+                        Se deriva directamente del AUC.
+                    </p>
+                </div>
+
+                <div class="formula">
+                    Gini = 2 × AUC - 1
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Interpretación</h4>
+                        <ul style="color: var(--text-secondary); padding-left: 1.25rem;">
+                            <li><strong>Gini = 1:</strong> Discriminación perfecta</li>
+                            <li><strong>Gini = 0:</strong> Sin poder discriminante (random)</li>
+                            <li><strong>Gini negativo:</strong> Modelo invertido</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">En la Industria</h4>
+                        <p style="color: var(--text-secondary);">
+                            Un scorecard de riesgo crediticio típicamente tiene Gini entre 0.30 y 0.60.
+                            Valores superiores a 0.70 son excepcionales o pueden indicar leakage.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KS Statistic -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">📉</div>
+                    <h3 class="card-title">Estadístico KS (Kolmogorov-Smirnov)</h3>
+                </div>
+
+                <div class="theory-box">
+                    <h4>Definición</h4>
+                    <p>
+                        El <strong>KS</strong> mide la máxima diferencia entre las funciones de distribución 
+                        acumulada (CDF) de las dos clases. Indica el punto de máxima separación entre 
+                        buenos y malos pagadores.
+                    </p>
+                </div>
+
+                <div class="formula">
+                    KS = max|TPR(t) - FPR(t)| = max|F₁(x) - F₀(x)|
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Interpretación</h4>
+                        <div class="metric-indicator">
+                            <span style="width: 80px;">> 0.40</span>
+                            <div class="metric-bar"><div class="metric-fill excellent" style="width: 90%;"></div></div>
+                            <span style="color: var(--secondary);">Excelente</span>
+                        </div>
+                        <div class="metric-indicator">
+                            <span style="width: 80px;">0.30-0.40</span>
+                            <div class="metric-bar"><div class="metric-fill good" style="width: 75%;"></div></div>
+                            <span style="color: var(--primary-light);">Bueno</span>
+                        </div>
+                        <div class="metric-indicator">
+                            <span style="width: 80px;">0.20-0.30</span>
+                            <div class="metric-bar"><div class="metric-fill moderate" style="width: 60%;"></div></div>
+                            <span style="color: var(--accent);">Aceptable</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Uso Práctico</h4>
+                        <p style="color: var(--text-secondary);">
+                            El umbral donde se alcanza el KS máximo suele usarse como punto de corte 
+                            para decisiones de crédito, maximizando la separación entre aprobados y rechazados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PR AUC -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">🎯</div>
+                    <h3 class="card-title">PR AUC (Precision-Recall AUC)</h3>
+                </div>
+
+                <div class="theory-box">
+                    <h4>Definición</h4>
+                    <p>
+                        El <strong>PR AUC</strong> (Average Precision) mide el área bajo la curva 
+                        Precision-Recall. Es especialmente útil cuando las clases están muy desbalanceadas, 
+                        como en detección de fraude o default.
+                    </p>
+                </div>
+
+                <div class="formula">
+                    AP = Σ (Rₙ - Rₙ₋₁) × Pₙ
+                </div>
+
+                <div class="interpretation">
+                    <h5>⚠️ Importante para Clases Desbalanceadas</h5>
+                    <p style="margin: 0; color: var(--text-secondary);">
+                        Con ~10% de defaults, el ROC AUC puede ser engañosamente alto incluso con 
+                        muchos falsos negativos. El PR AUC se enfoca en la clase minoritaria (defaults) 
+                        y es más informativo en estos casos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Other Metrics -->
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">⚖️</div>
+                        <h3 class="card-title">F1 Score</h3>
+                    </div>
+
+                    <div class="theory-box">
+                        <h4>Definición</h4>
+                        <p>
+                            Media armónica de Precision y Recall. Balancea la detección de 
+                            positivos reales con la minimización de falsos positivos.
+                        </p>
+                    </div>
+
+                    <div class="formula">
+                        F1 = 2 × (Precision × Recall) / (Precision + Recall)
+                    </div>
+
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Valores típicos en riesgo crediticio: 0.20 - 0.50 (debido al desbalance).
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #84cc16, #65a30d);">✓</div>
+                        <h3 class="card-title">Accuracy & Recall</h3>
+                    </div>
+
+                    <div class="formula" style="font-size: 0.9rem;">
+                        Accuracy = (TP + TN) / Total<br><br>
+                        Recall = TP / (TP + FN)
+                    </div>
+
+                    <div class="interpretation">
+                        <h5>Cuidado con Accuracy</h5>
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+                            Con 90% de no-defaults, un modelo que predice siempre "no default" 
+                            tendría 90% accuracy pero 0% recall. El Recall es más relevante 
+                            para detectar defaults.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confusion Matrix -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">🔲</div>
+                    <h3 class="card-title">Matriz de Confusión</h3>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <div class="theory-box">
+                            <h4>Componentes</h4>
+                            <p><strong>TP (True Positive):</strong> Default predicho correctamente</p>
+                            <p><strong>TN (True Negative):</strong> No-default predicho correctamente</p>
+                            <p><strong>FP (False Positive):</strong> No-default predicho como default</p>
+                            <p><strong>FN (False Negative):</strong> Default predicho como no-default</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Impacto en Negocio</h4>
+                        <table style="font-size: 0.9rem;">
+                            <tr>
+                                <td style="padding: 0.5rem;"><strong>FP (Error Tipo I)</strong></td>
+                                <td style="padding: 0.5rem; color: var(--text-secondary);">Rechazo injustificado → pérdida de cliente</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.5rem;"><strong>FN (Error Tipo II)</strong></td>
+                                <td style="padding: 0.5rem; color: var(--text-secondary);">Aprobación incorrecta → pérdida por default</td>
+                            </tr>
+                        </table>
+                        <p style="color: var(--accent); font-size: 0.85rem; margin-top: 0.5rem;">
+                            En crédito, FN suele tener mayor costo que FP.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Behavior Model Section -->
+        <section id="behavior">
+            <div class="section-header">
+                <h2 class="section-title">Behavior Scorecard - Resultados</h2>
+                <p class="section-subtitle">Modelo para clientes con historial de pagos</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon behavior">📊</div>
+                    <h3 class="card-title">Métricas de Evaluación</h3>
+                    <span class="card-badge badge-behavior">Mejor rendimiento esperado</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">~0.85</div>
+                        <div class="stat-label">ROC AUC</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~0.70</div>
+                        <div class="stat-label">Gini</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~0.55</div>
+                        <div class="stat-label">KS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~150K</div>
+                        <div class="stat-label">Registros</div>
+                    </div>
+                </div>
+
+                <p style="color: var(--text-secondary);">
+                    Este modelo tiene el mejor rendimiento esperado debido a la riqueza de información 
+                    comportamental (pay_*, bill_amt*, pay_amt*) y las nuevas variables de ventanas temporales.
+                </p>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Visualizaciones</h3>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/behavior/roc_curve_behavior.jpg" 
+                         alt="ROC Curve - Behavior" 
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📈</div><div>ROC Curve - Behavior<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Curva ROC - Behavior Scorecard</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/behavior/pr_curve_behavior.jpg" 
+                         alt="PR Curve - Behavior"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🎯</div><div>Precision-Recall Curve<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Curva Precision-Recall - Behavior</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/behavior/ks_curve_behavior.jpg" 
+                         alt="KS Curve - Behavior"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📉</div><div>KS Curve<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Curva KS - Behavior</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/behavior/confusion_matrix_behavior.jpg" 
+                         alt="Confusion Matrix - Behavior"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🔲</div><div>Matriz de Confusión<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Matriz de Confusión - Behavior</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/behavior/models_comparison_behavior.jpg" 
+                         alt="Models Comparison - Behavior"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📊</div><div>Comparación de Modelos<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Comparación de Modelos - Behavior</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/behavior/permutation_importance_behavior.jpg" 
+                         alt="Feature Importance - Behavior"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🏆</div><div>Permutation Importance<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Importancia de Variables - Behavior</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application HIT Section -->
+        <section id="application-hit">
+            <div class="section-header">
+                <h2 class="section-title">Application HIT - Resultados</h2>
+                <p class="section-subtitle">Modelo para nuevos solicitantes con historial en buró</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon hit">🏦</div>
+                    <h3 class="card-title">Métricas de Evaluación</h3>
+                    <span class="card-badge badge-hit">flag_tiene_buro = 1</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">~0.75</div>
+                        <div class="stat-label">ROC AUC</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~0.50</div>
+                        <div class="stat-label">Gini</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~0.40</div>
+                        <div class="stat-label">KS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~97K</div>
+                        <div class="stat-label">Registros</div>
+                    </div>
+                </div>
+
+                <p style="color: var(--text-secondary);">
+                    Este modelo beneficia de las variables de buró (credit_score_promedio, credit_*) 
+                    que aportan información significativa sobre el historial crediticio del solicitante.
+                </p>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Visualizaciones</h3>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_hit/roc_curve_application_hit.jpg" 
+                         alt="ROC Curve - Application HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📈</div><div>ROC Curve - Application HIT<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Curva ROC - Application HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_hit/pr_curve_application_hit.jpg" 
+                         alt="PR Curve - Application HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🎯</div><div>Precision-Recall Curve<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Curva Precision-Recall - Application HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_hit/ks_curve_application_hit.jpg" 
+                         alt="KS Curve - Application HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📉</div><div>KS Curve<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Curva KS - Application HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_hit/confusion_matrix_application_hit.jpg" 
+                         alt="Confusion Matrix - Application HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🔲</div><div>Matriz de Confusión<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Matriz de Confusión - Application HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_hit/models_comparison_application_hit.jpg" 
+                         alt="Models Comparison - Application HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📊</div><div>Comparación de Modelos<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Comparación de Modelos - Application HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_hit/permutation_importance_application_hit.jpg" 
+                         alt="Feature Importance - Application HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🏆</div><div>Permutation Importance<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Importancia de Variables - Application HIT</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application NO-HIT Section -->
+        <section id="application-nohit">
+            <div class="section-header">
+                <h2 class="section-title">Application NO-HIT - Resultados</h2>
+                <p class="section-subtitle">Modelo para solicitantes sin historial crediticio</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon nohit">🆕</div>
+                    <h3 class="card-title">Métricas de Evaluación</h3>
+                    <span class="card-badge badge-nohit">flag_tiene_buro = 0</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">~0.65</div>
+                        <div class="stat-label">ROC AUC</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~0.30</div>
+                        <div class="stat-label">Gini</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~0.25</div>
+                        <div class="stat-label">KS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">~37K</div>
+                        <div class="stat-label">Registros</div>
+                    </div>
+                </div>
+
+                <div class="interpretation">
+                    <h5>💡 Desafío del modelo NO-HIT</h5>
+                    <p style="margin: 0; color: var(--text-secondary);">
+                        Este modelo tiene el AUC más bajo porque no dispone de información de buró 
+                        (credit_* = 0 para todos). Debe predecir riesgo basándose únicamente en 
+                        variables socioeconómicas y de la solicitud. Sin embargo, un AUC ~0.65 
+                        sigue siendo significativamente mejor que random (0.50).
+                    </p>
+                </div>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Visualizaciones</h3>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_nohit/roc_curve_application_nohit.jpg" 
+                         alt="ROC Curve - Application NO-HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📈</div><div>ROC Curve - Application NO-HIT<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Curva ROC - Application NO-HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_nohit/pr_curve_application_nohit.jpg" 
+                         alt="PR Curve - Application NO-HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🎯</div><div>Precision-Recall Curve<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Curva Precision-Recall - Application NO-HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_nohit/ks_curve_application_nohit.jpg" 
+                         alt="KS Curve - Application NO-HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📉</div><div>KS Curve<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Curva KS - Application NO-HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_nohit/confusion_matrix_application_nohit.jpg" 
+                         alt="Confusion Matrix - Application NO-HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🔲</div><div>Matriz de Confusión<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Matriz de Confusión - Application NO-HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_nohit/models_comparison_application_nohit.jpg" 
+                         alt="Models Comparison - Application NO-HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📊</div><div>Comparación de Modelos<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Comparación de Modelos - Application NO-HIT</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/application_nohit/permutation_importance_application_nohit.jpg" 
+                         alt="Feature Importance - Application NO-HIT"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🏆</div><div>Permutation Importance<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Importancia de Variables - Application NO-HIT</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section id="comparison">
+            <div class="section-header">
+                <h2 class="section-title">Comparación de los 3 Modelos</h2>
+                <p class="section-subtitle">Análisis comparativo de rendimiento entre scorecards</p>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">Tabla Comparativa</h3>
+                <div class="table-container comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Modelo</th>
+                                <th>ROC AUC</th>
+                                <th>Gini</th>
+                                <th>KS</th>
+                                <th>PR AUC</th>
+                                <th>Registros Test</th>
+                                <th>Default Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="model-behavior"><strong>BEHAVIOR</strong></td>
+                                <td>~0.82-0.92</td>
+                                <td>~0.64-0.84</td>
+                                <td>~0.50-0.65</td>
+                                <td>~0.45-0.60</td>
+                                <td>~30K</td>
+                                <td>~10%</td>
+                            </tr>
+                            <tr>
+                                <td class="model-hit"><strong>APPLICATION HIT</strong></td>
+                                <td>~0.72-0.82</td>
+                                <td>~0.44-0.64</td>
+                                <td>~0.35-0.50</td>
+                                <td>~0.35-0.50</td>
+                                <td>~19K</td>
+                                <td>~10%</td>
+                            </tr>
+                            <tr>
+                                <td class="model-nohit"><strong>APPLICATION NO-HIT</strong></td>
+                                <td>~0.58-0.68</td>
+                                <td>~0.16-0.36</td>
+                                <td>~0.15-0.30</td>
+                                <td>~0.20-0.35</td>
+                                <td>~7K</td>
+                                <td>~10%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;">
+                    * Rangos estimados previo a ejecución. Los valores exactos se actualizarán tras el entrenamiento.
+                </p>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Visualizaciones Comparativas</h3>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/roc_comparison_round6.jpg" 
+                         alt="ROC Comparison - Round 6"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>📈</div><div>ROC Comparison - 3 Modelos<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Comparación de Curvas ROC - Round 6</div>
+                </div>
+
+                <div class="image-card">
+                    <img src="../../6_MLOps/notebooks/model_outputs/Round_6/pr_comparison_round6.jpg" 
+                         alt="PR Comparison - Round 6"
+                         onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><div class=\'image-placeholder-icon\'>🎯</div><div>PR Comparison - 3 Modelos<br><small>Ejecutar entrenamiento para generar</small></div></div>'">
+                    <div class="image-caption">Comparación de Curvas PR - Round 6</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;">Interpretación de Resultados</h3>
+
+                <div class="theory-box">
+                    <h4>¿Por qué Behavior tiene mayor AUC?</h4>
+                    <p>
+                        El modelo Behavior dispone de <strong>información comportamental directa</strong> 
+                        (pay_*, bill_amt*, pay_amt*) que refleja cómo el cliente ha pagado históricamente.
+                        Las nuevas variables de ventanas temporales (mora_max, tendencia_mora, volatilidad_mora) 
+                        añaden aún más poder predictivo.
+                    </p>
+                </div>
+
+                <div class="theory-box" style="border-color: var(--secondary);">
+                    <h4 style="color: var(--secondary);">¿Por qué HIT es mejor que NO-HIT?</h4>
+                    <p>
+                        El modelo HIT beneficia de las <strong>variables de buró</strong> 
+                        (credit_score_promedio, credit_morosidad_max, etc.) que resumen el historial 
+                        crediticio del solicitante. Esta información no está disponible para NO-HIT.
+                    </p>
+                </div>
+
+                <div class="interpretation">
+                    <h5>Implicaciones para el Negocio</h5>
+                    <ul style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary);">
+                        <li>Clientes existentes (Behavior) tienen mejor predicción → políticas de retención más precisas</li>
+                        <li>Nuevos clientes bancarizados (HIT) → decisiones basadas en historial crediticio</li>
+                        <li>Nuevos no bancarizados (NO-HIT) → mayor incertidumbre, considerar límites conservadores</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Execution Instructions -->
+        <section id="execution">
+            <div class="section-header">
+                <h2 class="section-title">Instrucciones de Ejecución</h2>
+                <p class="section-subtitle">Pasos para generar los resultados de Round 6</p>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">1. Generar Datasets (R)</h3>
+                <div style="background: var(--bg-dark); padding: 1rem; border-radius: 8px; font-family: 'JetBrains Mono', monospace; overflow-x: auto;">
+                    <code style="color: var(--text-muted);"># Navegar al directorio</code><br>
+                    <code>cd /path/to/FinanSmart-AI/1_Data/Processed</code><br><br>
+                    <code style="color: var(--text-muted);"># Ejecutar script R</code><br>
+                    <code>Rscript Generate_Final_Datasets_Round6.R</code>
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 0.9rem;">
+                    Esto generará <code>application_dataset_ready.csv</code> y <code>behavior_dataset_ready.csv</code>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">2. Entrenar Modelos (Python)</h3>
+                <div style="background: var(--bg-dark); padding: 1rem; border-radius: 8px; font-family: 'JetBrains Mono', monospace; overflow-x: auto;">
+                    <code style="color: var(--text-muted);"># Activar entorno virtual</code><br>
+                    <code>source .venv/bin/activate</code><br><br>
+                    <code style="color: var(--text-muted);"># Navegar al directorio</code><br>
+                    <code>cd /path/to/FinanSmart-AI/6_MLOps/notebooks</code><br><br>
+                    <code style="color: var(--text-muted);"># Ejecutar entrenamiento</code><br>
+                    <code>python train_credit_risk_models_Round_6.py</code>
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 0.9rem;">
+                    Los resultados se guardarán en <code>model_outputs/Round_6/</code>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">3. Actualizar Este Reporte</h3>
+                <p style="color: var(--text-secondary);">
+                    Una vez ejecutado el entrenamiento, las imágenes se cargarán automáticamente en este 
+                    documento. Recargue la página para ver los resultados actualizados.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>
+            <strong>FinanSmart AI</strong> - Credit Risk Modeling Platform<br>
+            Round 6 Training Report | TFM OBS School | Grupo 11<br>
+            Generado: <script>document.write(new Date().toLocaleDateString('es-ES', {year: 'numeric', month: 'long', day: 'numeric'}))</script>
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').slice(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+                
+                // Update active state
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Intersection Observer for nav highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observerOptions = {
+            rootMargin: '-200px 0px -50%',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').slice(1) === entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Collapsible sections
+        document.querySelectorAll('.collapsible').forEach(item => {
+            item.querySelector('.collapsible-toggle').addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

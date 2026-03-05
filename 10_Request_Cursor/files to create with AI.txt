@@ -1,0 +1,26 @@
+
+
+
+🧱 Crear scripts Python por módulo:
+
+generate_clients.py
+
+generate_credit_history.py
+
+generate_current_applications.py
+
+generate_payments.py
+
+generate_documents.py
+
+generate_targets.py
+
+⚙️ Cada script tendrá:
+
+Parámetros configurables (número de registros, seed aleatorio)
+
+Generación reproducible con numpy.random.seed
+
+Uso de Faker para nombres, ocupaciones y fechas realistas
+
+Exportación a CSV (UTF-8, separador ,)

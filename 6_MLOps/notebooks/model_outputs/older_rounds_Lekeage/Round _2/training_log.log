@@ -1,0 +1,73 @@
+2025-11-16 08:32:38,871 - INFO - Dispositivo detectado: cuda
+2025-11-16 08:32:38,872 - INFO - ==== Inicio de entrenamiento 2025-11-16T08:32:38.872204 ====
+2025-11-16 08:32:38,872 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-16 08:32:39,353 - INFO - Dataset cargado. Registros: 150161, Features: 61
+2025-11-16 08:32:39,353 - INFO - Tasa de default: 3.00%
+2025-11-16 08:32:39,479 - INFO - scale_pos_weight: 32.36
+2025-11-16 08:32:39,480 - INFO - Entrenando modelo: LogisticRegression
+2025-11-16 08:33:09,216 - INFO - ==== Fin de entrenamiento 2025-11-16T08:33:09.216799 (duración: 0:00:30.344595) ====
+2025-11-16 08:35:45,325 - INFO - Dispositivo detectado: cuda
+2025-11-16 08:35:45,325 - INFO - ==== Inicio de entrenamiento 2025-11-16T08:35:45.325583 ====
+2025-11-16 08:35:45,325 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-16 08:35:45,800 - INFO - Dataset cargado. Registros: 150161, Features: 61
+2025-11-16 08:35:45,800 - INFO - Tasa de default: 3.00%
+2025-11-16 08:35:45,923 - INFO - scale_pos_weight: 32.36
+2025-11-16 08:35:45,924 - INFO - Entrenando modelo: LogisticRegression
+2025-11-16 08:36:47,861 - INFO - Modelo LogisticRegression entrenado. F1 Train: 0.0744 | F1 Test: 0.0678
+2025-11-16 08:36:47,862 - INFO - Entrenando modelo: RandomForest
+2025-11-16 08:37:32,963 - INFO - Modelo RandomForest entrenado. F1 Train: 0.8202 | F1 Test: 0.7004
+2025-11-16 08:37:32,963 - INFO - Entrenando modelo: XGBoost
+2025-11-16 08:40:13,001 - INFO - Modelo XGBoost entrenado. F1 Train: 0.9760 | F1 Test: 0.9545
+2025-11-16 08:40:13,001 - INFO - Entrenando modelo: LightGBM
+2025-11-16 08:44:25,689 - INFO - Modelo LightGBM entrenado. F1 Train: 0.9768 | F1 Test: 0.9529
+2025-11-16 08:44:25,689 - INFO - Entrenando modelo: CatBoost
+2025-11-16 10:02:51,794 - ERROR - Error durante el entrenamiento: Unable to allocate 47.5 GiB for an array with shape (120128, 53096) and data type float64
+Traceback (most recent call last):
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models (Round 2).py", line 612, in <module>
+    train_and_evaluate()
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models (Round 2).py", line 352, in train_and_evaluate
+    y_pred_train = best_model.predict(X_train)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/sklearn/pipeline.py", line 789, in predict
+    return self.steps[-1][1].predict(Xt, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/train_credit_risk_models (Round 2).py", line 81, in predict
+    X = X.toarray()
+        ^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py", line 996, in toarray
+    out = self._process_toarray_args(order, out)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/.venv/lib/python3.12/site-packages/scipy/sparse/_base.py", line 1530, in _process_toarray_args
+    return np.zeros(self.shape, dtype=self.dtype, order=order)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 47.5 GiB for an array with shape (120128, 53096) and data type float64
+2025-11-16 10:02:52,077 - INFO - ==== Fin de entrenamiento 2025-11-16T10:02:52.075471 (duración: 1:27:06.749888) ====
+2025-11-16 10:34:48,078 - INFO - Dispositivo detectado: cuda
+2025-11-16 10:34:48,078 - INFO - ==== Inicio de entrenamiento 2025-11-16T10:34:48.078355 ====
+2025-11-16 10:34:48,078 - INFO - Cargando dataset desde /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/1_Data/Processed/training_dataset_unificado.csv
+2025-11-16 10:34:48,901 - INFO - Dataset cargado. Registros: 150161, Features: 61
+2025-11-16 10:34:48,902 - INFO - Tasa de default: 3.00%
+2025-11-16 10:34:49,077 - INFO - scale_pos_weight: 32.36
+2025-11-16 10:34:49,078 - INFO - Entrenando modelo: LogisticRegression
+2025-11-16 10:36:04,319 - INFO - Modelo LogisticRegression entrenado. F1 Train: 0.0744 | F1 Test: 0.0678
+2025-11-16 10:36:04,320 - INFO - Entrenando modelo: RandomForest
+2025-11-16 10:36:42,690 - INFO - Modelo RandomForest entrenado. F1 Train: 0.5878 | F1 Test: 0.0000
+2025-11-16 10:36:42,690 - INFO - Entrenando modelo: XGBoost
+2025-11-16 10:37:42,485 - INFO - Modelo XGBoost entrenado. F1 Train: 0.5878 | F1 Test: 0.0000
+2025-11-16 10:37:42,485 - INFO - Entrenando modelo: LightGBM
+2025-11-16 10:41:21,261 - INFO - Modelo LightGBM entrenado. F1 Train: 0.0957 | F1 Test: 0.0582
+2025-11-16 10:41:21,266 - INFO - Benchmark guardado en /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/models_benchmark.csv
+2025-11-16 10:41:21,266 - INFO - Mejor modelo: LogisticRegression
+2025-11-16 10:41:21,722 - INFO - Calculando permutation importance para el mejor modelo
+2025-11-16 10:41:24,689 - INFO - Reporte clasificación mejor modelo:
+              precision    recall  f1-score   support
+
+           0       0.97      0.93      0.95     29133
+           1       0.05      0.12      0.07       900
+
+    accuracy                           0.90     30033
+   macro avg       0.51      0.52      0.51     30033
+weighted avg       0.94      0.90      0.92     30033
+
+2025-11-16 10:41:24,693 - INFO - Informe Markdown guardado en: /home/william/Documents/TFM OBS SCHOOL/FinanSmart-AI/6_MLOps/notebooks/model_outputs/model_report.md
+2025-11-16 10:41:24,704 - INFO - ==== Fin de entrenamiento 2025-11-16T10:41:24.704336 (duración: 0:06:36.625981) ====

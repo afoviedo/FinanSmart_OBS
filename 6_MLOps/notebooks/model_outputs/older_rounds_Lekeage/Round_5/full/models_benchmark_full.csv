@@ -1,0 +1,4 @@
+Model,F1_Train,F1_Test,Best_Params
+LogisticRegression,0.0743529411764706,0.06776379477250725,"{'model__C': 0.1, 'model__penalty': 'l2', 'model__solver': 'lbfgs'}"
+XGBoost,0.9741979522184301,0.9538131041890441,"{'model__colsample_bytree': 0.8, 'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__n_estimators': 200, 'model__subsample': 0.8}"
+LightGBM,0.9761346392605876,0.956759715380405,"{'model__learning_rate': 0.1, 'model__max_depth': 10, 'model__min_child_samples': 20, 'model__n_estimators': 200, 'model__num_leaves': 31}"

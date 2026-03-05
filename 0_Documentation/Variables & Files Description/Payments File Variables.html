@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación de Variables - payments.csv | FinanSmart S.A.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .intro {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .intro h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .intro ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .variables-section {
+            padding: 30px;
+        }
+
+        .variables-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .variable-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .variable-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .variable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .variable-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .variable-type {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .variable-description {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .variable-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #555;
+        }
+
+        .formula-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            color: #1976D2;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, #667eea, transparent);
+            margin: 30px 0;
+        }
+
+        .code-block {
+            background: #f4f4f4;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e9ecef;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .variable-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .variable-type {
+                margin-top: 10px;
+            }
+
+            .variable-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💳 Documentación de Variables</h1>
+            <p>payments.csv - Pagos Mensuales por Préstamo</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">FinanSmart S.A. - Synthetic Data Generator v1.0</p>
+        </header>
+
+        <div class="intro">
+            <h2>📖 Descripción General</h2>
+            <p>
+                Este documento describe todas las variables contenidas en el archivo <strong>payments.csv</strong>,
+                generado por el script <code>generate_payments.py</code>. El dataset contiene cronogramas de pago mensuales
+                por préstamo, enlazados con <code>current_applications.csv</code> y opcionalmente con <code>credit_history.csv</code>.
+            </p>
+            <p><strong>Características principales:</strong></p>
+            <ul>
+                <li>Una fila por periodo mensual por préstamo (period_index de 1 a duration_months)</li>
+                <li>Simulación realista de comportamiento de pago según probabilidad de default (PD)</li>
+                <li>Cálculo de amortización con fórmula de anualidad</li>
+                <li>Métricas rodantes (rolling) para análisis temporal</li>
+                <li>Sin fuga de información: solo usa datos disponibles al momento de la solicitud</li>
+                <li>Estados de pago: on_time, late, partial, missed, prepaid, charged_off, closed</li>
+            </ul>
+            <p><strong>Estructura del dataset:</strong></p>
+            <ul>
+                <li>Total de filas = Σ(duration_months) para todos los préstamos</li>
+                <li>Cada préstamo tiene exactamente <code>duration_months</code> registros</li>
+                <li>Los periodos están ordenados cronológicamente por préstamo</li>
+            </ul>
+        </div>
+
+        <div class="variables-section">
+            <h2>🔑 Variables del Dataset</h2>
+
+            <!-- Identificadores -->
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Identificadores</h3>
+
+            <!-- loan_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">loan_id</span>
+                    <span class="variable-type">STRING</span>
+                </div>
+                <div class="variable-description">
+                    <p>Identificador único del préstamo. Llave foránea que referencia a <code>current_applications.csv</code>.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Formato</div>
+                        <div class="detail-value">L + 8 dígitos (ej: L00000001)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Relación</div>
+                        <div class="detail-value">Foreign Key → current_applications.csv</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Unicidad</div>
+                        <div class="detail-value">Múltiples filas por loan_id (una por periodo)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- client_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">client_id</span>
+                    <span class="variable-type">STRING</span>
+                </div>
+                <div class="variable-description">
+                    <p>Identificador del cliente que posee el préstamo. Referencia a <code>clients.csv</code>.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Formato</div>
+                        <div class="detail-value">C + 7 dígitos (ej: C0000001)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Relación</div>
+                        <div class="detail-value">Foreign Key → clients.csv</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- application_id -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">application_id</span>
+                    <span class="variable-type">STRING</span>
+                </div>
+                <div class="variable-description">
+                    <p>Identificador de la solicitud de crédito asociada. Referencia a <code>current_applications.csv</code>.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Formato</div>
+                        <div class="detail-value">A + 7 dígitos (ej: A0000001)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Relación</div>
+                        <div class="detail-value">Foreign Key → current_applications.csv</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Periodo -->
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Información de Periodo</h3>
+
+            <!-- period_index -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">period_index</span>
+                    <span class="variable-type">INTEGER</span>
+                </div>
+                <div class="variable-description">
+                    <p>Número de periodo mensual del préstamo. Indica el mes de pago dentro del cronograma del préstamo.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">1 a duration_months</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Unicidad</div>
+                        <div class="detail-value">Único por (loan_id, period_index)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Orden</div>
+                        <div class="detail-value">Secuencial por préstamo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- period_date -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">period_date</span>
+                    <span class="variable-type">DATE</span>
+                </div>
+                <div class="variable-description">
+                    <p>Fecha programada del periodo de pago. Calculada como <code>application_date + period_index meses</code>.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Formato</div>
+                        <div class="detail-value">YYYY-MM-DD (ISO 8601)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">application_date + period_index meses</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Fecha de vencimiento de la cuota</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Montos Programados -->
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Montos Programados</h3>
+
+            <!-- scheduled_installment -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">scheduled_installment</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Cuota mensual programada calculada mediante fórmula de anualidad. Representa el monto que debería pagarse cada mes según el cronograma de amortización.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">Fórmula de anualidad</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">2 decimales</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Consistencia</div>
+                        <div class="detail-value">Constante para todos los periodos del préstamo</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    scheduled_installment = P × (r × (1+r)^n) / ((1+r)^n - 1)<br>
+                    donde:<br>
+                    P = requested_amount (principal inicial)<br>
+                    r = interest_rate_offer / 12 / 100 (tasa mensual)<br>
+                    n = duration_months
+                </div>
+            </div>
+
+            <!-- interest_component -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">interest_component</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Componente de interés del periodo. Representa la porción de la cuota que corresponde a intereses según el calendario de amortización.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">remaining_balance × monthly_rate</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">2 decimales</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Tendencia</div>
+                        <div class="detail-value">Decrece con el tiempo (saldo decrece)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <strong>ℹ️ Nota:</strong> En pagos parciales o missed, el <code>interest_component</code> refleja lo realmente pagado,
+                    no el programado. En pagos parciales, se paga primero el interés antes que el principal.
+                </div>
+            </div>
+
+            <!-- principal_component -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">principal_component</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Componente de capital del periodo. Representa la porción de la cuota que corresponde a amortización de capital según el calendario de amortización.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">scheduled_installment - interest_component</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">2 decimales</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Tendencia</div>
+                        <div class="detail-value">Crece con el tiempo (más capital, menos interés)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <strong>ℹ️ Nota:</strong> En prepagos, el <code>principal_component</code> incluye el pago extra de capital.
+                    En pagos parciales, refleja solo el capital realmente pagado después de cubrir intereses.
+                </div>
+            </div>
+
+            <!-- Montos Reales -->
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Montos Reales de Pago</h3>
+
+            <!-- billed_amount -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">billed_amount</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Monto facturado al cliente para el periodo. Normalmente igual a <code>scheduled_installment</code>, pero puede variar en casos especiales (prepagos, fees, etc.).</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valor Típico</div>
+                        <div class="detail-value">= scheduled_installment</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">2 decimales</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Base para calcular ratios de pago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- paid_amount -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">paid_amount</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Monto efectivamente pagado por el cliente en el periodo. Puede ser igual, menor o mayor que <code>scheduled_installment</code> dependiendo del estado de pago.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">≥ 0</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Precisión</div>
+                        <div class="detail-value">2 decimales</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Por Estado</div>
+                        <div class="detail-value">
+                            on_time: ≈ scheduled (±2%)<br>
+                            late: = scheduled<br>
+                            partial: 40-80% de scheduled<br>
+                            missed: 0<br>
+                            prepaid: scheduled + extra<br>
+                            charged_off: 0
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- payment_date -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">payment_date</span>
+                    <span class="variable-type">DATE</span>
+                </div>
+                <div class="variable-description">
+                    <p>Fecha real en que se realizó el pago. Puede ser igual o posterior a <code>period_date</code> dependiendo de los días de atraso.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Formato</div>
+                        <div class="detail-value">YYYY-MM-DD (ISO 8601) o NULL</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Valor NULL</div>
+                        <div class="detail-value">Cuando status = missed o charged_off</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">period_date + delay_days</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estado y Atrasos -->
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Estado de Pago y Atrasos</h3>
+
+            <!-- delay_days -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">delay_days</span>
+                    <span class="variable-type">INTEGER</span>
+                </div>
+                <div class="variable-description">
+                    <p>Días de atraso en el pago. Representa la diferencia entre <code>payment_date</code> y <code>period_date</code>.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">≥ 0</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Por Estado</div>
+                        <div class="detail-value">
+                            on_time: 0-3 días<br>
+                            late: 5-25 días (PD baja), 10-30 días (PD alta)<br>
+                            partial: 10-30 días<br>
+                            missed: 30-90 días<br>
+                            prepaid/charged_off: 0
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Para calcular ever_30dpd y ever_60dpd</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- status -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">status</span>
+                    <span class="variable-type">CATEGORICAL</span>
+                </div>
+                <div class="variable-description">
+                    <p>Estado del pago en el periodo. Categoría que indica el comportamiento de pago del cliente.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valores Posibles</div>
+                        <div class="detail-value">on_time, late, partial, missed, prepaid, charged_off, closed</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Distribución Típica</div>
+                        <div class="detail-value">
+                            PD baja: 85-95% on_time<br>
+                            PD media: 65% on_time, 20% late<br>
+                            PD alta: 40% on_time, 30% late, 15% partial
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <strong>ℹ️ Descripción de Estados:</strong><br>
+                    • <strong>on_time</strong>: Pago completo dentro de la tolerancia (0-3 días)<br>
+                    • <strong>late</strong>: Pago completo pero con atraso (5-30 días)<br>
+                    • <strong>partial</strong>: Pago parcial (40-80% de la cuota)<br>
+                    • <strong>missed</strong>: Pago no realizado (0 pagado)<br>
+                    • <strong>prepaid</strong>: Pago completo más prepago de capital<br>
+                    • <strong>charged_off</strong>: Préstamo castigado (write-off)<br>
+                    • <strong>closed</strong>: Préstamo cerrado (no usado actualmente)
+                </div>
+            </div>
+
+            <!-- Saldo -->
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Saldo y Métricas Acumuladas</h3>
+
+            <!-- remaining_balance -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">remaining_balance</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Saldo pendiente del préstamo después del pago del periodo. Se reduce con cada pago de capital.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">≥ 0</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Valor Inicial</div>
+                        <div class="detail-value">= requested_amount</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Valor Final</div>
+                        <div class="detail-value">≈ 0 (sin write-off) o > 0 (con write-off)</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    remaining_balance = remaining_balance_anterior - principal_paid<br>
+                    donde principal_paid depende del estado:<br>
+                    • on_time/late: principal_component completo<br>
+                    • partial: principal proporcional al pago<br>
+                    • missed: 0 (no se reduce saldo)<br>
+                    • prepaid: principal_component + extra_payment
+                </div>
+            </div>
+
+            <!-- cumulative_late_payments -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">cumulative_late_payments</span>
+                    <span class="variable-type">INTEGER</span>
+                </div>
+                <div class="variable-description">
+                    <p>Contador acumulado de periodos con atrasos o pagos parciales. Se incrementa cada vez que el status es "late", "partial" o "missed".</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">0 a duration_months</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Incremento</div>
+                        <div class="detail-value">+1 cuando status ∈ {late, partial, missed}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Uso</div>
+                        <div class="detail-value">Indicador de comportamiento de pago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métricas Rodantes -->
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Métricas Rodantes (Rolling)</h3>
+
+            <!-- rolling_3m_paid_ratio -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">rolling_3m_paid_ratio</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Ratio de pago en los últimos 3 meses. Calculado como la suma de pagos dividida por la suma de facturación en los últimos 3 periodos.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">0.0 - 1.0+ (puede ser >1.0 con prepagos)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">Σ(paid_amount últimos 3m) / Σ(billed_amount últimos 3m)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Disponibilidad</div>
+                        <div class="detail-value">Solo desde period_index ≥ 3</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    rolling_3m_paid_ratio = Σ(paid_amount[period_index-2:period_index]) / Σ(billed_amount[period_index-2:period_index])<br>
+                    Si period_index < 3: rolling_3m_paid_ratio = 0.0
+                </div>
+            </div>
+
+            <!-- rolling_6m_paid_ratio -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">rolling_6m_paid_ratio</span>
+                    <span class="variable-type">FLOAT</span>
+                </div>
+                <div class="variable-description">
+                    <p>Ratio de pago en los últimos 6 meses. Calculado como la suma de pagos dividida por la suma de facturación en los últimos 6 periodos.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Rango</div>
+                        <div class="detail-value">0.0 - 1.0+ (puede ser >1.0 con prepagos)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cálculo</div>
+                        <div class="detail-value">Σ(paid_amount últimos 6m) / Σ(billed_amount últimos 6m)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Disponibilidad</div>
+                        <div class="detail-value">Solo desde period_index ≥ 6</div>
+                    </div>
+                </div>
+                <div class="formula-box">
+                    rolling_6m_paid_ratio = Σ(paid_amount[period_index-5:period_index]) / Σ(billed_amount[period_index-5:period_index])<br>
+                    Si period_index < 6: rolling_6m_paid_ratio = 0.0
+                </div>
+                <div class="info-box">
+                    <strong>ℹ️ Uso:</strong> Estas métricas rodantes son útiles para modelos de behavioral scoring,
+                    ya que capturan tendencias recientes en el comportamiento de pago del cliente.
+                </div>
+            </div>
+
+            <!-- Flags de Eventos -->
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Flags de Eventos</h3>
+
+            <!-- ever_30dpd -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">ever_30dpd</span>
+                    <span class="variable-type">BINARY</span>
+                </div>
+                <div class="variable-description">
+                    <p>Flag que indica si el préstamo ha tenido alguna vez un atraso de 30 días o más (30+ Days Past Due).</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valores</div>
+                        <div class="detail-value">0 = Nunca, 1 = Alguna vez ≥30 días</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Criterio</div>
+                        <div class="detail-value">delay_days ≥ 30 en cualquier periodo</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Persistencia</div>
+                        <div class="detail-value">Una vez activado, permanece en 1</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ever_60dpd -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">ever_60dpd</span>
+                    <span class="variable-type">BINARY</span>
+                </div>
+                <div class="variable-description">
+                    <p>Flag que indica si el préstamo ha tenido alguna vez un atraso de 60 días o más (60+ Days Past Due).</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valores</div>
+                        <div class="detail-value">0 = Nunca, 1 = Alguna vez ≥60 días</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Criterio</div>
+                        <div class="detail-value">delay_days ≥ 60 en cualquier periodo</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Persistencia</div>
+                        <div class="detail-value">Una vez activado, permanece en 1</div>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <strong>⚠️ Importante:</strong> ever_60dpd es un indicador crítico de riesgo crediticio.
+                    Préstamos con ever_60dpd = 1 tienen mayor probabilidad de default o write-off.
+                </div>
+            </div>
+
+            <!-- prepayment_flag -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">prepayment_flag</span>
+                    <span class="variable-type">BINARY</span>
+                </div>
+                <div class="variable-description">
+                    <p>Flag que indica si hubo un prepago significativo en el periodo (pago adicional de capital más allá de la cuota programada).</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valores</div>
+                        <div class="detail-value">0 = Sin prepago, 1 = Con prepago</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Criterio</div>
+                        <div class="detail-value">paid_amount > scheduled_installment × 1.1</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Distribución</div>
+                        <div class="detail-value">Más común en PD baja, raro en PD alta</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- writeoff_flag -->
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">writeoff_flag</span>
+                    <span class="variable-type">BINARY</span>
+                </div>
+                <div class="variable-description">
+                    <p>Flag que indica si el préstamo ha sido castigado (charged off) en este periodo o periodos anteriores. Un préstamo castigado se considera irrecuperable.</p>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Valores</div>
+                        <div class="detail-value">0 = Activo, 1 = Castigado</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Criterio</div>
+                        <div class="detail-value">status = charged_off en este o periodos anteriores</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Persistencia</div>
+                        <div class="detail-value">Una vez activado, permanece en 1</div>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <strong>⚠️ Importante:</strong> Cuando writeoff_flag = 1, el préstamo se considera irrecuperable.
+                    Los periodos posteriores al write-off tienen status = charged_off y paid_amount = 0.
+                    El remaining_balance puede quedar > 0, representando la pérdida esperada.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="variables-section">
+            <h2>📊 Metodología de Generación</h2>
+
+            <div class="info-box">
+                <h3 style="margin-bottom: 10px;">Proceso de Generación</h3>
+                <ol style="margin-left: 20px; line-height: 2;">
+                    <li><strong>Lectura de Datos:</strong> Se lee <code>current_applications.csv</code> y opcionalmente <code>credit_history.csv</code>.</li>
+                    <li><strong>Por cada Préstamo:</strong> Se generan <code>duration_months</code> periodos mensuales.</li>
+                    <li><strong>Cálculo de Amortización:</strong> Se calcula el calendario completo usando fórmula de anualidad.</li>
+                    <li><strong>Determinación de Perfil:</strong> Según <code>pd_estimated</code> se determina el perfil de pago (probabilidades de cada estado).</li>
+                    <li><strong>Generación de Estados:</strong> Para cada periodo se genera un estado de pago según el perfil.</li>
+                    <li><strong>Cálculo de Montos:</strong> Se calculan <code>paid_amount</code>, <code>delay_days</code>, etc. según el estado.</li>
+                    <li><strong>Actualización de Saldos:</strong> Se actualiza <code>remaining_balance</code> según el capital pagado.</li>
+                    <li><strong>Métricas Rodantes:</strong> Se calculan ratios de pago en ventanas móviles de 3 y 6 meses.</li>
+                    <li><strong>Flags Acumulados:</strong> Se actualizan <code>ever_30dpd</code>, <code>ever_60dpd</code>, <code>writeoff_flag</code>.</li>
+                </ol>
+            </div>
+
+            <div class="info-box">
+                <h3 style="margin-bottom: 10px;">Perfiles de Pago según PD</h3>
+                <p><strong>PD Baja (≤ 0.1):</strong></p>
+                <ul style="margin-left: 20px; margin-top: 5px;">
+                    <li>85-95% on_time</li>
+                    <li>5-10% late (atrasos leves, ≤15 días)</li>
+                    <li>Raros prepagos</li>
+                    <li>Muy baja probabilidad de missed o charged_off</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>PD Media (0.1 - 0.3):</strong></p>
+                <ul style="margin-left: 20px; margin-top: 5px;">
+                    <li>65% on_time</li>
+                    <li>20% late</li>
+                    <li>10% partial</li>
+                    <li>3% missed</li>
+                    <li>Algún 30-60dpd eventual</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>PD Alta (> 0.3):</strong></p>
+                <ul style="margin-left: 20px; margin-top: 5px;">
+                    <li>40% on_time</li>
+                    <li>30% late</li>
+                    <li>15% partial</li>
+                    <li>10% missed</li>
+                    <li>4.8% charged_off</li>
+                    <li>Mayor probabilidad de 30-60dpd</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h3 style="margin-bottom: 10px;">Prevención de Fuga de Información</h3>
+                <p>El diseño del dataset garantiza que no haya fuga de información (data leakage):</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Los estados de pago se generan usando solo <code>pd_estimated</code> y variables del perfil del cliente.</li>
+                    <li>No se usan variables que dependan de eventos futuros.</li>
+                    <li>El historial crediticio (si se usa) solo afecta probabilidades, no determina resultados.</li>
+                    <li>Las métricas rodantes se calculan usando solo información de periodos anteriores.</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3 style="margin-bottom: 10px;">Consistencia Contable</h3>
+                <ul style="margin-left: 20px; line-height: 2;">
+                    <li><strong>Amortización:</strong> <code>interest_component + principal_component ≈ scheduled_installment</code></li>
+                    <li><strong>Saldo:</strong> Se reduce solo con pagos de capital, nunca negativo.</li>
+                    <li><strong>Último Periodo:</strong> Si no hay write-off, el saldo final se ajusta a ≈ 0.</li>
+                    <li><strong>Pagos Parciales:</strong> Se paga primero interés, luego capital proporcional.</li>
+                    <li><strong>Prepagos:</strong> El exceso sobre la cuota va directamente a reducir capital.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="variables-section">
+            <h2>🔧 Uso del Script</h2>
+
+            <h3 style="color: #667eea; margin-top: 20px; margin-bottom: 15px;">Parámetros de Línea de Comandos</h3>
+
+            <div class="variable-card">
+                <div class="variable-header">
+                    <span class="variable-name">Parámetros CLI</span>
+                </div>
+                <div class="variable-details">
+                    <div class="detail-item">
+                        <div class="detail-label">--seed</div>
+                        <div class="detail-value">Semilla aleatoria para reproducibilidad (default: 42)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--apps</div>
+                        <div class="detail-value">Ruta a current_applications.csv (default: ./synthetic_data/current_applications.csv)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--out</div>
+                        <div class="detail-value">Ruta de salida (default: ./synthetic_data/payments.csv)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--credit_history</div>
+                        <div class="detail-value">Ruta opcional a credit_history.csv</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--max_loans</div>
+                        <div class="detail-value">Número máximo de préstamos a procesar (opcional, para pruebas)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--grace_days_mean</div>
+                        <div class="detail-value">Media de días de tolerancia para pagos on_time (default: 2.0)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--prepayment_rate</div>
+                        <div class="detail-value">Probabilidad global de prepagos (default: 0.05)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">--writeoff_rate_adj</div>
+                        <div class="detail-value">Factor multiplicador sobre probabilidad de castigo en PD alta (default: 1.0)</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Ejemplos de Ejecución</h3>
+
+            <div class="code-block">
+# Generación básica con semilla personalizada
+python generate_payments.py --seed 7
+
+# Generar pagos para un subconjunto de préstamos (pruebas)
+python generate_payments.py --apps ./synthetic_data/current_applications.csv --max_loans 200
+
+# Usar historial crediticio para enriquecer perfiles
+python generate_payments.py --credit_history ./synthetic_data/credit_history.csv
+
+# Aumentar probabilidad de write-offs (útil para datasets de entrenamiento con más casos de default)
+python generate_payments.py --writeoff_rate_adj 1.5
+
+# Combinación de parámetros
+python generate_payments.py --seed 123 --apps ./synthetic_data/current_applications.csv --out ./data/payments.csv --max_loans 1000 --writeoff_rate_adj 1.2
+            </div>
+
+            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">Salida del Script</h3>
+
+            <div class="info-box">
+                <p>El script genera un resumen en consola con las siguientes métricas:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Total de filas y préstamos:</strong> Estadísticas básicas del dataset generado</li>
+                    <li><strong>Distribución de estados:</strong> Porcentaje de cada estado de pago (on_time, late, partial, etc.)</li>
+                    <li><strong>Préstamos con atrasos:</strong> Tasa de ever_30dpd y ever_60dpd</li>
+                    <li><strong>Pago/Facturación:</strong> Ratio promedio de pago vs facturación</li>
+                    <li><strong>Saldo final medio:</strong> Saldo promedio al finalizar préstamos sin write-off</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="variables-section">
+            <h2>📈 Casos de Uso</h2>
+
+            <div class="info-box">
+                <h3 style="margin-bottom: 10px;">Modelos de Behavioral Scoring</h3>
+                <p>Las métricas rodantes (<code>rolling_3m_paid_ratio</code>, <code>rolling_6m_paid_ratio</code>) y los flags acumulados
+                (<code>ever_30dpd</code>, <code>ever_60dpd</code>) son ideales para entrenar modelos que predigan comportamiento futuro
+                basándose en patrones recientes de pago.</p>
+            </div>
+
+            <div class="info-box">
+                <h3 style="margin-bottom: 10px;">Análisis de Riesgo Crediticio</h3>
+                <p>El dataset permite analizar la evolución del riesgo a lo largo del tiempo, identificando señales tempranas
+                de deterioro crediticio (aumento de atrasos, disminución de ratios de pago, etc.).</p>
+            </div>
+
+            <div class="info-box">
+                <h3 style="margin-bottom: 10px;">Modelos de Predicción de Default</h3>
+                <p>Los estados de pago y métricas acumuladas pueden usarse como features para predecir probabilidad de default
+                o write-off en periodos futuros.</p>
+            </div>
+
+            <div class="info-box">
+                <h3 style="margin-bottom: 10px;">Análisis de Flujo de Caja</h3>
+                <p>Los montos de <code>paid_amount</code> y <code>billed_amount</code> permiten modelar flujos de caja esperados
+                y reales, útiles para gestión de cartera y planificación financiera.</p>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>FinanSmart S.A. - Documentación de Variables</p>
+            <p style="font-size: 0.9em; margin-top: 5px;">Generado: 2025 | Versión del Dataset: v1.0</p>
+            <p style="font-size: 0.9em; margin-top: 5px;">Script: generate_payments.py | Archivo: payments.csv</p>
+        </footer>
+    </div>
+</body>
+</html>
+
+
+
+
